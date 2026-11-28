@@ -422,17 +422,19 @@ export function TrackLookup() {
   }, [searchId, cards.length]);
 
   return (
-    <div className="mx-auto max-w-xl">
-      <div className="track-page-stage mb-2 rounded-[1.6rem] bg-[#fff4f0] px-4 py-3 text-center sm:mb-3 sm:px-6 sm:py-3.5">
-        <h1 data-testid="track-heading" className="track-page-heading text-[2.55rem] sm:text-[3.35rem]">
+    <div className="mx-auto max-w-2xl">
+      <div className="track-page-stage mb-4 rounded-[1.6rem] border border-white bg-white/80 px-4 py-5 text-center shadow-sm sm:px-6 sm:py-7">
+        <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-muted">Sourcing Center · Global logistics</p>
+        <h1 data-testid="track-heading" className="track-page-heading text-[1.95rem] sm:text-[2.8rem]">
           FREE GLOBAL PACKAGE TRACKER
         </h1>
+        <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-muted">Track your package, check carrier updates and follow its journey in one place.</p>
       </div>
       <p className="sr-only" aria-live="polite" data-testid="track-live">
         {announcement}
       </p>
       <TrackCarrierStrip />
-      <form onSubmit={onSubmit} className="flex flex-col gap-3 sm:flex-row sm:items-stretch">
+      <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3 rounded-[1.5rem] border border-line bg-paper-elevated p-3 shadow-sm sm:flex-row sm:items-stretch">
         <label htmlFor="tracking-number" className="sr-only">
           Tracking number
         </label>
@@ -444,8 +446,10 @@ export function TrackLookup() {
             onChange={(event) => setNumber(event.target.value)}
             autoComplete="off"
             spellCheck={false}
-            placeholder="Tracking number"
-            className="track-number-input relative z-[1] h-full w-full rounded-2xl border border-transparent bg-paper px-4 py-3 text-base text-ink outline-none"
+            placeholder="Enter tracking number"
+            autoCapitalize="characters"
+            enterKeyHint="search"
+            className="track-number-input relative z-[1] h-full min-h-[3.25rem] w-full rounded-xl border border-line bg-paper px-4 py-3 text-base text-ink outline-none"
           />
         </span>
         <span className="track-search-shell w-full sm:w-auto" data-testid="track-search-shell">
@@ -456,78 +460,35 @@ export function TrackLookup() {
             aria-busy={pending}
             className="track-search-btn relative z-[1] inline-flex w-full items-center justify-center gap-2 rounded-2xl px-3 focus-visible:outline-none disabled:cursor-not-allowed sm:w-auto sm:px-5"
           >
-            {pending ? <span className="track-search-spin" aria-hidden /> : null}
+            {pending ? <span className="track-search-spin" aria-hidden /> : <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>}
             <span className="track-search-word">{pending ? "Searching" : "Search"}</span>
           </button>
         </span>
       </form>
+      <p className="mt-2 text-center text-xs text-muted">Free tracking · Updates depend on the carrier</p>
       {showSourcingCard ? <TrackSourcingCard /> : null}
       <style>{`
-        @property --track-angle {
-          syntax: "<angle>";
-          inherits: false;
-          initial-value: 0deg;
-        }
-        .track-number-shell,
-        .track-search-shell {
+        .track-number-shell, .track-search-shell {
           position: relative;
           display: flex;
-          isolation: isolate;
           border-radius: 1rem;
         }
-        .track-number-shell::before,
-        .track-search-shell::before,
-        .track-number-shell::after,
-        .track-search-shell::after {
-          content: "";
-          position: absolute;
-          pointer-events: none;
-          background: conic-gradient(
-            from var(--track-angle),
-            #f08cba 0deg,
-            #f5b27a 52deg,
-            #f0d56a 104deg,
-            #8fd48a 156deg,
-            #7ecfec 208deg,
-            #9aafef 260deg,
-            #d7a6ee 312deg,
-            #f08cba 360deg
-          );
-          animation: track-edge-run 6s linear infinite;
-        }
-        .track-number-shell::before,
-        .track-search-shell::before {
-          inset: -3px;
-          z-index: 2;
-          border-radius: 1.2rem;
-          padding: 3px;
-          -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-          -webkit-mask-composite: xor;
-          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-          mask-composite: exclude;
-        }
-        .track-number-shell::after,
-        .track-search-shell::after {
-          inset: -8px;
-          z-index: 0;
-          border-radius: 1.4rem;
-          filter: blur(7px);
-          opacity: 0.72;
-        }
+        .track-number-shell { box-shadow: inset 0 1px 3px #1717170a; }
+        .track-search-shell { transition: transform 160ms ease; }
         .track-number-input:focus {
           box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px #d60000;
         }
         .track-search-btn {
-          background: #e10600;
+          background: linear-gradient(160deg, #ed4549 0%, #d51520 60%, #b60d17 100%);
           color: #fff;
           font-family: var(--font-fraunces), var(--font-playfair), "Times New Roman", Georgia, serif;
           min-height: 3.25rem;
-          font-size: clamp(1.42rem, 8vw, 1.68rem);
+          font-size: 1.1rem;
           font-weight: 750;
           letter-spacing: -0.04em;
           line-height: 1;
           padding-block: 0.7rem;
-          box-shadow: inset 0 -4px 0 #9d0400;
+          box-shadow: inset 0 1px 0 #ffffff65, 0 4px 10px #b60d1722;
           transition: transform 200ms cubic-bezier(0.34, 1.4, 0.64, 1);
         }
         .track-search-word { display: block; }
@@ -556,7 +517,7 @@ export function TrackLookup() {
           letter-spacing: -0.045em;
           line-height: 0.95;
           text-wrap: balance;
-          animation: track-heading-in 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+          text-shadow: 0 1px 0 #ffffff;
         }
         .track-greeting-name {
           color: var(--accent);
@@ -655,9 +616,20 @@ function ResultCard({
   const events = newestFirst(shipment.events);
   const forwarder = shipment.carrier.resolution === "forwarder";
   const headingId = timelineRef ? "track-timeline-heading" : undefined;
+  const [copied, setCopied] = useState(false);
+  const phase = shipmentPhase(shipment.status);
+  async function copyTracking() {
+    try { await navigator.clipboard.writeText(shipment.trackingNumber); setCopied(true); }
+    catch { setCopied(false); }
+  }
   return (
-    <section className="mt-6 space-y-4" data-testid="track-result">
-      <div className="rounded-[1.75rem] border border-line bg-paper-elevated p-5 sm:p-6">
+    <section className="mt-5 space-y-3" data-testid="track-result">
+      <div className="rounded-[1.75rem] border border-white bg-paper-elevated p-4 shadow-sm sm:p-6">
+        <div className="mb-4 flex items-start justify-between gap-3 rounded-2xl border border-line bg-paper px-3 py-3">
+          <div className="min-w-0"><p className="text-[10px] font-semibold uppercase tracking-widest text-muted">Tracking number</p><p className="mt-1 break-all font-mono text-sm font-semibold text-ink">{shipment.trackingNumber}</p></div>
+          <button type="button" onClick={copyTracking} className="shrink-0 rounded-full border border-line px-3 py-2 text-xs font-semibold text-ink" aria-live="polite">{copied ? "Copied" : "Copy"}</button>
+        </div>
+        <span className={`mb-2 inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${phase === "delivered" ? "bg-emerald-50 text-emerald-800" : phase === "in_transit" ? "bg-blue-50 text-blue-800" : "bg-paper text-muted"}`}><span className="h-2 w-2 rounded-full bg-current" aria-hidden="true"/>{phase === "delivered" ? "Delivered" : phase === "in_transit" ? "In transit" : phase === "preparing" ? "Preparing shipment" : "Carrier update"}</span>
         {shipment.greeting ? <GreetingLine greeting={shipment.greeting} /> : null}
         <p className={`${shipment.greeting ? "mt-4" : ""} text-[11px] font-semibold uppercase tracking-[0.16em] text-muted`}>Status</p>
         <div className="mt-2">
@@ -669,6 +641,7 @@ function ResultCard({
           </div>
         ) : null}
         {!forwarder && shipment.carrier.name ? <p className="mt-4 text-sm text-ink">{carrierCopy(shipment)}</p> : null}
+        {shipment.lastUpdated ? <p className="mt-3 break-words text-xs text-muted">Last updated: {shipment.lastUpdated}</p> : null}
         {shipment.eta ? (
           <p className="mt-3 text-sm text-ink">
             <span className="text-muted">ETA </span>
@@ -683,18 +656,21 @@ function ResultCard({
         id={timelineRef ? "track-timeline" : undefined}
         data-testid="track-timeline"
         aria-labelledby={headingId}
-        className="scroll-mt-32 rounded-[1.75rem] border border-line bg-paper-elevated p-5 outline-none focus-visible:ring-2 focus-visible:ring-accent sm:p-6"
+        className="scroll-mt-24 rounded-[1.75rem] border border-line bg-paper-elevated p-4 shadow-sm outline-none focus-visible:ring-2 focus-visible:ring-accent sm:p-6"
       >
         <h3 id={headingId} className="font-display text-xl font-semibold text-ink">
           Timeline
         </h3>
+        <p className="mt-1 text-xs text-muted">Latest carrier updates first</p>
         {shipment.timeNote ? <p className="mt-2 text-xs text-muted">{shipment.timeNote}</p> : null}
         {events.length === 0 ? (
           <p className="mt-3 text-sm text-muted">No carrier events are stored.</p>
         ) : (
           <ol className="mt-4 space-y-5">
             {events.map((event, index) => (
-              <li key={`${event.time ?? "t"}-${index}`} data-testid="track-event" className="border-l-2 border-line pl-4">
+              <li key={`${event.time ?? "t"}-${index}`} data-testid="track-event" className={`relative ml-1 border-l-2 pl-5 pb-2 ${index === 0 ? "border-accent" : "border-line"}`}>
+                <span aria-hidden="true" className={`absolute -left-[6px] top-1 h-2.5 w-2.5 rounded-full ring-4 ring-paper-elevated ${index === 0 ? "bg-accent" : "bg-line"}`} />
+                {index === 0 ? <span className="mb-2 inline-block rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-accent">Latest update</span> : null}
                 <Gloss text={event.description || event.status} />
                 {event.description && event.status && event.description !== event.status ? (
                   <div className="mt-2">
@@ -716,7 +692,7 @@ function ResultCard({
           data-testid="track-refresh"
           onClick={onRefresh}
           disabled={refreshing}
-          className="mt-4 rounded-full border border-line px-4 py-2 text-sm text-ink disabled:opacity-60"
+          className="mt-4 w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm font-semibold text-ink disabled:opacity-60 sm:w-auto"
         >
           {refreshing ? "Queuing refresh…" : "Refresh"}
         </button>
