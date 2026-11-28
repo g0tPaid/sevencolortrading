@@ -25,10 +25,32 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
   const url = new URL('/api/v1/partner-shipments/' + code, portalOrigin);
   if (query.get('view') === 'grid') url.searchParams.set('view', 'grid');
   if (query.get('enriched') === '1') url.searchParams.set('enriched', '1');
-  // The share URL stays short and branded, but browsers load the portal directly.
-  // Avoid fetching, buffering, rewriting and serving a second copy of private HTML.
-  return new Response(null, {
-    status: 307,
-    headers: { ...privacyHeaders, Location: url.toString() },
-  });
+  url.searchParams.set('brand', 'sourcing-center');
+  try {
+    const requestHeaders = new Headers();
+    // Only automatic refreshes need conditional requests; initial navigation must receive HTML.
+    if (query.get('enriched') === '1') {
+      const etag = request.headers.get('if-none-match');
+      if (etag) requestHeaders.set('if-none-match', etag);
+    }
+    const upstream = await fetch(url, { headers: requestHeaders, cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(30000) });
+    const headers = new Headers(privacyHeaders);
+    for (const key of ['content-security-policy', 'etag']) {
+      const value = upstream.headers.get(key);
+      if (value) headers.set(key, value);
+    }
+    if (upstream.status === 304) return new Response(null, { status: 304, headers });
+    if (!upstream.ok) return genericPage(upstream.status === 404 ? 404 : 503, upstream.status === 404 ? 'This private link is unavailable.' : 'Your dashboard is temporarily unavailable. Please try again.');
+    // The branded upstream representation is ready to stream, without another HTML buffer.
+    if (upstream.headers.get('x-portal-representation') === 'sourcing-center') {
+      return new Response(upstream.body, { status: 200, headers });
+    }
+    // Maintain compatibility during the rolling SoloFlow release.
+    const html = (await upstream.text())
+      .replace('Customer orders &amp; shipments · SoloFlow', 'Customer orders &amp; shipments · Sourcing Center')
+      .replace(/(src="|url\(')(\/(?:icons|uploads)\/)/g, '$1' + portalOrigin + '$2');
+    return new Response(html, { status: 200, headers });
+  } catch {
+    return genericPage(503, 'Your dashboard is temporarily unavailable. Please try again.');
+  }
 }
