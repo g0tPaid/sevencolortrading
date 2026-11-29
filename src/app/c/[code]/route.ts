@@ -26,6 +26,18 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
   if (query.get('view') === 'grid') url.searchParams.set('view', 'grid');
   if (query.get('enriched') === '1') url.searchParams.set('enriched', '1');
   url.searchParams.set('brand', 'sourcing-center');
+  const qcPhoto = query.get('qcPhoto');
+  if (qcPhoto !== null) {
+    if (!/^[a-z0-9]{20,40}$/.test(qcPhoto)) return new Response(null, { status: 404, headers: privacyHeaders });
+    url.searchParams.set('qcPhoto', qcPhoto);
+    try {
+      const image = await fetch(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(20000) });
+      if (!image.ok || image.headers.get('content-type')?.split(';')[0] !== 'image/jpeg') {
+        return new Response(null, { status: image.status === 404 ? 404 : 503, headers: privacyHeaders });
+      }
+      return new Response(image.body, { headers: { ...privacyHeaders, 'Content-Type': 'image/jpeg', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" } });
+    } catch { return new Response(null, { status: 503, headers: privacyHeaders }); }
+  }
   try {
     const requestHeaders = new Headers();
     // Only automatic refreshes need conditional requests; initial navigation must receive HTML.
