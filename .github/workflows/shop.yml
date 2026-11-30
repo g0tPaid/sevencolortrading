@@ -14,6 +14,6 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: node --import tsx --test src/lib/shop/model.test.ts src/lib/shop/commerce.test.ts
       - run: npm run typecheck
-      - run: node --import tsx --test src/lib/shop/model.test.ts
       - run: npm run build

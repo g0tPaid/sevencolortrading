@@ -1,14 +1,15 @@
-export type Product = { id:string; title:string; description:string; image:string; price:number; stock:number; brand:string; gtin:string; mpn:string; identifierExists:boolean; approved:boolean; sourceId:string };
-export type Policies = { shipping:string; returns:string; payment:string; privacy:string; terms:string; countries:string; shippingPrice:number; approved:boolean };
-export const emptyPolicies:Policies={shipping:"",returns:"",payment:"",privacy:"",terms:"",countries:"",shippingPrice:0,approved:false};
-export const emptyProduct:Product={id:"",title:"",description:"",image:"",price:0,stock:0,brand:"",gtin:"",mpn:"",identifierExists:true,approved:false,sourceId:""};
+import {productFields,policyFields,type Tier,type ShippingRate,type ReturnRule,type CurrencyRate} from "./commerce";
+export type Product = { id:string; title:string; description:string; image:string; price:number; stock:number; brand:string; gtin:string; mpn:string; identifierExists:boolean; approved:boolean; sourceId:string; category?:string; collections?:string[]; weight?:number; length?:number; width?:number; height?:number; tiers?:Tier[] };
+export type Policies = { shipping:string; returns:string; payment:string; privacy:string; terms:string; countries:string; shippingPrice:number; approved:boolean; rates?:ShippingRate[]; returnsByMarket?:ReturnRule[]; currencies?:CurrencyRate[] };
+export const emptyPolicies:Policies={shipping:"",returns:"",payment:"",privacy:"",terms:"",countries:"",shippingPrice:0,approved:false,rates:[],returnsByMarket:[],currencies:[]};
+export const emptyProduct:Product={id:"",title:"",description:"",image:"",price:0,stock:0,brand:"",gtin:"",mpn:"",identifierExists:true,approved:false,sourceId:"",category:"",collections:[],weight:0,length:0,width:0,height:0,tiers:[]};
 export const base="https://sourcing.center";
 export function money(cents:number){return (cents/100).toFixed(2)+" USD"}
 export function clean(v:unknown,max:number){return typeof v==="string"?v.trim().slice(0,max):""}
 export function integer(v:unknown,min:number,max:number){if(typeof v!=="number"||!Number.isSafeInteger(v)||v<min||v>max)throw Error("Invalid numeric value");return v}
 export function imageUrl(v:unknown){const u=new URL(clean(v,2000));if(u.protocol!=="https:"||u.username||u.password||u.port||!u.hostname.includes(".")||!(/\.(jpe?g|png|webp)(?:$|\?)/i.test(u.pathname+u.search)))throw Error("Use a public HTTPS JPG, PNG or WebP product image.");return u.href}
 export function validateProduct(v:Record<string,unknown>):Product{
- const p={id:clean(v.id,80),title:clean(v.title,150),description:clean(v.description,5000),image:clean(v.image,2000),price:integer(v.price,0,100000000),stock:integer(v.stock,0,1000000),brand:clean(v.brand,70),gtin:clean(v.gtin,14),mpn:clean(v.mpn,70),identifierExists:v.identifierExists!==false,approved:v.approved===true,sourceId:clean(v.sourceId,20)};
+ const p={id:clean(v.id,80),title:clean(v.title,150),description:clean(v.description,5000),image:clean(v.image,2000),price:integer(v.price,0,100000000),stock:integer(v.stock,0,1000000),brand:clean(v.brand,70),gtin:clean(v.gtin,14),mpn:clean(v.mpn,70),identifierExists:v.identifierExists!==false,approved:v.approved===true,sourceId:clean(v.sourceId,20),...productFields(v)};
  if(!/^[a-z0-9][a-z0-9-]{0,79}$/.test(p.id)||!p.title)throw Error("Enter a unique lowercase SKU and product title.");
  if(p.image)p.image=imageUrl(p.image);
  if(p.gtin&&!/^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(p.gtin))throw Error("Invalid GTIN length.");
@@ -19,8 +20,9 @@ export function validateProduct(v:Record<string,unknown>):Product{
 export function validatePolicies(v:Record<string,unknown>):Policies{
  const countries=clean(v.countries,300).toUpperCase().split(/[\s,]+/).filter(Boolean);
  if(countries.some(c=>!/^[A-Z]{2}$/.test(c)))throw Error("Use comma-separated two-letter country codes.");
- const p={shipping:clean(v.shipping,12000),returns:clean(v.returns,12000),payment:clean(v.payment,12000),privacy:clean(v.privacy,12000),terms:clean(v.terms,12000),countries:[...new Set(countries)].join(","),shippingPrice:integer(v.shippingPrice,0,1000000),approved:v.approved===true};
- if(p.approved&&(!p.countries||[p.shipping,p.returns,p.payment,p.privacy,p.terms].some(x=>x.length<30)))throw Error("Complete all five actual policies and supported destinations before approval.");
+ const p={shipping:clean(v.shipping,12000),returns:clean(v.returns,12000),payment:clean(v.payment,12000),privacy:clean(v.privacy,12000),terms:clean(v.terms,12000),countries:[...new Set(countries)].join(","),shippingPrice:integer(v.shippingPrice,0,1000000),approved:v.approved===true,...policyFields(v)};
+ p.countries=p.rates.filter(x=>x.enabled).map(x=>x.country).join(",");
+ if(p.approved&&(!p.countries||!p.rates.filter(x=>x.enabled).every(r=>p.returnsByMarket.some(x=>x.country===r.country))||[p.shipping,p.returns,p.payment,p.privacy,p.terms].some(x=>x.length<30)))throw Error("Complete all five actual policies and supported destinations before approval.");
  return p;
 }
 export type CartLine={id:string;quantity:number};
