@@ -11,6 +11,7 @@ export function products(){return database().prepare("SELECT data FROM shop_prod
 export function product(id:string){const r=database().prepare("SELECT data FROM shop_products WHERE id=?").get(id);return r?decode<Product>(r.data):null}
 export function saveProduct(p:Product){database().prepare("INSERT INTO shop_products(id,data) VALUES(?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data").run(p.id,JSON.stringify(p));return p}
 export function policies():Policies{const r=database().prepare("SELECT data FROM shop_policies WHERE id=1").get();return r?decode<Policies>(r.data):emptyPolicies}
+export function editProduct(p:Product,expectedStock:unknown,editing:boolean){return transaction(()=>{const current=product(p.id);if(editing&&(!current||current.stock!==expectedStock))throw Error("Stock changed while editing. Reload the product and try again.");if(!editing&&current)throw Error("SKU already exists. Edit the existing product.");return saveProduct(p)})}
 export function savePolicies(p:Policies){database().prepare("INSERT INTO shop_policies(id,data) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data").run(JSON.stringify(p));return p}
 export function checkoutReady(p=policies()){return p.approved&&process.env.SHOP_CHECKOUT_ENABLED==="true"&&Boolean(/^(sk|rk)_live_/.test(process.env.SHOP_STRIPE_SECRET_KEY||"")&&process.env.SHOP_STRIPE_WEBHOOK_SECRET?.startsWith("whsec_"))}
 export type Order={id:string; lines:{product:Product;quantity:number}[]; total:number; shipping:number; countries:string; status:string; created:string;session?:string};

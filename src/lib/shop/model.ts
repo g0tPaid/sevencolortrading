@@ -25,7 +25,8 @@ export function validatePolicies(v:Record<string,unknown>):Policies{
 }
 export type CartLine={id:string;quantity:number};
 export function validateCart(v:unknown):CartLine[]{if(!Array.isArray(v)||!v.length||v.length>20)throw Error("Select 1–20 different products.");const seen=new Set<string>();return v.map(x=>{if(!x||typeof x!=="object"||typeof x.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(x.id)||seen.has(x.id))throw Error("Invalid or duplicate product.");seen.add(x.id);return {id:x.id,quantity:integer(x.quantity,1,100)}})}
-const esc=(v:unknown)=>String(v).replace(/[<>&"']/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&apos;"}[c]||c));
+const xmlEscapes:Record<string,string>={"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;","'":"&apos;"};
+const esc=(v:unknown)=>String(v).replace(/[<>&"']/g,c=>xmlEscapes[c]||c);
 export function merchantFeed(products:Product[],ready:boolean){
  const items=ready?products.filter(p=>p.approved).map(p=>"<item>"+Object.entries({id:p.id,title:p.title,description:p.description,link:base+"/shop/"+p.id,image_link:p.image,availability:p.stock>0?"in_stock":"out_of_stock",price:money(p.price),condition:"new",...(p.brand?{brand:p.brand}:{}),...(p.gtin?{gtin:p.gtin}:{}),...(p.mpn?{mpn:p.mpn}:{}),identifier_exists:p.identifierExists?"yes":"no"}).map(([k,v])=>"<g:"+k+">"+esc(v)+"</g:"+k+">").join("")+"</item>").join(""):"";
  return '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel><title>Sourcing Center Shop</title><link>'+base+'/shop</link><description>Reviewed retail products</description>'+items+'</channel></rss>';
