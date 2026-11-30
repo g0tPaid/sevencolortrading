@@ -1,0 +1,16 @@
+import {readJson,json,sameOrigin,clientKey} from "@/lib/tracking/http";
+import {validateCart,base} from "@/lib/shop/model";
+import {preview,reserve,attachSession,releaseRejected,checkoutReady} from "@/lib/shop/store";
+export const runtime="nodejs";export const dynamic="force-dynamic";
+const limits=new Map<string,{count:number,until:number}>();let global={count:0,until:0};
+function allowed(req:Request){const now=Date.now();if(global.until<now)global={count:0,until:now+60000};if(global.count>=20)return false;const key=clientKey(req);if(limits.size>1000)for(const [k,v] of limits)if(v.until<now)limits.delete(k);if(limits.size>=2000&&!limits.has(key))return false;const p=limits.get(key);const v=p&&p.until>now?p:{count:0,until:now+60000};if(v.count>=3)return false;v.count++;global.count++;limits.set(key,v);return true}
+export async function POST(req:Request){if(!sameOrigin(req))return json({error:"Invalid origin"},403);try{const b=await readJson(req,20000);const cart=validateCart(b.cart);if(b.action==="preview")return json(preview(cart));if(b.action!=="pay")return json({error:"Unknown action"},400);if(!checkoutReady())return json({error:"Online checkout is not yet available."},503);if(b.acceptTerms!==true)return json({error:"Review and accept the shop policies."},400);if(!allowed(req))return json({error:"Try again in a minute."},429);const o=reserve(cart);
+ const p=new URLSearchParams({mode:"payment","payment_method_types[0]":"card",success_url:base+"/shop/checkout/success",cancel_url:base+"/shop/cart",client_reference_id:o.id,"metadata[shop_order]":o.id,expires_at:String(Math.floor(Date.now()/1000)+31*60)});
+ o.countries.split(",").forEach((c,i)=>p.set("shipping_address_collection[allowed_countries]["+i+"]",c));
+ p.set("shipping_options[0][shipping_rate_data][type]","fixed_amount");p.set("shipping_options[0][shipping_rate_data][fixed_amount][amount]",String(o.shipping));p.set("shipping_options[0][shipping_rate_data][fixed_amount][currency]","usd");p.set("shipping_options[0][shipping_rate_data][display_name]","Standard shipping");
+ o.lines.forEach((l,i)=>{const k="line_items["+i+"]";p.set(k+"[quantity]",String(l.quantity));p.set(k+"[price_data][currency]","usd");p.set(k+"[price_data][unit_amount]",String(l.product.price));p.set(k+"[price_data][product_data][name]",l.product.title)});
+ let r:Response;try{r=await fetch("https://api.stripe.com/v1/checkout/sessions",{method:"POST",headers:{Authorization:"Bearer "+process.env.SHOP_STRIPE_SECRET_KEY,"Idempotency-Key":o.id,"Content-Type":"application/x-www-form-urlencoded"},body:p,redirect:"error",signal:AbortSignal.timeout(15000)})}catch{return json({error:"Payment session could not be confirmed. Contact support before retrying."},503)}
+ if(!r.ok){if([400,401,403,404].includes(r.status))releaseRejected(o.id);return json({error:"Payment provider unavailable. Contact support."},503)}
+ const data=await r.json();if(typeof data.id!=="string"||!/^cs_(test|live)_[a-zA-Z0-9]+$/.test(data.id)||typeof data.url!=="string"||new URL(data.url).origin!=="https://checkout.stripe.com")return json({error:"Payment session could not be confirmed."},503);
+ attachSession(o.id,data.id);return json({url:data.url});
+ }catch(e){return json({error:e instanceof Error?e.message.slice(0,160):"Checkout unavailable"},400)}}
