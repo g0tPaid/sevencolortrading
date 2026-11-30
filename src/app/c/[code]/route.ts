@@ -32,7 +32,8 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
   const query = new URL(request.url).searchParams;
   const url = new URL('/api/v1/partner-shipments/' + code, portalOrigin);
   if (query.get('view') === 'grid') url.searchParams.set('view', 'grid');
-  if (query.get('orders') === 'active') url.searchParams.set('orders', 'active');
+  const orderFilter = query.get('orders');
+  if (orderFilter === 'active' || orderFilter === 'paid' || orderFilter === 'unpaid') url.searchParams.set('orders', orderFilter);
   if (query.get('enriched') === '1') url.searchParams.set('enriched', '1');
   url.searchParams.set('brand', 'sourcing-center');
   const receipt = query.get('receipt');

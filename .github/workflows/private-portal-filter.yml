@@ -1,0 +1,22 @@
+name: Private portal filter checks
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/app/c/**'
+      - '.github/workflows/private-portal-filter.yml'
+permissions:
+  contents: read
+jobs:
+  portal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --import tsx --test 'src/app/c/[code]/route.test.ts'
+      # Scope this check to the standalone forwarding route and its regression test.
+      - run: npx tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --esModuleInterop 'src/app/c/[code]/route.ts' 'src/app/c/[code]/route.test.ts'
