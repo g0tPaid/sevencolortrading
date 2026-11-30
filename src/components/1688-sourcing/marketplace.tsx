@@ -11,6 +11,23 @@ import { whatsappHref } from "@/lib/whatsapp";
 type Mode = "keyword" | "offer" | "image";
 type Currency = "CNY" | "USD" | "AED";
 type CartItem = { offer: CatalogOffer; quantity: number };
+type LinkItem = { url: string; platform: string; quantity: number; variant: string };
+
+function marketplaceLink(value: string): { url: string; platform: string } | null {
+  try {
+    const url = new URL(value.trim());
+    if (url.protocol !== "https:" || url.username || url.password || url.port || url.href.length > 300) return null;
+    const allowed = [
+      { name: "1688", hosts: ["detail.1688.com", "m.1688.com", "qr.1688.com", "www.1688.com"] },
+      { name: "Taobao", hosts: ["item.taobao.com", "m.taobao.com", "h5.m.taobao.com", "m.tb.cn", "detail.tmall.com"] },
+      { name: "Weidian", hosts: ["weidian.com", "www.weidian.com", "k.youshop10.com"] },
+    ];
+    const platform = allowed.find(p => p.hosts.includes(url.hostname));
+    if (!platform || url.pathname === "/") return null;
+    url.hash = "";
+    return { url: url.href, platform: platform.name };
+  } catch { return null; }
+}
 type Sort = "" | "price-asc" | "price-desc" | "sales-desc";
 
 const categories = [
@@ -83,6 +100,23 @@ export function Marketplace1688({ connected }: { connected: boolean }) {
   const [status, setStatus] = useState("");
   const [loading, setLoading] = useState(false);
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [linkCart, setLinkCart] = useState<LinkItem[]>([]);
+  const [productLink, setProductLink] = useState("");
+  const [linkQuantity, setLinkQuantity] = useState(1);
+  const [variant, setVariant] = useState("");
+  const [linkError, setLinkError] = useState("");
+  const count = cart.length + linkCart.length;
+  function addLink(event: FormEvent) {
+    event.preventDefault();
+    setLinkError("");
+    const item = marketplaceLink(productLink);
+    if (!item) { setLinkError("Paste a valid HTTPS product or share link from 1688, Taobao or Weidian (up to 300 characters)."); return; }
+    if (count >= 6) { setLinkError("Submit this cart before adding more than six products."); return; }
+    if (linkCart.some(row => row.url === item.url && row.variant === variant.trim())) { setLinkError("This product and variant are already in your cart."); return; }
+    setLinkCart(previous => [...previous, { ...item, quantity: linkQuantity, variant: variant.trim() }]);
+    setProductLink(""); setVariant(""); setLinkQuantity(1);
+    setNotice("Product link added. Our buying team will confirm price and stock.");
+  }
   const [quoteSeed, setQuoteSeed] = useState<{ description: string; version: number } | null>(null);
   const [notice, setNotice] = useState("");
   const requestRef = useRef<AbortController | null>(null);
@@ -123,13 +157,14 @@ export function Marketplace1688({ connected }: { connected: boolean }) {
   function onSearch(e: FormEvent) { e.preventDefault(); void search(); }
   function addOffer(offer: CatalogOffer) {
     if (cart.some(row => row.offer.id === offer.id)) { setNotice("This product is already in your quote cart."); return; }
-    if (cart.length >= 12) { setNotice("Your quote cart holds up to 12 products. Submit this request before starting another."); return; }
+    if (count >= 6) { setNotice("Your cart holds up to six products. Submit this request before starting another."); return; }
     setCart(previous => [...previous, { offer, quantity: offer.moq ?? 1 }]); setNotice(`${offer.title.slice(0, 70)} added to the quote cart.`);
   }
 
   function openQuote() {
-    const context = cart.length ? cart.map(({ offer, quantity }, index) => `${index + 1}. ${offer.title.slice(0, 150)}\n1688 ID ${offer.id} | ${offer.url}\nRequested quantity: ${quantity}`).join("\n\n") : `${mode === "offer" ? "1688 link or ID" : "Product to source"}: ${query.trim() || (image ? image.name : "Please describe the product")}`;
-    setQuoteSeed({ description: `1688 sourcing request\n${context}\n\nAdditional specifications / destination: `, version: ++quoteVersion.current });
+    const items = [...cart.map(({ offer, quantity }) => `${offer.title.slice(0, 150)}\n1688 ID ${offer.id} | ${offer.url}\nRequested quantity: ${quantity}`), ...linkCart.map(row => `${row.platform} product: ${row.url}\nQuantity: ${row.quantity}\nSize / color / variant: ${row.variant || "To confirm"}`)];
+    const context = items.length ? items.map((item, index) => `${index + 1}. ${item}`).join("\n\n") : `${mode === "offer" ? "1688 link or ID" : "Product to source"}: ${query.trim() || (image ? image.name : "Please describe the product")}`;
+    setQuoteSeed({ description: `China shopping agent purchase request\n${context}\n\nAdditional specifications / destination: `, version: ++quoteVersion.current });
     setTimeout(() => quoteRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }
 
@@ -139,10 +174,31 @@ export function Marketplace1688({ connected }: { connected: boolean }) {
       <Container className="relative">
         <div className="inline-flex items-center gap-2 rounded-full border border-line bg-canvas px-3 py-1.5 text-xs font-medium text-muted"><span className="size-2 rounded-full bg-emerald-500" /> China sourcing desk · Online requests</div>
         <div className="mt-5 grid gap-8 lg:grid-cols-[1fr_280px] lg:items-end">
-          <div><p className="section-kicker">1688 marketplace</p><h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">Find products in China.<br /><span className="text-accent">Source with confidence.</span></h1><p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">Discover wholesale offers, compare available supplier prices and send selected products to our Xiamen team for a verified sourcing quote.</p></div>
+          <div><p className="section-kicker">China shopping agent · 1688 · Taobao · Weidian</p><h1 className="mt-3 max-w-3xl font-display text-4xl font-semibold tracking-tight text-ink sm:text-6xl">Shop directly from China.<br /><span className="text-accent">We buy, check & ship.</span></h1><p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">Paste a product link from 1688, Taobao or Weidian. Build a cart and our Xiamen team will verify the products, arrange purchasing after approval, photograph arrivals and organize shipping.</p></div>
           <div className="rounded-2xl border border-line bg-canvas/80 p-5"><p className="text-xs font-semibold uppercase tracking-widest text-muted">How it works</p><ul className="mt-3 space-y-3 text-sm text-ink"><li className="flex items-center gap-2"><Search className="shrink-0 text-accent" size={17} /> Find your product</li><li className="flex items-center gap-2"><ShieldCheck className="shrink-0 text-accent" size={17} /> We verify price & supplier</li><li className="flex items-center gap-2"><Truck className="shrink-0 text-accent" size={17} /> We arrange QC & shipping</li></ul></div>
         </div>
+        <div className="glass-card mt-8 rounded-[1.75rem] p-4 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div><p className="section-kicker">Buy for me</p><h2 className="mt-1 font-display text-2xl font-semibold text-ink">Paste a product link</h2></div>
+            <div className="flex flex-wrap gap-2 text-xs font-semibold">{[{ name: "1688", url: "https://www.1688.com/", color: "#ea580c" }, { name: "Taobao", url: "https://www.taobao.com/", color: "#f97316" }, { name: "Weidian", url: "https://www.weidian.com/", color: "#dc2626" }].map(p => <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="rounded-full border border-line bg-paper px-3 py-2" style={{ color: p.color }}>{p.name} ↗</a>)}</div>
+          </div>
+          <form onSubmit={addLink} className="mt-4 space-y-3">
+            <label className="block text-xs font-medium text-muted">Product URL<input required type="url" maxLength={300} value={productLink} onChange={e => setProductLink(e.target.value)} placeholder="https://detail.1688.com/offer/..." className="mt-1 w-full rounded-xl border border-line bg-paper px-4 py-3 text-sm text-ink" /></label>
+            <div className="grid gap-3 sm:grid-cols-[1fr_100px_auto] sm:items-end">
+              <label className="text-xs font-medium text-muted">Size / color / variant<input value={variant} maxLength={100} onChange={e => setVariant(e.target.value)} placeholder="e.g. Black, size M" className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-3 text-sm text-ink" /></label>
+              <label className="text-xs font-medium text-muted">Quantity<input type="number" min={1} max={100000} required value={linkQuantity} onChange={e => setLinkQuantity(Math.max(1, Math.min(100000, Math.floor(Number(e.target.value)) || 1)))} className="mt-1 w-full rounded-xl border border-line bg-paper px-3 py-3 text-sm text-ink" /></label>
+              <button type="submit" className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-white"><ShoppingCart size={17} /> Add to cart</button>
+            </div>
+            {linkError && <p role="alert" className="text-sm text-accent">{linkError}</p>}
+            <p className="text-xs text-muted">Price and stock are verified by our team. No payment or automatic purchase is made when you add a link.</p>
+          </form>
+          <a href="#shopping-cart" className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-accent"><ShoppingCart size={16} /> View cart ({count})</a>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {[{ title: "My orders & QC", description: "Use your private customer dashboard", icon: Camera }, { title: "My warehouse", description: "Request storage or consolidation", icon: Package }, { title: "My parcels", description: "Track international shipments", icon: Truck }, { title: "Payments", description: "Receive a verified quote first", icon: ShieldCheck }].map((item, index) => <div key={item.title} className="glass-card rounded-2xl p-3 sm:p-4"><item.icon size={20} className="text-accent" /><p className="mt-2 text-sm font-semibold text-ink">{item.title}</p><p className="mt-1 text-xs text-muted">{item.description}</p>{index === 0 ? <a href={whatsappHref("Hello, please send my private Sourcing Center customer dashboard link.")} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-xs font-medium text-accent">Request my link</a> : index === 1 ? <Link href="/3pl" className="mt-2 inline-block text-xs font-medium text-accent">Warehouse services</Link> : index === 2 ? <Link href="/track" className="mt-2 inline-block text-xs font-medium text-accent">Track parcel</Link> : <span className="mt-2 inline-block text-xs text-muted">No online wallet yet</span>}</div>)}
+        </div>
         <div className="mt-9 rounded-[1.5rem] border border-line bg-paper p-3 shadow-lg sm:p-5">
+          <p className="mb-3 text-sm font-semibold text-ink">1688 catalog search</p>
           <div role="group" aria-label="Search type" className="flex flex-wrap gap-2">{modes.map(({ value, label, icon: Icon }) => <button key={value} type="button" aria-pressed={mode === value} onClick={() => resetMode(value)} className={`inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium sm:px-4 sm:text-sm ${mode === value ? "bg-accent text-white" : "bg-canvas text-muted hover:text-ink"}`}><Icon size={15} />{label}</button>)}</div>
           <form onSubmit={onSearch} className="mt-4">
             {mode === "image" ? <div className="rounded-xl border border-dashed border-line bg-canvas p-4"><label className="flex flex-col gap-2 text-sm font-medium text-ink">Choose a product photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setImage(e.target.files?.[0] ?? null)} className="mt-1 w-full text-xs text-muted file:mr-3 file:rounded-lg file:border-0 file:bg-paper file:px-3 file:py-2 file:text-ink" /></label><label className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} className="mt-0.5 accent-accent" /> I agree to send this product image to 1688 for a match. Do not upload personal or confidential photos.</label></div> : <div className="flex items-center gap-3 rounded-xl border border-line bg-canvas px-4 py-1"><Search className="shrink-0 text-muted" size={20} /><input name="q" aria-label={mode === "offer" ? "1688 product link or offer ID" : "Search 1688 products"} autoComplete="off" value={query} onChange={e => setQuery(e.target.value)} maxLength={mode === "keyword" ? 100 : 500} placeholder={mode === "offer" ? "Paste a full 1688 product link or ID" : "Search products, e.g. office chair, packaging, LED lamp…"} className="min-w-0 flex-1 bg-transparent py-3 text-sm text-ink outline-none sm:text-base" /></div>}
@@ -161,13 +217,13 @@ export function Marketplace1688({ connected }: { connected: boolean }) {
           {!loading && (!result || result.offers.length === 0) && <div className="rounded-2xl border border-line bg-paper p-7 text-center shadow-sm sm:p-10"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent"><Package size={27} /></div><h3 className="mt-4 font-display text-xl font-semibold text-ink">{status ? "Let's find your product" : connected ? "Start with a search" : "Find your product with our China desk"}</h3><p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted">{status || (connected ? "Search using a keyword, full product link or photo to see matching 1688 offers." : "Live supplier listings will appear when approved API access is connected. For now, send any 1688 link, product idea or photo and we'll verify supplier options, availability and pricing.")}</p><div className="mt-5 flex flex-wrap justify-center gap-2"><button type="button" onClick={openQuote} className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white">Request a sourcing quote</button><a href="https://www.1688.com/" rel="noopener noreferrer" target="_blank" className="inline-flex items-center gap-1 rounded-full border border-line px-5 py-2.5 text-sm text-ink hover:text-accent">Browse 1688 <ArrowUpRight size={14} /></a></div></div>}
         </div>
       </div>
-      <aside className="rounded-2xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-24"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><ShoppingCart className="text-accent" size={21} /><h2 className="font-display text-xl font-semibold text-ink">Quote cart</h2></div><span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">{cart.length}</span></div><p className="mt-2 text-xs leading-relaxed text-muted">Save products and quantities to one request. No payment is taken here.</p>{notice && <p role="status" className="mt-2 text-xs text-accent">{notice}</p>}
-        {cart.length ? <div className="mt-4 max-h-[400px] space-y-3 overflow-y-auto">{cart.map(({ offer, quantity }) => <div key={offer.id} className="relative rounded-xl border border-line p-3"><button type="button" className="absolute right-2 top-2 text-muted hover:text-accent" aria-label={`Remove ${offer.title}`} onClick={() => setCart(prev => prev.filter(row => row.offer.id !== offer.id))}><X size={16} /></button><p className="pr-5 text-xs font-medium text-ink">{offer.title}</p><label className="mt-2 flex items-center gap-2 text-xs text-muted">Qty <input type="number" min={1} max={100000} value={quantity} onChange={e => setCart(prev => prev.map(row => row.offer.id === offer.id ? { ...row, quantity: Math.max(1, Math.min(100000, Math.floor(Number(e.target.value)) || 1)) } : row))} className="w-20 rounded-md border border-line bg-canvas px-2 py-1 text-ink" /></label></div>)}</div> : <p className="mt-5 rounded-xl bg-canvas p-4 text-center text-xs text-muted">Your quote cart is empty. Add a catalog item or start a custom sourcing request.</p>}
-        <button type="button" onClick={openQuote} className="mt-5 w-full rounded-xl bg-ink px-3 py-3 text-sm font-semibold text-paper hover:opacity-90">{cart.length ? "Request quote for cart" : "Start sourcing request"}</button><Link href="/1688-sourcing" className="mt-3 block text-center text-xs font-medium text-accent">Learn how our 1688 buying service works</Link>
+      <aside id="shopping-cart" className="scroll-mt-28 rounded-2xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-24"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><ShoppingCart className="text-accent" size={21} /><h2 className="font-display text-xl font-semibold text-ink">Shopping cart</h2></div><span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">{count}</span></div><p className="mt-2 text-xs leading-relaxed text-muted">Save products and quantities to one request. No payment is taken here.</p>{notice && <p role="status" className="mt-2 text-xs text-accent">{notice}</p>}
+        {linkCart.length > 0 && <div className="mt-4 space-y-3">{linkCart.map((row, index) => <div key={row.url + row.variant} className="rounded-xl border border-line p-3"><div className="flex items-center justify-between gap-2"><strong className="text-xs text-ink">{row.platform} product</strong><button type="button" aria-label="Remove product link" onClick={() => setLinkCart(prev => prev.filter((_, i) => i !== index))}><X size={16} /></button></div><a className="mt-1 block truncate text-xs text-accent" href={row.url} target="_blank" rel="noopener noreferrer">{row.url}</a>{row.variant && <p className="mt-1 text-xs text-muted">{row.variant}</p>}<label className="mt-2 flex items-center gap-2 text-xs text-muted">Qty <input type="number" min={1} max={100000} value={row.quantity} onChange={e => setLinkCart(prev => prev.map((item, i) => i === index ? { ...item, quantity: Math.max(1, Math.min(100000, Math.floor(Number(e.target.value)) || 1)) } : item))} className="w-20 rounded-md border border-line bg-canvas px-2 py-1 text-ink" /></label></div>)}</div>}{cart.length ? <div className="mt-4 max-h-[400px] space-y-3 overflow-y-auto">{cart.map(({ offer, quantity }) => <div key={offer.id} className="relative rounded-xl border border-line p-3"><button type="button" className="absolute right-2 top-2 text-muted hover:text-accent" aria-label={`Remove ${offer.title}`} onClick={() => setCart(prev => prev.filter(row => row.offer.id !== offer.id))}><X size={16} /></button><p className="pr-5 text-xs font-medium text-ink">{offer.title}</p><label className="mt-2 flex items-center gap-2 text-xs text-muted">Qty <input type="number" min={1} max={100000} value={quantity} onChange={e => setCart(prev => prev.map(row => row.offer.id === offer.id ? { ...row, quantity: Math.max(1, Math.min(100000, Math.floor(Number(e.target.value)) || 1)) } : row))} className="w-20 rounded-md border border-line bg-canvas px-2 py-1 text-ink" /></label></div>)}</div> : count === 0 ? <p className="mt-5 rounded-xl bg-canvas p-4 text-center text-xs text-muted">Your cart is empty. Paste a marketplace product link or add a catalog item.</p> : null}
+        <button type="button" onClick={openQuote} className="mt-5 w-full rounded-xl bg-ink px-3 py-3 text-sm font-semibold text-paper hover:opacity-90">{count ? "Submit purchase request" : "Start sourcing request"}</button><Link href="/1688-sourcing" className="mt-3 block text-center text-xs font-medium text-accent">Learn how our 1688 buying service works</Link>
       </aside>
       {quoteSeed && <div ref={quoteRef} className="scroll-mt-28 lg:col-span-2"><RfqForm key={quoteSeed.version} sourcePath="/1688" defaultDescription={quoteSeed.description} /><a className="mt-4 inline-flex rounded-full border border-line bg-paper px-4 py-2 text-sm font-medium text-ink" href={whatsappHref(quoteSeed.description)} target="_blank" rel="noopener noreferrer">Send the product brief on WhatsApp <ArrowUpRight size={15} /></a></div>}
     </Container>
-    <Container className="pb-12"><div className="rounded-2xl border border-line bg-paper p-5 text-sm leading-relaxed text-muted"><strong className="text-ink">Independent sourcing desk.</strong> Sourcing Center is not 1688 and does not represent itself as an official partner. Available listings originate from the 1688 catalog when connected; we independently confirm quotations, shipping, product compliance and supplier details before orders.</div></Container>
+    <Container className="pb-12"><div className="rounded-2xl border border-line bg-paper p-5 text-sm leading-relaxed text-muted"><strong className="text-ink">Independent sourcing desk.</strong> Sourcing Center is an independent shopping agent, not 1688, Taobao or Weidian and does not represent itself as an official partner of these marketplaces. Available listings originate from the 1688 catalog when connected; we independently confirm quotations, shipping, product compliance and supplier details before orders.</div></Container>
   </>;
 }
 
