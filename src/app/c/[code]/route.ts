@@ -15,7 +15,15 @@ function genericPage(status: number, message: string) {
   return new Response('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + previewTitle + '</title>' + previewMeta + '</head><body><h1>Sourcing Center</h1><p>' + message + '</p></body></html>', { status, headers: { ...privacyHeaders, 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
 }
 export async function GET(request: Request, { params }: { params: Promise<{ code: string }> }) {
-  const { code } = await params;
+  const { code: rawCode } = await params;
+  // Meta's template editor can append its dynamic variable to a URL already containing {{1}}.
+  // Strip only the exact known literal prefix; still require the original 128-bit private alias.
+  const code = /^\{\{1\}\}[A-Za-z0-9_-]{22}$/.test(rawCode) ? rawCode.slice(5) : rawCode;
+  if (code !== rawCode) {
+    const canonical = new URL(request.url);
+    canonical.pathname = '/c/' + code;
+    return new Response(null, { status: 307, headers: { ...privacyHeaders, Location: canonical.pathname + canonical.search } });
+  }
   if (!/^[A-Za-z0-9_-]{22}$/.test(code)) return genericPage(404, 'This private link is unavailable.');
   // Preview services get branding only, never the customer's invoices or identity.
   if (/WhatsApp|facebookexternalhit|Facebot|Twitterbot|TelegramBot|Slackbot|Discordbot|LinkedInBot|SkypeUriPreview|Googlebot|bingbot|Applebot|preview/i.test(request.headers.get('user-agent') || '')) {
