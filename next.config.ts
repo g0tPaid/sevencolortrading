@@ -3,6 +3,13 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  // Only public, non-sensitive assets; private portals and API responses retain their own cache policies.
+  images: { minimumCacheTTL: 86400 },
+  async headers() {
+    return [
+      { source: "/:asset(seven-color-mark-clear.png|dun-bradstreet.png|dun-bradstreet-clear.png|sourcing-center-logo.png|hero-china-port.jpg)", headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] },
+    ];
+  },
   async redirects() {
     return [
       { source: "/private-label-china", destination: "https://sourcing.center/private-label", statusCode: 301 },

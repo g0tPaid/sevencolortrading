@@ -63,7 +63,7 @@ export function V2Hero() {
 
       <Container className="relative max-w-5xl text-center">
         <motion.p
-          initial={{ opacity: 0, y: 10 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           className="section-kicker"
         >
@@ -71,7 +71,7 @@ export function V2Hero() {
         </motion.p>
 
         <motion.div
-          initial={{ opacity: 0, y: 14, scale: 0.98 }}
+          initial={false}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ delay: 0.06, duration: 0.55 }}
           className="mt-3 flex justify-center sm:mt-4"
@@ -91,7 +91,6 @@ export function V2Hero() {
             width={48}
             height={40}
             className="h-7 w-auto object-contain sm:h-8"
-            unoptimized
           />
           <div className="text-left">
             <p className="text-[11px] font-medium text-ink sm:text-xs">
@@ -104,7 +103,7 @@ export function V2Hero() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 18 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.14, duration: 0.55 }}
           className="font-headline mx-auto mt-6 max-w-5xl text-[2.05rem] font-semibold leading-[1.08] text-ink sm:mt-8 sm:text-5xl md:text-6xl lg:text-[4.1rem]"

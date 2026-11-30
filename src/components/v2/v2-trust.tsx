@@ -74,7 +74,6 @@ export function V2Trust() {
               width={72}
               height={62}
               className="h-[62px] w-auto object-contain"
-              unoptimized
             />
             <div>
               <p className="font-display text-xl font-semibold text-ink">

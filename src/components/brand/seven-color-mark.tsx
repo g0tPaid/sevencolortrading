@@ -23,7 +23,6 @@ export function SevenColorMark({
         height={size}
         className="relative z-[1] h-[78%] w-[78%] object-contain"
         priority
-        unoptimized
       />
     </span>
   );

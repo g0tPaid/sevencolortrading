@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import {
   ArrowDown,
   ArrowLeft,
@@ -117,14 +117,25 @@ function StepCard({
 export function V2Workflow() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef);
+  const reducedMotion = useReducedMotion();
+  const [visibleTab, setVisibleTab] = useState(true);
+  useEffect(() => {
+    const sync = () => setVisibleTab(!document.hidden);
+    sync();
+    document.addEventListener('visibilitychange', sync);
+    return () => document.removeEventListener('visibilitychange', sync);
+  }, []);
+  const playing = inView && visibleTab && !reducedMotion;
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || !playing) return;
     const id = window.setInterval(() => {
       setActive((i) => (i + 1) % workflowSteps.length);
     }, 2200);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, playing]);
 
   const progress = ((active + 1) / workflowSteps.length) * 100;
 
@@ -134,7 +145,7 @@ export function V2Workflow() {
   }
 
   return (
-    <section id="workflow" className="section-y scroll-mt-28">
+    <section ref={sectionRef} id="workflow" className="section-y scroll-mt-28">
       <Container>
         <div className="mx-auto max-w-3xl text-center">
           <p className="section-kicker">Workflow</p>
@@ -166,15 +177,18 @@ export function V2Workflow() {
             <motion.div
               className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#b40000] via-[#d60000] to-[#ff5a5a]"
               initial={false}
-              animate={{ width: `${progress}%` }}
+              style={{ width: "100%", originX: 0 }}
+              animate={{ scaleX: progress / 100 }}
               transition={{ type: "spring", stiffness: 120, damping: 20 }}
             />
             <motion.span
-              className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_3px_rgba(214,0,0,0.35)]"
+              className="absolute inset-0"
               initial={false}
-              animate={{ left: `calc(${Math.min(progress, 100)}% - 6px)` }}
+              animate={{ x: `${Math.min(progress, 100) - 100}%` }}
               transition={{ type: "spring", stiffness: 120, damping: 20 }}
-            />
+            >
+              <span className="absolute right-[-6px] top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-white shadow-[0_0_0_3px_rgba(214,0,0,0.35)]" />
+            </motion.span>
           </div>
         </div>
 
@@ -187,7 +201,7 @@ export function V2Workflow() {
           {workflowSteps.map((_, i) => (
             <div key={workflowSteps[i].title} className="flex flex-col items-center gap-2">
               <StepCard index={i} active={active} onSelect={select} />
-              {i < workflowSteps.length - 1 ? <FlowArrow dir="down" lit={active === i} /> : null}
+              {i < workflowSteps.length - 1 ? <FlowArrow dir="down" lit={playing && active === i} /> : null}
             </div>
           ))}
         </div>
@@ -200,9 +214,9 @@ export function V2Workflow() {
         >
           <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-x-2">
             <StepCard index={0} active={active} onSelect={select} />
-            <FlowArrow dir="right" lit={active === 0} />
+            <FlowArrow dir="right" lit={playing && active === 0} />
             <StepCard index={1} active={active} onSelect={select} />
-            <FlowArrow dir="right" lit={active === 1} />
+            <FlowArrow dir="right" lit={playing && active === 1} />
             <StepCard index={2} active={active} onSelect={select} />
           </div>
           <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] gap-x-2">
@@ -211,20 +225,20 @@ export function V2Workflow() {
             <span />
             <span />
             <div className="flex justify-center py-1">
-              <FlowArrow dir="down" lit={active === 2} />
+              <FlowArrow dir="down" lit={playing && active === 2} />
             </div>
           </div>
 
           <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-x-2">
             <StepCard index={5} active={active} onSelect={select} />
-            <FlowArrow dir="left" lit={active === 4} />
+            <FlowArrow dir="left" lit={playing && active === 4} />
             <StepCard index={4} active={active} onSelect={select} />
-            <FlowArrow dir="left" lit={active === 3} />
+            <FlowArrow dir="left" lit={playing && active === 3} />
             <StepCard index={3} active={active} onSelect={select} />
           </div>
           <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] gap-x-2">
             <div className="flex justify-center py-1">
-              <FlowArrow dir="down" lit={active === 5} />
+              <FlowArrow dir="down" lit={playing && active === 5} />
             </div>
             <span />
             <span />
@@ -234,9 +248,9 @@ export function V2Workflow() {
 
           <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-x-2">
             <StepCard index={6} active={active} onSelect={select} />
-            <FlowArrow dir="right" lit={active === 6} />
+            <FlowArrow dir="right" lit={playing && active === 6} />
             <StepCard index={7} active={active} onSelect={select} />
-            <FlowArrow dir="right" lit={active === 7} />
+            <FlowArrow dir="right" lit={playing && active === 7} />
             <StepCard index={8} active={active} onSelect={select} />
           </div>
 
