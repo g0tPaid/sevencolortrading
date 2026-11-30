@@ -1,0 +1,1 @@
+import {ShopCart} from "@/components/shop/cart";export const metadata={title:"Shopping cart",robots:{index:false,follow:false}};export default function Page(){return <><h1 className="mb-6 text-4xl font-semibold">Your shopping cart</h1><ShopCart/></>}

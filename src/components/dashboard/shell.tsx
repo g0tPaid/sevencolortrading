@@ -16,6 +16,7 @@ import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { cn } from "@/lib/utils";
 
 const links = [
+  { href: "/dashboard/shop", label: "Retail shop", icon: Package },
   { href: "/dashboard", label: "Page views", icon: LayoutDashboard },
   { href: "/dashboard/factory-applications", label: "Factory applications", icon: Factory },
   { href: "/dashboard/shipments", label: "Shipments", icon: Package },
