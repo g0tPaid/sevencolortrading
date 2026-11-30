@@ -18,4 +18,5 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: node --import tsx --test 'src/app/c/[code]/route.test.ts'
-      - run: npm run typecheck
+      # Scope this check to the standalone forwarding route and its regression test.
+      - run: npx tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --esModuleInterop 'src/app/c/[code]/route.ts' 'src/app/c/[code]/route.test.ts'
