@@ -37,15 +37,17 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
   if (query.get('enriched') === '1') url.searchParams.set('enriched', '1');
   url.searchParams.set('brand', 'sourcing-center');
   const receipt = query.get('receipt');
-  if (receipt !== null) {
-    if (!receipt.trim() || receipt.length > 250) return new Response(null, { status: 404, headers: privacyHeaders });
-    url.searchParams.set('receipt', receipt);
+  const invoice = query.get('invoice');
+  const documentNumber = receipt ?? invoice;
+  if (documentNumber !== null) {
+    if (!documentNumber.trim() || documentNumber.length > 250) return new Response(null, { status: 404, headers: privacyHeaders });
+    url.searchParams.set(receipt !== null ? 'receipt' : 'invoice', documentNumber);
     try {
       const pdf = await fetch(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(30000) });
       if (!pdf.ok || pdf.headers.get('content-type')?.split(';')[0] !== 'application/pdf') {
         return new Response(null, { status: pdf.status === 404 ? 404 : 503, headers: privacyHeaders });
       }
-      const filename = 'Payment-receipt-' + receipt.replace(/[^a-zA-Z0-9_.-]/g, '_').slice(0, 100) + '.pdf';
+      const filename = (receipt !== null ? 'Payment-receipt-' : 'Invoice-') + documentNumber.replace(/[^a-zA-Z0-9_.-]/g, '_').slice(0, 100) + '.pdf';
       return new Response(pdf.body, { headers: { ...privacyHeaders, 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="' + filename + '"', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" } });
     } catch { return new Response(null, { status: 503, headers: privacyHeaders }); }
   }
