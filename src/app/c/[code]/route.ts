@@ -91,3 +91,16 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
     return genericPage(503, 'Your dashboard is temporarily unavailable. Please try again.');
   }
 }
+
+export async function POST(request: Request, {params}: {params: Promise<{code:string}>}) {
+  const {code}=await params;
+  const origin=request.headers.get('origin');
+  if(!/^[A-Za-z0-9_-]{22}$/.test(code)||!origin||!['https://sourcing.center','https://www.sourcing.center'].includes(origin)||request.headers.get('content-type')?.split(';')[0]!=='application/json') return Response.json({ok:false},{status:403,headers:{'Cache-Control':'private,no-store'}});
+  try {
+    const raw=await request.text();
+    if(raw.length>6000)return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
+    const {number,revision,decision,reason}=JSON.parse(raw);
+    const response=await fetch(portalOrigin+'/api/v1/partner-shipments/'+code,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify({number,revision,decision,reason}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
+    return Response.json({ok:response.ok},{status:response.ok?200:response.status===409?409:response.status===404?404:503,headers:{'Cache-Control':'private,no-store','Referrer-Policy':'no-referrer'}});
+  }catch{return Response.json({ok:false},{status:503,headers:{'Cache-Control':'private,no-store'}})}
+}
