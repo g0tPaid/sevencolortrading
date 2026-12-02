@@ -1,0 +1,1 @@
+import {BuyStorefront} from "@/components/shop/buy-storefront";export const metadata={title:"Buy from China | Sourcing Center",description:"Browse 1688 supplier listings, search products and consolidate purchases with Sourcing Center."};export default function Page(){return <BuyStorefront/>}
