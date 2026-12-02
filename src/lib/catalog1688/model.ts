@@ -3,6 +3,7 @@ export type CatalogOffer = {
   title: string;
   originalTitle?: string;
   image?: string;
+  images?: string[];
   url: string;
   priceCny?: { min: number; max: number };
   moq?: number;

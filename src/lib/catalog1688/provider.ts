@@ -240,6 +240,7 @@ export function normalizeJustOneOffer(value: unknown, detail = false): CatalogOf
   const pricing = object(row.price_info);
   const images = Array.isArray(row.main_imgs) ? row.main_imgs : [];
   const image = safeImage(row.img) || images.map(safeImage).find(Boolean);
+  const gallery = [...new Set([image,...images.slice(0,20).map(safeImage)].filter((value): value is string => Boolean(value)))];
   const min = positive(pricing?.price_min), max = positive(pricing?.price_max);
   const cny = !detail || row.currency === "CNY" || row.currency === "RMB";
   const price = cny ? (min && max && max >= min ? { min, max } : priceRange(detail ? pricing?.price : row.price ?? pricing?.sale_price)) : undefined;
@@ -249,7 +250,7 @@ export function normalizeJustOneOffer(value: unknown, detail = false): CatalogOf
     if (!skuId || !label) return [];
     return [{id:skuId.slice(0,100),label:label.slice(0,250),priceCny:cny ? positive(sku?.sale_price) : undefined,stock:numberOrZero(sku?.stock)}];
   }) : undefined;
-  return { id, title: title.slice(0, 500), url: offerUrl(id), image, priceCny: price, moq: moq && Number.isInteger(moq) ? moq : undefined, variants };
+  return { id, title: title.slice(0, 500), url: offerUrl(id), image, images: gallery, priceCny: price, moq: moq && Number.isInteger(moq) ? moq : undefined, variants };
 }
 
 // Conservative trial cap per running server; set a hard spending limit in the provider dashboard too.
