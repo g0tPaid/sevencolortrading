@@ -1,0 +1,23 @@
+name: Buy catalog checks
+on:
+  pull_request:
+    paths:
+      - 'src/lib/catalog1688/**'
+      - 'src/app/api/buy/**'
+      - 'src/components/shop/buy-storefront.tsx'
+      - '.github/workflows/buy-catalog-*.yml'
+permissions:
+  contents: read
+jobs:
+  catalog-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx --test src/lib/catalog1688/featured-store.test.ts
+      - run: npm run typecheck
