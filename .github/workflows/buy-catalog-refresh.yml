@@ -14,4 +14,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Warm daily cached catalog
-        run: curl --fail --silent --show-error --max-time 150 'https://sourcing.center/api/buy/featured' --output /dev/null
+        run: curl --fail --silent --show-error --max-time 150 'https://sourcing.center/api/buy/featured?v=2' --output /dev/null
