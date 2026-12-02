@@ -1,25 +1,64 @@
-import {NextResponse} from "next/server";
-import {unstable_cache} from "next/cache";
-import {catalogEnabled,lookup1688} from "@/lib/catalog1688/provider";
-import type {CatalogResult} from "@/lib/catalog1688/model";
-export const runtime="nodejs";
-export const dynamic="force-dynamic";
-const categories=["运动鞋","服装","包包","配饰","耳机","家居用品","美妆工具","办公用品","运动用品","玩具"];
-// Each category has its own stale-while-revalidate cache. A failed refresh leaves its previous result intact.
-const categoryCache=unstable_cache(async(query:string)=>{
- const result=await lookup1688({mode:"keyword",query,page:1});
- if(!result.offers.length)throw Error("Empty featured category");
- return result;
-},["buy-featured-category-v2"],{revalidate:84600});
-async function featured(){
- const rows: {query:string;result:CatalogResult}[]=[];
- for(let i=0;i<categories.length;i+=2){const settled=await Promise.allSettled(categories.slice(i,i+2).map(async query=>({query,result:await categoryCache(query)})));rows.push(...settled.flatMap(r=>r.status==="fulfilled"?[r.value]:[]))}
- if(!rows.length)throw Error("No featured catalog");
- const groups=Object.fromEntries(rows.map(r=>[r.query,r.result]));
- // Round-robin so every category appears in the first screen, not just shoes.
- const offers=[] as CatalogResult["offers"];
- for(let i=0;i<20;i++)for(const row of rows){const offer=row.result.offers[i];if(offer)offers.push(offer)}
- return {offers:[...new Map(offers.map(o=>[o.id,o])).values()],rates:rows.find(r=>r.result.rates.USD)?.result.rates||rows[0].result.rates,fetchedAt:rows.map(r=>r.result.fetchedAt).sort().at(-1)!,page:1,hasMore:false,groups};
+import { NextResponse } from "next/server";
+import { catalogEnabled, lookup1688 } from "@/lib/catalog1688/provider";
+import { featuredCategories, featuredStore } from "@/lib/catalog1688/featured-store";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const noStore = { "Cache-Control": "no-store" };
+const pending = new Map<string, Promise<boolean>>();
+
+function refresh(category: string) {
+  const existing = pending.get(category);
+  if (existing) return existing;
+  const store = featuredStore();
+  if (!store.claim(category)) return null;
+  const task = (async () => {
+    try {
+      const result = await lookup1688({ mode: "keyword", query: category, page: 1 });
+      store.save(category, result);
+      return true;
+    } catch {
+      console.warn("Buy catalog category refresh failed", category);
+      return false;
+    } finally {
+      pending.delete(category);
+    }
+  })();
+  pending.set(category, task);
+  return task;
 }
-let pending:ReturnType<typeof featured>|undefined;let retryAfter=0;let lastUntil=0;let last:Awaited<ReturnType<typeof featured>>|undefined;
-export async function GET(){if(!catalogEnabled())return NextResponse.json({ok:false},{status:503});if(last&&Date.now()<lastUntil)return NextResponse.json({ok:true,...last},{headers:{"Cache-Control":"public, max-age=300"}});if(Date.now()<retryAfter)return last?NextResponse.json({ok:true,...last},{headers:{"Cache-Control":"public, max-age=300"}}):NextResponse.json({ok:false},{status:503});try{pending??=featured().finally(()=>{pending=undefined});last=await pending;lastUntil=Date.now()+21600000;return NextResponse.json({ok:true,...last},{headers:{"Cache-Control":"public, max-age=300, stale-while-revalidate=3600"}})}catch{retryAfter=Date.now()+300000;return last?NextResponse.json({ok:true,...last},{headers:{"Cache-Control":"public, max-age=300"}}):NextResponse.json({ok:false},{status:503})}}
+
+export async function GET(request: Request) {
+  const params = new URL(request.url).searchParams;
+  try {
+    const store = featuredStore();
+    if (params.get("status") === "1") {
+      const snapshot = store.snapshot();
+      return NextResponse.json({ ok: true, catalogVersion: 3, connected: catalogEnabled(), categories: Object.keys(snapshot?.groups ?? {}).length, products: snapshot?.offers.length ?? 0 }, { headers: noStore });
+    }
+    const requested = params.get("refresh");
+    if (requested !== null) {
+      if (!/^[0-9]$/.test(requested)) return NextResponse.json({ ok: false }, { status: 400, headers: noStore });
+      if (!catalogEnabled()) return NextResponse.json({ ok: false, catalogVersion: 3 }, { status: 503, headers: noStore });
+      const task = refresh(featuredCategories[Number(requested)]);
+      const success = task ? await task : true;
+      return NextResponse.json({ ok: success, catalogVersion: 3, skipped: !task, products: store.snapshot()?.offers.length ?? 0 }, { status: success ? 200 : 502, headers: noStore });
+    }
+    // Browsing never waits for refreshes once any genuine listings have been saved.
+    let snapshot = store.snapshot();
+    if (!snapshot && catalogEnabled()) {
+      // Bootstrap at most one category per cold request. Scheduled refreshes fill the rest.
+      for (const category of featuredCategories) {
+        const task = refresh(category);
+        if (task) { await task; break; }
+      }
+      snapshot = store.snapshot();
+    }
+    if (!snapshot) return NextResponse.json({ ok: false, catalogVersion: 3, message: "Supplier listings are not available yet. Please try again or submit a product link for sourcing." }, { status: 503, headers: noStore });
+    return NextResponse.json({ ok: true, catalogVersion: 3, ...snapshot }, { headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" } });
+  } catch {
+    console.error("Buy catalog storage unavailable");
+    return NextResponse.json({ ok: false, catalogVersion: 3, message: "Supplier listings are temporarily unavailable. You can still submit a product link for sourcing." }, { status: 503, headers: noStore });
+  }
+}
