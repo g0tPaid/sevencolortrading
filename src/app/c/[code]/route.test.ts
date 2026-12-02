@@ -19,3 +19,27 @@ test('private dashboard preserves paid, unpaid and active filters on navigation 
     }
   }
 });
+
+test('forwards payment actions and permits only expected checkout destinations', async (t) => {
+  const captured: URL[] = [];
+  const kem = 'https://soloflow.practicalthings.store/api/pdf/public-invoice/p1_abc.'+'a'.repeat(43)+'/kem';
+  let location = 'https://wise.com/pay/me/ajmala214';
+  t.mock.method(globalThis,'fetch',async(input: URL, options: RequestInit)=>{
+    captured.push(new URL(input));
+    assert.equal(options.redirect,'manual');
+    return new Response(null,{status:303,headers:{Location:location}});
+  });
+  const request=(query:string)=>GET(new Request('https://sourcing.center/c/'+code+'?'+query),{params:Promise.resolve({code})});
+  let response=await request('payWise=INV-1');
+  assert.equal(response.status,303);
+  assert.equal(response.headers.get('location'),location);
+  assert.equal(captured.at(-1)?.searchParams.get('payWise'),'INV-1');
+  location=kem;
+  response=await request('payKem=INV-2');
+  assert.equal(response.status,303);
+  assert.equal(response.headers.get('location'),kem);
+  assert.equal(captured.at(-1)?.searchParams.get('payKem'),'INV-2');
+  location='https://evil.example/payment';
+  assert.equal((await request('payKem=INV-2')).status,503);
+  assert.equal((await request('payWise=INV-1&payKem=INV-2')).status,404);
+});
