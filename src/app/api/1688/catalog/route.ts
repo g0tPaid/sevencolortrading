@@ -84,10 +84,10 @@ export async function POST(request: Request) {
     if (body.consent !== true || typeof body.image !== "string" || !/^[a-zA-Z0-9+/]+={0,2}$/.test(body.image) || body.image.length % 4 !== 0) throw new Error("Invalid image");
     const bytes = Buffer.from(body.image, "base64");
     // Client normalizes photos to JPEG, and oversized files are rejected before contacting 1688.
-    if (bytes.length < 4 || bytes.length > 300_000 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff || bytes.at(-2) !== 0xff || bytes.at(-1) !== 0xd9) throw new Error("Invalid image");
+    if (bytes.length < 4 || bytes.length > 100_000 || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[2] !== 0xff || bytes.at(-2) !== 0xff || bytes.at(-1) !== 0xd9) throw new Error("Invalid image");
     return run(request, { mode: "image", base64: body.image, page: 1 });
   } catch {
-    return json({ ok: false, message: "Choose a valid product image, consent to send it to 1688, or use the sourcing request form." }, 400);
+    return json({ ok: false, message: "Choose a valid product image, consent to send it to the catalog provider and 1688, or use the sourcing request form." }, 400);
   }
 }
 

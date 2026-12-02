@@ -9,6 +9,7 @@ export type CatalogOffer = {
   monthlySold?: number;
   singleUnit?: boolean;
   promotionPriceCny?: number;
+  variants?: { id: string; label: string; priceCny?: number; stock?: number }[];
 };
 
 export type CatalogRates = Partial<Record<"USD" | "AED", { rate: number; date: string }>>;

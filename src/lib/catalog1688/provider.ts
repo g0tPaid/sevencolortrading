@@ -120,7 +120,8 @@ function config(): Config | null {
   return { appKey, secret, refreshToken, accessToken };
 }
 
-export function catalogEnabled() { return config() !== null; }
+function justOneToken() { return process.env.JUSTONEAPI_TOKEN?.trim() || undefined; }
+export function catalogEnabled() { return config() !== null || Boolean(justOneToken()); }
 
 export function sign1688(path: string, params: Record<string, string>, secret: string): string {
   const body = Object.keys(params).filter(k => k !== "_aop_signature").sort().map(k => `${k}${params[k]}`).join("");
@@ -187,11 +188,22 @@ const resultsCache = new Map<string, { result: CatalogResult; expiry: number }>(
 
 export async function lookup1688(request: Search): Promise<CatalogResult> {
   const cfg = config();
-  if (!cfg) throw new Error("Catalog not configured");
+  const token = justOneToken();
+  if (!cfg && !token) throw new Error("Catalog not configured");
   const page = request.mode === "offer" ? 1 : Math.min(MAX_PAGE, Math.max(1, request.page));
   const cacheKey = request.mode === "image" ? null : JSON.stringify(request);
   const cached = cacheKey && resultsCache.get(cacheKey);
   if (cached && cached.expiry > Date.now()) return cached.result;
+  if (!cfg && token) {
+    const { offers, hasMore } = await lookupJustOne(token, request, page);
+    const result = { offers, page, hasMore: page < MAX_PAGE && hasMore, rates: offers.length ? await currencyRates() : {}, fetchedAt: new Date().toISOString() };
+    if (cacheKey) {
+      if (resultsCache.size >= 200) resultsCache.delete(resultsCache.keys().next().value!);
+      resultsCache.set(cacheKey, { result, expiry: Date.now() + 15 * 60_000 });
+    }
+    return result;
+  }
+  if (!cfg) throw new Error("Catalog not configured");
   let raw: unknown;
   if (request.mode === "offer") {
     raw = await call(cfg, "product.search.queryProductDetail", { detailParams: JSON.stringify({ offerIds: [request.id], country: "en" }) });
@@ -218,3 +230,67 @@ export async function lookup1688(request: Search): Promise<CatalogResult> {
   return result;
 }
 
+
+/** JustOneAPI's documented V2 search and detail envelopes. */
+export function normalizeJustOneOffer(value: unknown, detail = false): CatalogOffer | null {
+  const row = object(value);
+  const id = idString(row?.item_id);
+  const title = str(row?.title);
+  if (!row || !id || !title) return null;
+  const pricing = object(row.price_info);
+  const images = Array.isArray(row.main_imgs) ? row.main_imgs : [];
+  const image = safeImage(row.img) || images.map(safeImage).find(Boolean);
+  const min = positive(pricing?.price_min), max = positive(pricing?.price_max);
+  const cny = !detail || row.currency === "CNY" || row.currency === "RMB";
+  const price = cny ? (min && max && max >= min ? { min, max } : priceRange(detail ? pricing?.price : row.price ?? pricing?.sale_price)) : undefined;
+  const moq = positive(row.moq);
+  const variants = detail && Array.isArray(row.skus) ? row.skus.slice(0,250).flatMap(value => {
+    const sku = object(value), skuId = str(sku?.skuid), label = str(sku?.props_names);
+    if (!skuId || !label) return [];
+    return [{id:skuId.slice(0,100),label:label.slice(0,250),priceCny:cny ? positive(sku?.sale_price) : undefined,stock:numberOrZero(sku?.stock)}];
+  }) : undefined;
+  return { id, title: title.slice(0, 500), url: offerUrl(id), image, priceCny: price, moq: moq && Number.isInteger(moq) ? moq : undefined, variants };
+}
+
+// Conservative trial cap per running server; set a hard spending limit in the provider dashboard too.
+let trialDay = "", trialCalls = 0;
+async function justOneCall(token: string, path: string, params: Record<string,string>, body?: unknown): Promise<unknown> {
+  const today = new Date().toLocaleDateString("en-CA", {timeZone:"Asia/Shanghai"});
+  if (trialDay !== today) { trialDay = today; trialCalls = 0; }
+  const configured = Number(process.env.JUSTONEAPI_DAILY_CALL_LIMIT ?? "20");
+  const max = Number.isSafeInteger(configured) && configured >= 0 ? Math.min(configured, 1000) : 20;
+  if (trialCalls >= max) throw new Error("Catalog daily allowance reached");
+  trialCalls++;
+  const url = new URL("https://api.justoneapi.com/api/1688/" + path);
+  url.search = new URLSearchParams({ ...params, token }).toString();
+  const res = await fetch(url, { cache:"no-store", redirect:"error", signal:AbortSignal.timeout(60_000), ...(body ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)} : {}) });
+  if (!res.ok) throw new Error("Catalog provider unavailable");
+  const payload = object(await res.json());
+  if (!payload || (payload.code !== 0 && payload.code !== "0")) throw new Error("Catalog provider unavailable");
+  return payload.data;
+}
+async function lookupJustOne(token: string, request: Search, page: number) {
+  if (request.mode === "offer") {
+    const data = await justOneCall(token,"get-item-detail/v2",{itemId:request.id,language:"en"});
+    if (data === null) return {offers:[],hasMore:false};
+    const offer = normalizeJustOneOffer(data,true);
+    if (!offer || offer.id !== request.id) throw new Error("Offer mismatch");
+    return {offers:[offer],hasMore:false};
+  }
+  let raw: unknown;
+  const pagination = {page:String(page),pageSize:String(PAGE_SIZE)};
+  if (request.mode === "image") {
+    if (Buffer.from(request.base64,"base64").length > 100_000) throw new Error("Image too large");
+    const converted = object(await justOneCall(token,"convert-image/v1",{}, {imgBase64:request.base64,searchApiEndpoint:"standard"}));
+    const reference = str(converted?.image_url);
+    if (!reference || reference.length > 2048) throw new Error("Image conversion unavailable");
+    raw = await justOneCall(token,"search-item-by-image/v1",{...pagination,imgUrl:reference});
+  } else {
+    const sort = request.sort === "price-asc" ? "price_up" : request.sort === "price-desc" ? "price_down" : request.sort === "sales-desc" ? "sales" : "default";
+    raw = await justOneCall(token,"search-item-list/v2",{...pagination,keyword:request.query,sort});
+  }
+  const data = object(raw);
+  if (!data || !Array.isArray(data.items)) throw new Error("Unrecognized catalog response");
+  const offers = data.items.slice(0,PAGE_SIZE).map(row=>normalizeJustOneOffer(row)).filter((offer):offer is CatalogOffer=>offer!==null);
+  return {offers:[...new Map(offers.map(offer=>[offer.id,offer])).values()],hasMore:data.has_next_page===true};
+}

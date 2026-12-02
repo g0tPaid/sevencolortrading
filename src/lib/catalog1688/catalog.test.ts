@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createHmac } from "node:crypto";
 import { formatOfferPrice, parseOfferId } from "./model";
-import { extractOffers, normalizeOffer, safeImage, sign1688 } from "./provider";
+import { extractOffers, normalizeOffer, normalizeJustOneOffer, safeImage, sign1688 } from "./provider";
 
 test("accepts only canonical 1688 offer links and IDs", () => {
   assert.equal(parseOfferId("https://detail.1688.com/offer/123456789.html?foo=1"), "123456789");
@@ -32,3 +32,12 @@ test("signs parameters in sorted order and labels converted pricing", () => {
   assert.equal(formatOfferPrice({ min: 10, max: 10 }, "AED", {}), null);
 });
 
+
+test("normalizes JustOneAPI search and detail without inventing availability or currency", () => {
+  const row = {item_id:123456789,title:"Bag",img:"https://cbu01.alicdn.com/a.jpg",price:"7.50",moq:2};
+  assert.deepEqual(normalizeJustOneOffer(row)?.priceCny,{min:7.5,max:7.5});
+  assert.equal(normalizeJustOneOffer(row)?.moq,2);
+  assert.equal(normalizeJustOneOffer(row)?.monthlySold,undefined);
+  assert.deepEqual(normalizeJustOneOffer({...row,currency:"CNY",price_info:{price_min:"7",price_max:"9"}},true)?.priceCny,{min:7,max:9});
+  assert.equal(normalizeJustOneOffer({...row,currency:"USD",price_info:{price:"3"}},true)?.priceCny,undefined);
+});
