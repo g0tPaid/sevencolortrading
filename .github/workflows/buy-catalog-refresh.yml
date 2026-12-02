@@ -1,8 +1,14 @@
 name: Refresh Buy featured catalog
 on:
   schedule:
-    - cron: '15 16 * * *'
+    - cron: '15 */6 * * *'
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - 'src/app/api/buy/featured/**'
+      - 'src/lib/catalog1688/featured-store.ts'
+      - '.github/workflows/buy-catalog-refresh.yml'
 permissions:
   contents: read
 concurrency:
@@ -11,7 +17,28 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
-      - name: Warm daily cached catalog
-        run: curl --fail --silent --show-error --max-time 150 'https://sourcing.center/api/buy/featured?v=2' --output /dev/null
+      - name: Wait for persistent catalog deployment
+        shell: bash
+        run: |
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent --max-time 10 'https://sourcing.center/api/buy/featured?v=3&status=1' | jq -e '.catalogVersion == 3 and .connected == true' >/dev/null; then
+              exit 0
+            fi
+            sleep 15
+          done
+          echo 'Persistent catalog endpoint not ready or provider disconnected.'
+          exit 1
+      - name: Refresh due categories independently
+        shell: bash
+        run: |
+          failed=0
+          for category in $(seq 0 9); do
+            if ! curl --fail --silent --show-error --max-time 80 "https://sourcing.center/api/buy/featured?v=3&refresh=$category"; then
+              failed=1
+            fi
+            echo
+          done
+          curl --fail --silent --show-error --max-time 10 'https://sourcing.center/api/buy/featured?v=3&status=1'
+          exit "$failed"
