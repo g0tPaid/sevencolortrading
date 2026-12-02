@@ -48,6 +48,7 @@ test.afterEach(() => {
 test("unregistered number is looked up from a fixture and then served from cache", async () => {
   const { scraper, trackCalls } = client();
   const first = await publicLookup(FIXTURE_TRACKING_NUMBER, "198.51.100.10", NOW, { client: scraper, processNow: true });
+  assert.ok(first.body.ok);
   assert.equal(first.body.state, "ready");
   assert.equal(first.body.found, true);
   assert.equal(first.body.shipment?.status, "In Transit");
@@ -59,6 +60,7 @@ test("unregistered number is looked up from a fixture and then served from cache
     client: scraper,
     processNow: true,
   });
+  assert.ok(second.body.ok);
   assert.equal(second.body.state, "ready");
   assert.equal(trackCalls.length, 1);
   const encoded = JSON.stringify(second.body);
@@ -72,7 +74,9 @@ test("cold lookups coalesce onto one scraper call", async () => {
   const b = await publicLookup(FIXTURE_TRACKING_NUMBER, "198.51.100.12", new Date(NOW.getTime() + 1000), {
     client: scraper,
   });
+  assert.ok(a.body.ok);
   assert.equal(a.body.state, "pending");
+  assert.ok(b.body.ok);
   assert.equal(b.body.state, "pending");
   assert.equal(trackCalls.length, 0);
   const pumped = await runPublicPump({ client: scraper, now: NOW, ignoreAdminBacklog: true });
@@ -81,6 +85,7 @@ test("cold lookups coalesce onto one scraper call", async () => {
   const done = await publicLookup(FIXTURE_TRACKING_NUMBER, "198.51.100.11", new Date(NOW.getTime() + 2000), {
     client: scraper,
   });
+  assert.ok(done.body.ok);
   assert.equal(done.body.state, "ready");
   assert.equal(trackCalls.length, 1);
 });
@@ -120,6 +125,7 @@ test("ambiguous numbers are checked automatically and empty replies are not succ
     throw new ScraperError("not_found", 404);
   };
   const result = await publicLookup("123456789012", "198.51.100.13", NOW, { client: scraper, processNow: true });
+  assert.ok(result.body.ok);
   assert.equal(result.body.state, "ready");
   assert.equal(result.body.found, true);
   assert.equal(result.body.shipment?.carrier.name, "ZTO Express");
@@ -141,6 +147,7 @@ test("unsupported, timeout, and empty carrier replies are not success", async ()
     client: unsupported.scraper,
     processNow: true,
   });
+  assert.ok(missing.body.ok);
   assert.equal(missing.body.state, "unsupported");
   assert.equal(missing.body.found, false);
   assert.equal(unsupported.trackCalls.length, 0);
@@ -154,6 +161,7 @@ test("unsupported, timeout, and empty carrier replies are not success", async ()
     processNow: true,
     carrierId: "yunexpress",
   });
+  assert.ok(timed.body.ok);
   assert.equal(timed.body.state, "timeout");
   assert.equal(timed.body.found, false);
   assert.equal(timed.body.message, MSG.timeout);
@@ -169,6 +177,7 @@ test("unsupported, timeout, and empty carrier replies are not success", async ()
     processNow: true,
     carrierId: "ups",
   });
+  assert.ok(blank.body.ok);
   assert.equal(blank.body.state, "empty");
   assert.equal(blank.body.found, false);
   assert.equal(blank.body.message, MSG.emptyResult);
@@ -181,6 +190,7 @@ test("daily cap, queue saturation, and admin backlog protect the scheduler", asy
   for (let i = 0; i < 5; i += 1) {
     const number = `YT${String(i).padStart(16, "0")}`;
     const queued = await publicLookup(number, "198.51.100.20", NOW, { client: scraper, carrierId: "yunexpress" });
+    assert.ok(queued.body.ok);
     assert.equal(queued.body.state, "pending");
   }
   const saturated = await publicLookup("YT0000000000000099", "198.51.100.20", NOW, {
@@ -188,6 +198,7 @@ test("daily cap, queue saturation, and admin backlog protect the scheduler", asy
     carrierId: "yunexpress",
   });
   assert.equal(saturated.status, 429);
+  assert.ok(!saturated.body.ok);
   assert.equal(saturated.body.error, MSG.busy);
   assert.equal(trackCalls.length, 0);
 
@@ -200,6 +211,7 @@ test("daily cap, queue saturation, and admin backlog protect the scheduler", asy
     carrierId: "yunexpress",
   });
   assert.equal(over.status, 429);
+  assert.ok(!over.body.ok);
   assert.equal(over.body.error, MSG.dailyLimit);
 
   createShipmentRecord({ trackingNumber: "FIXTUREUPS111111111", carrierId: "ups" }, NOW);
@@ -230,6 +242,7 @@ test("all carrier misses, multiple histories, candidate cap, and a stuck ambiguo
     throw new ScraperError("not_found", 404);
   };
   const missed = await publicLookup("123456789013", "198.51.100.40", NOW, { client: none.scraper, processNow: true });
+  assert.ok(missed.body.ok);
   assert.equal(missed.body.state, "not_found");
   assert.equal(missed.body.found, false);
   assert.equal(missed.body.message, MSG.noHistory);
@@ -247,8 +260,10 @@ test("all carrier misses, multiple histories, candidate cap, and a stuck ambiguo
     return history(input.carrier, `Fixture scan — ${input.carrier}. Not a live carrier response.`);
   };
   const multi = await publicLookup("123456789014", "198.51.100.41", NOW, { client: both.scraper, processNow: true });
+  assert.ok(multi.body.ok);
   assert.equal(multi.body.state, "multiple");
   assert.equal(multi.body.found, true);
+  assert.ok("shipments" in multi.body);
   assert.equal(multi.body.shipments?.length, 2);
   assert.deepEqual(
     multi.body.shipments?.map((item) => item.carrier.name).sort(),
@@ -300,6 +315,7 @@ test("all carrier misses, multiple histories, candidate cap, and a stuck ambiguo
     throw new ScraperError("not_found", 404);
   };
   const upgraded = await publicLookup("123456789016", "198.51.100.43", NOW, { client: upgrade.scraper, processNow: true });
+  assert.ok(upgraded.body.ok);
   assert.equal(upgraded.body.state, "ready");
   assert.equal(upgraded.body.shipment?.carrier.name, "ZTO Express");
   assert.notEqual(upgraded.body.message, MSG.selectCarrier);
@@ -322,6 +338,7 @@ test("a short fanout budget does not call every candidate", async () => {
       throw new ScraperError("budget", 0);
     };
     const result = await publicLookup("123456789017", "198.51.100.44", NOW, { client: scraper, processNow: true });
+    assert.ok(result.body.ok);
     assert.equal(result.body.state, "timeout");
     assert.equal(result.body.found, false);
     assert.ok(trackCalls.length < 4);
@@ -353,6 +370,7 @@ test("enqueue returns before scraper work, and a verified history is visible bef
   const queued = await publicLookup("123456789018", "198.51.100.50", NOW, { client: scraper });
   const enqueueMs = Date.now() - queuedAt;
   assert.ok(enqueueMs < 80, `enqueue took ${enqueueMs}ms`);
+  assert.ok(queued.body.ok);
   assert.equal(queued.body.state, "pending");
   assert.equal(queued.body.shipment, null);
   assert.equal(trackCalls.length, 0);
@@ -362,6 +380,7 @@ test("enqueue returns before scraper work, and a verified history is visible bef
   let early: Awaited<ReturnType<typeof publicLookup>> | null = null;
   while (Date.now() - started < 250) {
     const current = await publicLookup("123456789018", "198.51.100.51", NOW, { client: scraper });
+    assert.ok(current.body.ok);
     if (current.body.shipment?.events.length) {
       early = current;
       break;
@@ -369,11 +388,13 @@ test("enqueue returns before scraper work, and a verified history is visible bef
     await new Promise((resolve) => setTimeout(resolve, 15));
   }
   assert.ok(early, "no early history");
+  assert.ok(early.body.ok);
   assert.equal(early?.body.state, "pending");
   assert.ok(Date.now() - started < 250);
   assert.equal(early?.body.message, MSG.partialReady);
   await new Promise((resolve) => setTimeout(resolve, 450));
   const finished = await publicLookup("123456789018", "198.51.100.52", NOW, { client: scraper });
+  assert.ok(finished.body.ok);
   assert.equal(finished.body.state, "ready");
   assert.equal(trackCalls.length, 2);
 });
@@ -391,6 +412,7 @@ test("a down scraper tells the public cache the service is unconfigured", async 
     },
   };
   const result = await publicLookup(FIXTURE_TRACKING_NUMBER, "198.51.100.30", NOW, { client: scraper, processNow: true });
+  assert.ok(result.body.ok);
   assert.equal(result.body.state, "unavailable");
   assert.equal(result.body.found, false);
   assert.equal(result.body.message, MSG.serviceDown);
@@ -398,5 +420,6 @@ test("a down scraper tells the public cache the service is unconfigured", async 
     client: scraper,
     processNow: true,
   });
+  assert.ok(again.body.ok);
   assert.equal(again.body.state, "unavailable");
 });

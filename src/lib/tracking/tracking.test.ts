@@ -346,6 +346,7 @@ test("public lookup does not return admin customer records", async () => {
   for (const secret of ["Hidden Customer", "CUST-SECRET", "ORD-SECRET", "secret note", "78701", "9088"]) {
     assert.equal(encoded.includes(secret), false, secret);
   }
+  assert.ok(result.body.ok);
   assert.equal(result.body.found, false);
   assert.notEqual(result.body.message, MSG.notRegistered);
   assert.equal(getShipment(admin.id)?.customerName, "Hidden Customer");
