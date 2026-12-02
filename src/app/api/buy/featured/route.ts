@@ -1,14 +1,25 @@
 import {NextResponse} from "next/server";
 import {unstable_cache} from "next/cache";
 import {catalogEnabled,lookup1688} from "@/lib/catalog1688/provider";
+import type {CatalogResult} from "@/lib/catalog1688/model";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
-const featured=unstable_cache(async()=>{
- const settled=await Promise.allSettled([lookup1688({mode:"keyword",query:"运动鞋",page:1}),lookup1688({mode:"keyword",query:"包包",page:1})]);
- const results=settled.flatMap(r=>r.status==="fulfilled"?[r.value]:[]);
- const offers=results.flatMap(r=>r.offers);
- if(!offers.length)throw Error("No featured catalog");
- return {offers:[...new Map(offers.map(o=>[o.id,o])).values()],rates:results[0].rates,fetchedAt:new Date().toISOString(),page:1,hasMore:false};
-},["buy-featured-v1"],{revalidate:86400});
-let pending:ReturnType<typeof featured>|undefined;let retryAfter=0;
-export async function GET(){if(!catalogEnabled())return NextResponse.json({ok:false},{status:503});if(Date.now()<retryAfter)return NextResponse.json({ok:false},{status:503});try{pending??=featured().finally(()=>{pending=undefined});return NextResponse.json({ok:true,...await pending},{headers:{"Cache-Control":"public, max-age=300, stale-while-revalidate=3600"}})}catch{retryAfter=Date.now()+300000;return NextResponse.json({ok:false},{status:503})}}
+const categories=["运动鞋","服装","包包","配饰","耳机","家居用品","美妆工具","办公用品","运动用品","玩具"];
+// Each category has its own stale-while-revalidate cache. A failed refresh leaves its previous result intact.
+const categoryCache=unstable_cache(async(query:string)=>{
+ const result=await lookup1688({mode:"keyword",query,page:1});
+ if(!result.offers.length)throw Error("Empty featured category");
+ return result;
+},["buy-featured-category-v2"],{revalidate:84600});
+async function featured(){
+ const settled=await Promise.allSettled(categories.map(async query=>({query,result:await categoryCache(query)})));
+ const rows=settled.flatMap(r=>r.status==="fulfilled"?[r.value]:[]);
+ if(!rows.length)throw Error("No featured catalog");
+ const groups=Object.fromEntries(rows.map(r=>[r.query,r.result]));
+ // Round-robin so every category appears in the first screen, not just shoes.
+ const offers=[] as CatalogResult["offers"];
+ for(let i=0;i<20;i++)for(const row of rows){const offer=row.result.offers[i];if(offer)offers.push(offer)}
+ return {offers:[...new Map(offers.map(o=>[o.id,o])).values()],rates:rows.find(r=>r.result.rates.USD)?.result.rates||rows[0].result.rates,fetchedAt:rows.map(r=>r.result.fetchedAt).sort().at(-1)!,page:1,hasMore:false,groups};
+}
+let pending:ReturnType<typeof featured>|undefined;let retryAfter=0;let last:Awaited<ReturnType<typeof featured>>|undefined;
+export async function GET(){if(!catalogEnabled())return NextResponse.json({ok:false},{status:503});if(Date.now()<retryAfter)return last?NextResponse.json({ok:true,...last},{headers:{"Cache-Control":"public, max-age=300"}}):NextResponse.json({ok:false},{status:503});try{pending??=featured().finally(()=>{pending=undefined});last=await pending;return NextResponse.json({ok:true,...last},{headers:{"Cache-Control":"public, max-age=300, stale-while-revalidate=3600"}})}catch{retryAfter=Date.now()+300000;return last?NextResponse.json({ok:true,...last},{headers:{"Cache-Control":"public, max-age=300"}}):NextResponse.json({ok:false},{status:503})}}

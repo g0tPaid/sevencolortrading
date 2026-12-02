@@ -1,0 +1,17 @@
+name: Refresh Buy featured catalog
+on:
+  schedule:
+    - cron: '15 16 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: buy-catalog-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Warm daily cached catalog
+        run: curl --fail --silent --show-error --max-time 150 'https://sourcing.center/api/buy/featured' --output /dev/null
