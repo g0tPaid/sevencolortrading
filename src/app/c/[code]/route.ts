@@ -36,6 +36,22 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
   if (orderFilter === 'active' || orderFilter === 'paid' || orderFilter === 'unpaid') url.searchParams.set('orders', orderFilter);
   if (query.get('enriched') === '1') url.searchParams.set('enriched', '1');
   url.searchParams.set('brand', 'sourcing-center');
+  const wise = query.get('payWise'), kem = query.get('payKem');
+  if (wise !== null || kem !== null) {
+    const number = wise ?? kem!;
+    if ((wise !== null && kem !== null) || !number.trim() || number.length > 250) return genericPage(404, 'This payment link is unavailable.');
+    url.searchParams.set(wise !== null ? 'payWise' : 'payKem', number);
+    try {
+      const payment = await fetch(url, { cache: 'no-store', redirect: 'manual', signal: AbortSignal.timeout(20000) });
+      const location = payment.headers.get('location');
+      const allowed = wise !== null ? location === 'https://wise.com/pay/me/ajmala214' :
+        !!location && /^https:\/\/soloflow\.practicalthings\.store\/api\/pdf\/public-invoice\/p1_[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}\/kem$/.test(location);
+      if (payment.status !== 303 || !allowed || !location) {
+        return genericPage(payment.status === 404 ? 404 : 503, 'This payment link is currently unavailable. Please contact your sourcing team.');
+      }
+      return new Response(null, { status: 303, headers: { ...privacyHeaders, Location: location } });
+    } catch { return genericPage(503, 'This payment link is temporarily unavailable. Please try again.'); }
+  }
   const receipt = query.get('receipt');
   const invoice = query.get('invoice');
   const documentNumber = receipt ?? invoice;
