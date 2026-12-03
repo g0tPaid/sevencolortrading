@@ -35,7 +35,7 @@ const styles=[
 '@media(prefers-reduced-motion:reduce){.sc-membership summary>svg:last-child{transition:none}}'
 ].join('\n');
 function footer(code:string,telegramEnabled:boolean){
- return '<section id="portal-support" class="sc-support-panel"><h2>Customer support</h2><p>Contact your sourcing team</p>'+(telegramEnabled?'<a class="sc-contact" style="background:#229ed9" href="/c/'+code+'/telegram">'+svg('<path d="m22 3-7 19-4-9-9-4 20-6ZM11 13 22 3"/>')+'Manage Telegram</a>':'')+'</section>';
+ return '<section id="portal-support" class="sc-support-panel"><h2>Customer support</h2><p>Contact your sourcing team</p>'+(telegramEnabled?'<a class="sc-contact" style="background:#229ed9" href="/c/'+code+'/telegram">'+svg('<path d="m22 3-7 19-4-9-9-4 20-6ZM11 13 22 3"/>')+'Telegram Notification</a>':'')+'</section>';
 }
 type Replacement={marker:string;replace:(v:string)=>string;done:boolean};
 function replacements(code:string,telegramEnabled:boolean):Replacement[]{
