@@ -5,27 +5,24 @@ const tiers:Record<string,string>={bronze:'Bronze',silver:'Silver',gold:'Gold',p
 function membership(tier:string){
   const label=tiers[tier];
   const benefits=['Private customer dashboard','Order and shipment updates','Access to invoices and quality-control photos'];
-  return '<div id="portal-profile" class="customer-tier-line sc-member-anchor"><details class="sc-membership sc-tier-'+tier+' wallet-details" data-order="membership-benefits"><summary class="sc-flag-badge" aria-label="'+label+' membership — view benefits"><span class="sc-flag-face" aria-hidden="true"><svg class="sc-flag-crown" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 7.5 8.5 11 12 4.5 15.5 11 20 7.5 18 17H6Z"/><rect x="6" y="18.5" width="12" height="1.5" rx=".65"/><circle cx="4" cy="6.5" r="1.4"/><circle cx="12" cy="3.5" r="1.4"/><circle cx="20" cy="6.5" r="1.4"/></svg><strong>'+label.toUpperCase()+'</strong><small>MEMBER</small></span></summary><div class="sc-member-benefits"><p>'+label+' membership · Sourcing Center</p>'+benefits.map(b=>'<div>'+svg('<path d="m5 12 4 4L19 6"/>')+b+'</div>').join('')+'</div></details></div>';
+  return '<div id="portal-profile" class="customer-tier-line sc-member-anchor"><details class="sc-membership sc-tier-'+tier+' wallet-details" data-order="membership-benefits"><summary>'+svg('<path d="m3 7 5 4 4-7 4 7 5-4-3 12H6Z M6 22h12"/>')+'<span><strong>'+label.toUpperCase()+' MEMBER</strong></span>'+svg('<path d="m6 9 6 6 6-6"/>')+'</summary><div class="sc-member-benefits"><p>'+label+' membership · Sourcing Center</p>'+benefits.map(b=>'<div>'+svg('<path d="m5 12 4 4L19 6"/>')+b+'</div>').join('')+'</div></details></div>';
 }
 const styles=[
 '.sc-member-anchor{width:min(100%,430px);margin:2px auto 6px!important}',
 '.sc-profile-link{display:inline-flex;align-items:center;gap:4px;color:#8e1744;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0;line-height:1.3;margin-top:5px;padding:4px 8px;border-radius:8px}.sc-profile-link svg{width:13px;height:13px}.sc-profile-link:focus-visible{outline:2px solid #a72543}',
-'.sc-membership{width:100%;box-sizing:border-box;text-align:center;border:0;background:none;box-shadow:none;overflow:visible;color:var(--sc-ink)}',
-'.sc-tier-bronze{--sc-a:#e2ae8c;--sc-b:#f9e5d4;--sc-c:#c98b65;--sc-ink:#62341f;--sc-edge:#b67c55;--sc-glint:#fff1e6;--sc-crown:#94502c}',
-'.sc-tier-silver{--sc-a:#c0c5ca;--sc-b:#f7f8fa;--sc-c:#9fa8b4;--sc-ink:#364353;--sc-edge:#9ca4b0;--sc-glint:#fff;--sc-crown:#596575}',
-'.sc-tier-gold{--sc-a:#d6a43d;--sc-b:#fff1ba;--sc-c:#d8a637;--sc-ink:#69450d;--sc-edge:#b98824;--sc-glint:#fff9db;--sc-crown:#9b6b14}',
-'.sc-tier-platinum{--sc-a:#65738b;--sc-b:#929db1;--sc-c:#344158;--sc-ink:#fff;--sc-edge:#35435c;--sc-glint:#bac5d6;--sc-crown:#f1f5ff}',
-'.sc-membership summary.sc-flag-badge{display:block!important;width:112px;max-width:100%;height:88px;min-height:0;margin:0 auto;box-sizing:border-box;padding:0!important;cursor:pointer;list-style:none;background:none;color:inherit!important;border:0!important;border-radius:5px;filter:drop-shadow(0 3px 3px #30323d26)}',
+'.sc-membership{width:100%;box-sizing:border-box;text-align:left;border:1px solid #ffffffd9;border-radius:14px;box-shadow:0 3px 14px #24243512;overflow:hidden;color:var(--sc-ink);background:linear-gradient(100deg,var(--sc-a) 0%,transparent 37%),repeating-linear-gradient(45deg,transparent 0 9px,var(--sc-pattern) 9px 10px,transparent 10px 20px),repeating-linear-gradient(-45deg,transparent 0 9px,var(--sc-pattern) 9px 10px,transparent 10px 20px),linear-gradient(116deg,var(--sc-a),var(--sc-b) 45%,var(--sc-c));background-size:100% 100%;background-repeat:no-repeat}',
+'.sc-tier-bronze{--sc-a:#d4ae94;--sc-b:#f5e4d9;--sc-c:#b58b6e;--sc-ink:#70452e;--sc-pattern:rgba(112,69,46,.16)}',
+'.sc-tier-silver{--sc-a:#c1c8d1;--sc-b:#f9fafc;--sc-c:#b5bfcb;--sc-ink:#49596a;--sc-pattern:rgba(73,89,106,.15)}',
+'.sc-tier-gold{--sc-a:#d9b562;--sc-b:#fff3cf;--sc-c:#d4b05c;--sc-ink:#6e4b15;--sc-pattern:rgba(110,75,21,.16)}',
+'.sc-tier-platinum{--sc-a:#b9becd;--sc-b:#fafbff;--sc-c:#aeb5c5;--sc-ink:#424b60;--sc-pattern:rgba(66,75,96,.17)}',
+'.sc-membership summary{display:flex!important;align-items:center;gap:8px;min-height:36px;box-sizing:border-box;padding:5px 12px!important;cursor:pointer;list-style:none;color:inherit!important;border:0!important;border-radius:13px}',
 '.sc-membership summary::-webkit-details-marker{display:none}',
-'.sc-membership .sc-flag-face{isolation:isolate;position:relative;width:100%;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:9px 3px 12px;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);border-radius:6px 6px 0 0;background:var(--sc-edge)}',
-'.sc-flag-face::before,.sc-flag-face::after{content:"";position:absolute;z-index:-1;pointer-events:none;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);border-radius:4px 4px 0 0}',
-'.sc-flag-face::before{inset:1px;background:linear-gradient(150deg,var(--sc-glint),var(--sc-a) 45%,var(--sc-glint) 65%,var(--sc-c))}',
-'.sc-flag-face::after{inset:2px;background:linear-gradient(135deg,var(--sc-b),var(--sc-a) 58%,var(--sc-c))}',
-'.sc-flag-face .sc-flag-crown{display:block;width:23px;height:23px;color:var(--sc-crown);flex:none;filter:drop-shadow(0 1px 0 var(--sc-glint))}',
-'.sc-flag-face strong{display:block;font-size:12px;font-weight:800;letter-spacing:.25px;line-height:1.2;color:var(--sc-ink)}',
-'.sc-flag-face small{display:block;font-size:9px;font-weight:700;letter-spacing:1.1px;line-height:1.2;color:var(--sc-ink)}',
-'.sc-membership summary:focus-visible{outline:2px solid #a72543;outline-offset:3px}',
-'.sc-membership[open] .sc-member-benefits{margin:8px auto 0;border-radius:12px;text-align:left}',
+'.sc-membership summary>svg{width:19px;height:19px;flex:none}',
+'.sc-membership summary>svg:last-child{width:17px;height:17px;margin-left:auto;transition:transform .18s}',
+'.sc-membership[open] summary>svg:last-child{transform:rotate(180deg)}',
+'.sc-membership summary span{min-width:0;display:flex;flex-direction:column;gap:3px}',
+'.sc-membership summary strong{font-size:12px;font-weight:750;letter-spacing:1px;line-height:1.2}',
+'.sc-membership summary:focus-visible{outline:2px solid #a72543;outline-offset:-2px}',
 '.sc-member-benefits{border-top:1px solid #ffffff96;background:#ffffffe8;padding:10px 15px;font-size:12px;color:#3f4855}',
 '.sc-member-benefits p{font-size:11px;margin:0 0 8px;font-weight:650}',
 '.sc-member-benefits>div{display:flex;gap:8px;align-items:center;margin:7px 0}',
@@ -34,7 +31,8 @@ const styles=[
 '.sc-support-panel h2{margin:0 0 7px;font-size:16px}',
 '.sc-support-panel p{font-size:12px;color:#626672;margin:7px 0 12px}',
 '.sc-support-panel a.sc-contact{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border-radius:12px;padding:4px 14px;background:#16894f;color:white;text-decoration:none;font-size:13px;font-weight:700}',
-'.sc-support-panel a.sc-contact svg{width:18px;height:18px}'
+'.sc-support-panel a.sc-contact svg{width:18px;height:18px}',
+'@media(prefers-reduced-motion:reduce){.sc-membership summary>svg:last-child{transition:none}}'
 ].join('\n');
 function footer(code:string,telegramEnabled:boolean){
  return '<section id="portal-support" class="sc-support-panel"><h2>Customer support</h2><p>Contact your sourcing team</p>'+(telegramEnabled?'<a class="sc-contact" style="background:#229ed9" href="/c/'+code+'/telegram">'+svg('<path d="m22 3-7 19-4-9-9-4 20-6ZM11 13 22 3"/>')+'Manage Telegram</a>':'')+'</section>';
