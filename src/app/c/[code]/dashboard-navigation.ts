@@ -8,6 +8,8 @@ function membership(tier:string){
   return '<div id="portal-profile" class="customer-tier-line sc-member-anchor"><details class="sc-membership sc-tier-'+tier+' wallet-details" data-order="membership-benefits"><summary>'+svg('<path d="m3 7 5 4 4-7 4 7 5-4-3 12H6Z M6 22h12"/>')+'<span><strong>'+label.toUpperCase()+' MEMBER</strong></span>'+svg('<path d="m6 9 6 6 6-6"/>')+'</summary><div class="sc-member-benefits"><p>'+label+' membership · Sourcing Center</p>'+benefits.map(b=>'<div>'+svg('<path d="m5 12 4 4L19 6"/>')+b+'</div>').join('')+'</div></details></div>';
 }
 const styles=[
+'body::before{background-color:#f4f3f5;background-image:repeating-linear-gradient(45deg,transparent 0 39px,rgba(142,23,68,.045) 39px 40px,transparent 40px 80px),repeating-linear-gradient(-45deg,transparent 0 39px,rgba(142,23,68,.045) 39px 40px,transparent 40px 80px),radial-gradient(ellipse at 5% 8%,#fff 0%,transparent 46%),radial-gradient(ellipse at 98% 28%,#f1e0e5 0%,transparent 42%),linear-gradient(150deg,#fafafa,#e8e9ed 60%,#f5f5f7)}',
+'@media(prefers-reduced-transparency:reduce){body::before{display:none}}',
 '.sc-member-anchor{width:min(100%,430px);margin:2px auto 6px!important}',
 '.sc-profile-link{display:inline-flex;align-items:center;gap:4px;color:#8e1744;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0;line-height:1.3;margin-top:5px;padding:4px 8px;border-radius:8px}.sc-profile-link svg{width:13px;height:13px}.sc-profile-link:focus-visible{outline:2px solid #a72543}',
 '.sc-membership{width:100%;box-sizing:border-box;text-align:left;border:1px solid #ffffffd9;border-radius:14px;box-shadow:0 3px 14px #24243512;overflow:hidden;color:var(--sc-ink);background:linear-gradient(116deg,var(--sc-a),var(--sc-b) 45%,var(--sc-c))}',
