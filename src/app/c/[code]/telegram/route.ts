@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
-const headers={'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://t.me; base-uri 'none'; frame-ancestors 'none'"};
+const headers={'Cache-Control':'private, no-store','Referrer-Policy':'same-origin','X-Robots-Tag':'noindex, nofollow, noarchive','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; form-action 'self' https://t.me; base-uri 'none'; frame-ancestors 'none'"};
 const api='https://api-production-acd5.up.railway.app/api/v1/dropship-portal/telegram';
 const valid=(code:string)=>/^[A-Za-z0-9_-]{22}$/.test(code);
 function page(code:string,body:string,status=200){
