@@ -59,8 +59,9 @@ test('branded dashboard adds a thinner membership and profile shortcut without b
   assert.ok(html.includes('href="/c/'+code+'/profile"'));
   assert.match(html,/Edit profile/);
   assert.match(html,/min-height:36px/);
-  assert.ok(html.includes('repeating-linear-gradient(45deg'));
-  assert.ok(html.includes('repeating-linear-gradient(-45deg'));
+  assert.match(html,/\.sc-membership\{[^}]*repeating-linear-gradient\(45deg[^}]*repeating-linear-gradient\(-45deg/);
+  assert.doesNotMatch(html,/body::before\{[^}]*repeating-linear-gradient/);
+  for (const tier of ['bronze','silver','gold','platinum']) assert.ok(html.includes('.sc-tier-'+tier+'{') && html.includes('--sc-pattern:'));
   assert.doesNotMatch(html,/View your membership benefits/);
   assert.ok(html.includes('Original carpet'));
   assert.ok(html.includes('.vip-camera-flash{opacity:1}'));
