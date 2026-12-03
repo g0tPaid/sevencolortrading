@@ -53,7 +53,7 @@ const styles=[
 ].join('\n');
 function footer(code:string,telegramEnabled:boolean){
  const links=[['Home','home'],['Orders','orders'],['Payments','payments'],['Support','support'],['Profile','profile']];
- return '<section id="portal-support" class="sc-support-panel"><h2>Customer support</h2><p>Contact your sourcing team</p>'+(telegramEnabled?'<a class="sc-contact" style="background:#229ed9" href="/c/'+code+'/telegram">'+svg('<path d="m22 3-7 19-4-9-9-4 20-6ZM11 13 22 3"/>')+'Manage Telegram</a>':'')+'</section><nav class="sc-nav" aria-label="Dashboard navigation">'+links.map(([label,id])=>'<a data-tab="'+label+'" href="#portal-'+id+'">'+svg(icons[label])+'<span>'+label+'</span></a>').join('')+'</nav>';
+ return '<section id="portal-support" class="sc-support-panel"><h2>Customer support</h2><p>Contact your sourcing team</p>'+(telegramEnabled?'<a class="sc-contact" style="background:#229ed9" href="/c/'+code+'/telegram">'+svg('<path d="m22 3-7 19-4-9-9-4 20-6ZM11 13 22 3"/>')+'Manage Telegram</a>':'')+'</section><nav class="sc-nav" aria-label="Dashboard navigation">'+links.map(([label,id])=>'<a data-tab="'+label+'" href="'+(id==='profile'?'/c/'+code+'/profile':'#portal-'+id)+'">'+svg(icons[label])+'<span>'+label+'</span></a>').join('')+'</nav>';
 }
 type Replacement={marker:string;replace:(v:string)=>string;done:boolean};
 function replacements(code:string,telegramEnabled:boolean):Replacement[]{
