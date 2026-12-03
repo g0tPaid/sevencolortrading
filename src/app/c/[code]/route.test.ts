@@ -58,7 +58,7 @@ test('branded dashboard adds compact membership and five navigation links withou
   assert.match(html,/data-order="membership-benefits"/);
   for(const id of ['home','orders','payments','support','profile']){
     assert.ok(html.includes('id="portal-'+id+'"'));
-    assert.ok(html.includes('href="#portal-'+id+'"'));
+    assert.ok(html.includes(id==='profile'?'href="/c/'+code+'/profile"':'href="#portal-'+id+'"'));
   }
   assert.ok(html.includes('Original carpet'));
   assert.ok(html.includes('.vip-camera-flash{opacity:1}'));
