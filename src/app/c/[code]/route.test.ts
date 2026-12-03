@@ -45,7 +45,7 @@ test('forwards payment actions and permits only expected checkout destinations',
 });
 
 
-test('branded dashboard adds a thinner membership and profile shortcut without bottom navigation without modifying payment, QC or original art',async t=>{
+test('branded dashboard adds the flag membership and profile shortcut without bottom navigation without modifying payment, QC or original art',async t=>{
   const originalBadge='<div class="customer-tier-line"><span class="customer-tier tier-platinum"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 6v7c0 4-4 7-8 8.5C8 20 4 17 4 13V6l8-3.5Z" fill="currentColor" opacity=".17" stroke="currentColor" stroke-width="1.6"/><path d="m12 6.5 1.6 3.2 3.5.5-2.5 2.5.6 3.5-3.2-1.7-3.2 1.7.6-3.5-2.5-2.5 3.5-.5Z" fill="currentColor"/></svg>Platinum Tier Customer</span></div>';
   const original='<html><style>.vip-camera-flash{opacity:1}</style><main><img class="portal-brand" src="/icons/partner-portal-logo.webp"><h1>Hello, Customer</h1><div class="vip-arrival">Original carpet</div>'+originalBadge+'<nav class="wallet-tabs" aria-label="Order filter"></nav><section class="wallet-payment-summary" aria-label="Invoice payments"><a href="?payWise=INV-1">Wise</a></section><img src="?qcPhoto=aaaaaaaaaaaaaaaaaaaa"><footer class="wallet-footer">Secure private portal</footer></main></html>';
   const bytes=new TextEncoder().encode(original);
@@ -53,15 +53,17 @@ test('branded dashboard adds a thinner membership and profile shortcut without b
   const response=await GET(new Request('https://sourcing.center/c/'+code),{params:Promise.resolve({code})});
   assert.equal(response.status,200);
   const html=await response.text();
-  assert.match(html,/<strong>PLATINUM MEMBER<\/strong>/);
+  assert.match(html,/<strong>PLATINUM<\/strong><small>MEMBER<\/small>/);
+  assert.match(html,/class="sc-flag-face"/);
+  assert.match(html,/class="sc-flag-crown"/);
   assert.doesNotMatch(html,/<details class="sc-membership[^>]* open/);
   assert.match(html,/data-order="membership-benefits"/);
   assert.ok(html.includes('href="/c/'+code+'/profile"'));
   assert.match(html,/Edit profile/);
-  assert.match(html,/min-height:36px/);
-  assert.match(html,/\.sc-membership\{[^}]*repeating-linear-gradient\(45deg[^}]*repeating-linear-gradient\(-45deg/);
+  assert.match(html,/width:112px;max-width:100%;height:88px/);
+  assert.match(html,/clip-path:polygon\(0 0,100% 0,100% 100%,50% 86%,0 100%\)/);
   assert.doesNotMatch(html,/body::before\{[^}]*repeating-linear-gradient/);
-  for (const tier of ['bronze','silver','gold','platinum']) assert.ok(html.includes('.sc-tier-'+tier+'{') && html.includes('--sc-pattern:'));
+  for (const tier of ['bronze','silver','gold','platinum']) assert.ok(html.includes('.sc-tier-'+tier+'{') && html.includes('--sc-crown:'));
   assert.doesNotMatch(html,/View your membership benefits/);
   assert.ok(html.includes('Original carpet'));
   assert.ok(html.includes('.vip-camera-flash{opacity:1}'));
