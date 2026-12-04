@@ -60,9 +60,12 @@ test('branded dashboard adds a thinner membership and profile shortcut without b
   assert.match(html,/Edit profile/);
   assert.match(html,/\.sc-member-anchor\{width:min\(100%,430px\);margin:2px auto 6px!important\}/);
   assert.match(html,/\.sc-membership summary\{[^}]*min-height:36px;box-sizing:border-box;padding:5px 12px!important/);
-  assert.match(html,/\.sc-tier-gold\{[^}]*--sc-ink:#fff2d0[^}]*--sc-crown:#ffe1a0/);
+  assert.match(html,/\.sc-tier-gold\{[^}]*--sc-ink:#ffe6ad[^}]*--sc-crown:#ffe1a0/);
   assert.match(html,/\.sc-membership summary>svg:first-child\{color:var\(--sc-crown\)/);
-  assert.match(html,/\.sc-membership\{[^}]*repeating-linear-gradient\(45deg[^}]*repeating-linear-gradient\(-45deg/);
+  assert.match(html,/\.sc-membership\{[^}]*var\(--sc-ornament\)/);
+  assert.match(html,/data:image\/svg\+xml,/);
+  assert.match(html,/<img class="sc-member-logo" src="\/sourcing-center-logo.svg" alt="sourcing.center" width="108" height="18">/);
+  assert.match(html,/\.sc-membership summary>\.sc-member-logo\{[^}]*height:18px!important/);
   assert.doesNotMatch(html,/body::before\{[^}]*repeating-linear-gradient/);
   for (const tier of ['bronze','silver','gold','platinum']) assert.ok(html.includes('.sc-tier-'+tier+'{') && html.includes('--sc-pattern:'));
   assert.doesNotMatch(html,/View your membership benefits/);
