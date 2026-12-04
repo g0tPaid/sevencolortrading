@@ -64,7 +64,9 @@ test('branded dashboard adds a thinner membership and profile shortcut without b
   assert.match(html,/\.sc-membership summary>svg:first-child\{color:var\(--sc-crown\)/);
   assert.match(html,/\.sc-membership\{[^}]*var\(--sc-ornament\)/);
   assert.match(html,/data:image\/svg\+xml,/);
-  assert.match(html,/<img class="sc-member-logo" src="\/sourcing-center-logo.svg" alt="sourcing.center" width="108" height="18">/);
+  assert.match(html,/<svg class="sc-member-logo" viewBox="0 0 720 120" role="img" aria-label="sourcing.center" width="108" height="18">/);
+  assert.match(html,/\.sc-membership summary>\.sc-member-logo\{[^}]*background:transparent!important;color:var\(--sc-crown\)/);
+  assert.doesNotMatch(html,/<img class="sc-member-logo"/);
   assert.match(html,/\.sc-membership summary>\.sc-member-logo\{[^}]*height:18px!important/);
   assert.doesNotMatch(html,/body::before\{[^}]*repeating-linear-gradient/);
   for (const tier of ['bronze','silver','gold','platinum']) assert.ok(html.includes('.sc-tier-'+tier+'{') && html.includes('--sc-pattern:'));
