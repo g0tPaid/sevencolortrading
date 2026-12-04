@@ -5,23 +5,25 @@ const tiers:Record<string,string>={bronze:'Bronze',silver:'Silver',gold:'Gold',p
 function membership(tier:string){
   const label=tiers[tier];
   const benefits=['Private customer dashboard','Order and shipment updates','Access to invoices and quality-control photos'];
-  return '<div id="portal-profile" class="customer-tier-line sc-member-anchor"><details class="sc-membership sc-tier-'+tier+' wallet-details" data-order="membership-benefits"><summary>'+svg('<path d="m3 7 5 4 4-7 4 7 5-4-3 12H6Z M6 22h12"/>')+'<span><strong>'+label.toUpperCase()+' MEMBER</strong></span>'+svg('<path d="m6 9 6 6 6-6"/>')+'</summary><div class="sc-member-benefits"><p>'+label+' membership · Sourcing Center</p>'+benefits.map(b=>'<div>'+svg('<path d="m5 12 4 4L19 6"/>')+b+'</div>').join('')+'</div></details></div>';
+  return '<div id="portal-profile" class="customer-tier-line sc-member-anchor"><details class="sc-membership sc-tier-'+tier+' wallet-details" data-order="membership-benefits"><summary><svg class="sc-royal-crown" viewBox="0 0 32 30" fill="currentColor" aria-hidden="true"><path d="M2 9Q7 20 12 9L16 3L20 9Q25 20 30 9L26 22Q16 25 6 22Z" stroke="currentColor" stroke-width=".55"/><path d="M6 24Q16 22 26 24L25 27Q16 29 7 27Z"/><path d="M16 0L19 4L16 7L13 4Z"/><circle cx="2" cy="8" r="1.6"/><circle cx="30" cy="8" r="1.6"/><path d="M16 16L18.5 19L16 22L13.5 19Z" fill="var(--sc-a)"/><circle cx="10" cy="20" r="1" fill="var(--sc-a)"/><circle cx="22" cy="20" r="1" fill="var(--sc-a)"/></svg><span><strong>'+label.toUpperCase()+' MEMBER</strong></span>'+svg('<path d="m6 9 6 6 6-6"/>')+'</summary><div class="sc-member-benefits"><p>'+label+' membership · Sourcing Center</p>'+benefits.map(b=>'<div>'+svg('<path d="m5 12 4 4L19 6"/>')+b+'</div>').join('')+'</div></details></div>';
 }
+// Engraved ornamental lattice, with contrast matched to each metal.
+const royalOrnament=(ink:string)=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="38" viewBox="0 0 40 38"><g fill="none" stroke="'+ink+'" stroke-width=".65" opacity=".19"><path d="M20 0Q20 10 10 19Q20 28 20 38Q20 28 30 19Q20 10 20 0ZM0 0Q0 10 10 19Q0 28 0 38M40 0Q40 10 30 19Q40 28 40 38"/><path d="M20 19C3 8 7 0 15 7C23 15 8 19 20 19C32 19 17 15 25 7C33 0 37 8 20 19ZM20 19C3 30 7 38 15 31C23 23 8 19 20 19C32 19 17 23 25 31C33 38 37 30 20 19Z"/><circle cx="20" cy="19" r="2.3"/></g></svg>')+'")';
 const styles=[
 '.sc-member-anchor{width:min(100%,430px);margin:2px auto 6px!important}',
 '.sc-profile-link{display:inline-flex;align-items:center;gap:4px;color:#8e1744;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0;line-height:1.3;margin-top:5px;padding:4px 8px;border-radius:8px}.sc-profile-link svg{width:13px;height:13px}.sc-profile-link:focus-visible{outline:2px solid #a72543}',
-'.sc-membership{width:100%;box-sizing:border-box;text-align:left;border:1px solid #ffffffd9;border-radius:14px;box-shadow:0 3px 14px #24243512;overflow:hidden;color:var(--sc-ink);background:linear-gradient(100deg,var(--sc-a) 0%,transparent 37%),repeating-linear-gradient(45deg,transparent 0 9px,var(--sc-pattern) 9px 10px,transparent 10px 20px),repeating-linear-gradient(-45deg,transparent 0 9px,var(--sc-pattern) 9px 10px,transparent 10px 20px),linear-gradient(116deg,var(--sc-a),var(--sc-b) 45%,var(--sc-c));background-size:100% 100%;background-repeat:no-repeat}',
-'.sc-tier-bronze{--sc-a:#d4ae94;--sc-b:#f5e4d9;--sc-c:#b58b6e;--sc-ink:#70452e;--sc-pattern:rgba(112,69,46,.16)}',
-'.sc-tier-silver{--sc-a:#c1c8d1;--sc-b:#f9fafc;--sc-c:#b5bfcb;--sc-ink:#49596a;--sc-pattern:rgba(73,89,106,.15)}',
-'.sc-tier-gold{--sc-a:#d9b562;--sc-b:#fff3cf;--sc-c:#d4b05c;--sc-ink:#6e4b15;--sc-pattern:rgba(110,75,21,.16)}',
-'.sc-tier-platinum{--sc-a:#b9becd;--sc-b:#fafbff;--sc-c:#aeb5c5;--sc-ink:#424b60;--sc-pattern:rgba(66,75,96,.17)}',
+'.sc-membership{width:100%;box-sizing:border-box;text-align:left;border:1px solid var(--sc-edge);border-radius:14px;box-shadow:inset 0 0 0 3px #ffffff10,inset 0 1px 0 #ffffff40,0 3px 14px #24243512;overflow:hidden;color:var(--sc-ink);background:linear-gradient(100deg,var(--sc-a) 0%,transparent 45%),var(--sc-ornament),linear-gradient(116deg,var(--sc-a) 4%,var(--sc-b) 52%,var(--sc-c) 100%);background-size:100% 100%,40px 38px,100% 100%;background-repeat:no-repeat,repeat,no-repeat}',
+'.sc-tier-bronze{--sc-a:#42251a;--sc-b:#925c3a;--sc-c:#58321e;--sc-ink:#ffe4c5;--sc-ornament:'+royalOrnament('#ffe4c5')+';--sc-pattern:rgba(255,235,215,.13);--sc-edge:#a57653;--sc-crown:#ffe0b7}',
+'.sc-tier-silver{--sc-a:#98a3b4;--sc-b:#eef2f7;--sc-c:#a0acbd;--sc-ink:#344357;--sc-ornament:'+royalOrnament('#344357')+';--sc-pattern:rgba(47,61,78,.13);--sc-edge:#a0aab9;--sc-crown:#3f536c}',
+'.sc-tier-gold{--sc-a:#3e2b0b;--sc-b:#947031;--sc-c:#503710;--sc-ink:#ffe6ad;--sc-ornament:'+royalOrnament('#ffe6ad')+';--sc-pattern:rgba(255,235,180,.14);--sc-edge:#af8c46;--sc-crown:#ffe1a0}',
+'.sc-tier-platinum{--sc-a:#202c43;--sc-b:#536682;--sc-c:#263349;--sc-ink:#e3edff;--sc-ornament:'+royalOrnament('#e3edff')+';--sc-pattern:rgba(216,230,255,.13);--sc-edge:#8b98ae;--sc-crown:#dae7ff}',
 '.sc-membership summary{display:flex!important;align-items:center;gap:8px;min-height:36px;box-sizing:border-box;padding:5px 12px!important;cursor:pointer;list-style:none;color:inherit!important;border:0!important;border-radius:13px}',
 '.sc-membership summary::-webkit-details-marker{display:none}',
-'.sc-membership summary>svg{width:19px;height:19px;flex:none}',
-'.sc-membership summary>svg:last-child{width:17px;height:17px;margin-left:auto;transition:transform .18s}',
+'.sc-membership summary>svg{width:19px;height:19px;flex:none}.sc-membership summary>svg:first-child{color:var(--sc-crown);filter:drop-shadow(0 1px 0 #00000050) drop-shadow(0 -1px 0 #ffffff30)}',
+'.sc-membership summary>svg:last-child{width:17px;height:17px;flex:none;margin-left:auto;transition:transform .18s}',
 '.sc-membership[open] summary>svg:last-child{transform:rotate(180deg)}',
-'.sc-membership summary span{min-width:0;display:flex;flex-direction:column;gap:3px}',
-'.sc-membership summary strong{font-size:12px;font-weight:750;letter-spacing:1px;line-height:1.2}',
+'.sc-membership summary span{min-width:0;display:flex;flex-direction:column;gap:3px;flex:1 1 auto}.sc-membership summary span strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'.sc-membership summary strong{font-size:12px;font-weight:750;letter-spacing:1px;line-height:1.2;color:var(--sc-ink);text-shadow:0 1px 1px #00000018}',
 '.sc-membership summary:focus-visible{outline:2px solid #a72543;outline-offset:-2px}',
 '.sc-member-benefits{border-top:1px solid #ffffff96;background:#ffffffe8;padding:10px 15px;font-size:12px;color:#3f4855}',
 '.sc-member-benefits p{font-size:11px;margin:0 0 8px;font-weight:650}',
