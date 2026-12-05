@@ -43,8 +43,7 @@ type Replacement={marker:string;replace:(v:string)=>string;done:boolean};
 function replacements(code:string,telegramEnabled:boolean):Replacement[]{
  const rules:Replacement[]=[
  {marker:'</style>',replace:v=>styles+v,done:false},
- {marker:'</h1>',replace:v=>'<br><a class="sc-profile-link" href="/c/'+code+'/profile">'+svg(icons.Profile)+'Edit profile</a>'+v,done:false},
- {marker:'<footer class="wallet-footer">',replace:v=>footer(code,telegramEnabled)+v,done:false},
+ {marker:'<footer class="wallet-footer">',replace:v=>footer(code,telegramEnabled)+'<div style="text-align:center"><a class="sc-profile-link" href="/c/'+code+'/profile">'+svg(icons.Profile)+'Edit profile</a></div>'+v,done:false},
  ];
  for(const [tier,label] of Object.entries(tiers)){
   const marker='<div class="customer-tier-line"><span class="customer-tier tier-'+tier+'"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 6v7c0 4-4 7-8 8.5C8 20 4 17 4 13V6l8-3.5Z" fill="currentColor" opacity=".17" stroke="currentColor" stroke-width="1.6"/><path d="m12 6.5 1.6 3.2 3.5.5-2.5 2.5.6 3.5-3.2-1.7-3.2 1.7.6-3.5-2.5-2.5 3.5-.5Z" fill="currentColor"/></svg>'+label+' Tier Customer</span></div>';
