@@ -58,6 +58,10 @@ test('branded dashboard adds a thinner membership and profile shortcut without b
   assert.match(html,/data-order="membership-benefits"/);
   assert.ok(html.includes('href="/c/'+code+'/profile"'));
   assert.match(html,/Edit profile/);
+  assert.equal(html.split('Edit profile').length,2);
+  assert.ok(html.includes('<h1>Hello, Customer</h1>'));
+  assert.ok(html.indexOf('Edit profile')>html.indexOf('id="portal-support"'));
+  assert.ok(html.indexOf('Edit profile')<html.indexOf('<footer class="wallet-footer">'));
   assert.match(html,/\.sc-member-anchor\{width:min\(100%,430px\);margin:2px auto 6px!important\}/);
   assert.match(html,/\.sc-membership summary\{[^}]*min-height:36px;box-sizing:border-box;padding:5px 12px!important/);
   assert.match(html,/\.sc-tier-gold\{[^}]*--sc-ink:#ffe6ad[^}]*--sc-crown:#ffe1a0/);
