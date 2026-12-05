@@ -69,10 +69,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
       return new Response(pdf.body, { headers: { ...privacyHeaders, 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="' + filename + '"', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" } });
     } catch { return new Response(null, { status: 503, headers: privacyHeaders }); }
   }
-  const qcPhoto = query.get('qcPhoto');
+  const packagePhoto = query.get('packagePhoto');
+  const qcPhoto = packagePhoto ?? query.get('qcPhoto');
   if (qcPhoto !== null) {
     if (!/^[a-z0-9]{20,40}$/.test(qcPhoto)) return new Response(null, { status: 404, headers: privacyHeaders });
-    url.searchParams.set('qcPhoto', qcPhoto);
+    url.searchParams.set(packagePhoto !== null ? 'packagePhoto' : 'qcPhoto', qcPhoto);
     try {
       const image = await fetch(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(20000) });
       if (!image.ok || image.headers.get('content-type')?.split(';')[0] !== 'image/jpeg') {
