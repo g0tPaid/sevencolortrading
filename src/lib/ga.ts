@@ -1,3 +1,4 @@
+import { attachAdsReference } from './ads-attribution';
 /** Google Analytics 4 measurement IDs look like G-XXXXXXXXXX. */
 const GA_MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{6,}$/i;
 /** Google Ads conversion/remarketing IDs look like AW-123456789. */
@@ -115,6 +116,7 @@ export function installWhatsAppAdsConversionListener(): () => void {
     if (!isWhatsAppClickHref(rawHref) && !isWhatsAppClickHref(anchor.href)) return;
 
     whatsAppClicksCounted.add(event);
+    attachAdsReference(anchor);
     trackWhatsAppAdsConversion();
   };
 
