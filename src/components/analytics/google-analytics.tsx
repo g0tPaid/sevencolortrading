@@ -3,6 +3,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { installWhatsAppAdsConversionListener, parseGaMeasurementId } from "@/lib/ga";
+import { captureAdsReference } from "@/lib/ads-attribution";
 
 function gtagScriptAlreadyInDom() {
   return Boolean(
@@ -46,6 +47,7 @@ function GaPageviews({
   const searchParams = useSearchParams();
 
   useEffect(() => {
+    captureAdsReference();
     loadGtag(measurementId, adsId);
     if (typeof window.gtag !== "function") return;
     const search = searchParams?.toString();
