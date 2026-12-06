@@ -2,10 +2,10 @@
 const icons={Profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>'};
 const svg=(path:string)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
 const tiers:Record<string,string>={bronze:'Bronze',silver:'Silver',gold:'Gold',platinum:'Platinum'};
-function membership(tier:string){
+function membership(tier:string,code:string){
   const label=tiers[tier];
   const benefits=['Private customer dashboard','Order and shipment updates','Access to invoices and quality-control photos'];
-  return '<div id="portal-profile" class="customer-tier-line sc-member-anchor"><details class="sc-membership sc-tier-'+tier+' wallet-details" data-order="membership-benefits"><summary><svg class="sc-royal-crown" viewBox="0 0 32 30" fill="currentColor" aria-hidden="true"><path d="M2 9Q7 20 12 9L16 3L20 9Q25 20 30 9L26 22Q16 25 6 22Z" stroke="currentColor" stroke-width=".55"/><path d="M6 24Q16 22 26 24L25 27Q16 29 7 27Z"/><path d="M16 0L19 4L16 7L13 4Z"/><circle cx="2" cy="8" r="1.6"/><circle cx="30" cy="8" r="1.6"/><path d="M16 16L18.5 19L16 22L13.5 19Z" fill="var(--sc-a)"/><circle cx="10" cy="20" r="1" fill="var(--sc-a)"/><circle cx="22" cy="20" r="1" fill="var(--sc-a)"/></svg><span><strong>'+label.toUpperCase()+' MEMBER</strong></span>'+svg('<path d="m6 9 6 6 6-6"/>')+'</summary><div class="sc-member-benefits"><p>'+label+' membership · Sourcing Center</p>'+benefits.map(b=>'<div>'+svg('<path d="m5 12 4 4L19 6"/>')+b+'</div>').join('')+'</div></details></div>';
+  return '<div id="portal-profile" class="customer-tier-line sc-member-anchor"><details class="sc-membership sc-tier-'+tier+' wallet-details" data-order="membership-benefits"><summary><svg class="sc-royal-crown" viewBox="0 0 32 30" fill="currentColor" aria-hidden="true"><path d="M2 9Q7 20 12 9L16 3L20 9Q25 20 30 9L26 22Q16 25 6 22Z" stroke="currentColor" stroke-width=".55"/><path d="M6 24Q16 22 26 24L25 27Q16 29 7 27Z"/><path d="M16 0L19 4L16 7L13 4Z"/><circle cx="2" cy="8" r="1.6"/><circle cx="30" cy="8" r="1.6"/><path d="M16 16L18.5 19L16 22L13.5 19Z" fill="var(--sc-a)"/><circle cx="10" cy="20" r="1" fill="var(--sc-a)"/><circle cx="22" cy="20" r="1" fill="var(--sc-a)"/></svg><span><strong>'+label.toUpperCase()+' MEMBER</strong></span>'+svg('<path d="m6 9 6 6 6-6"/>')+'</summary><div class="sc-member-benefits"><p>'+label+' membership · Sourcing Center</p>'+benefits.map(b=>'<div>'+svg('<path d="m5 12 4 4L19 6"/>')+b+'</div>').join('')+(process.env.GOOGLE_WALLET_PORTAL_ENABLED==='true'&&/^[A-Za-z0-9_-]{22}$/.test(code)?'<a class="sc-profile-link" href="/c/'+code+'/wallet">Save membership card to Google Wallet</a>':'')+'</div></details></div>';
 }
 // Engraved ornamental lattice, with contrast matched to each metal.
 const royalOrnament=(ink:string)=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="38" viewBox="0 0 40 38"><g fill="none" stroke="'+ink+'" stroke-width=".65" opacity=".19"><path d="M20 0Q20 10 10 19Q20 28 20 38Q20 28 30 19Q20 10 20 0ZM0 0Q0 10 10 19Q0 28 0 38M40 0Q40 10 30 19Q40 28 40 38"/><path d="M20 19C3 8 7 0 15 7C23 15 8 19 20 19C32 19 17 15 25 7C33 0 37 8 20 19ZM20 19C3 30 7 38 15 31C23 23 8 19 20 19C32 19 17 23 25 31C33 38 37 30 20 19Z"/><circle cx="20" cy="19" r="2.3"/></g></svg>')+'")';
@@ -47,7 +47,7 @@ function replacements(code:string,telegramEnabled:boolean):Replacement[]{
  ];
  for(const [tier,label] of Object.entries(tiers)){
   const marker='<div class="customer-tier-line"><span class="customer-tier tier-'+tier+'"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5 20 6v7c0 4-4 7-8 8.5C8 20 4 17 4 13V6l8-3.5Z" fill="currentColor" opacity=".17" stroke="currentColor" stroke-width="1.6"/><path d="m12 6.5 1.6 3.2 3.5.5-2.5 2.5.6 3.5-3.2-1.7-3.2 1.7.6-3.5-2.5-2.5 3.5-.5Z" fill="currentColor"/></svg>'+label+' Tier Customer</span></div>';
-  rules.push({marker,replace:()=>membership(tier),done:false});
+  rules.push({marker,replace:()=>membership(tier,code),done:false});
  }
  return rules;
 }
