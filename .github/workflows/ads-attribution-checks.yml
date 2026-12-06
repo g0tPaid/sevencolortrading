@@ -1,0 +1,25 @@
+name: Google Ads lead attribution checks
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/lib/ads-attribution*'
+      - 'src/lib/ga.ts'
+      - 'src/components/analytics/google-analytics.tsx'
+      - 'src/app/api/ads-attribution/**'
+      - '.github/workflows/ads-attribution-checks.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --import tsx --test src/lib/ads-attribution.test.ts
+      - run: npm run typecheck
