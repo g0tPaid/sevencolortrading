@@ -1,0 +1,23 @@
+name: Google Wallet membership artwork and portal checks
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'src/app/wallet-membership/**'
+      - 'src/lib/wallet-wordmark.ts'
+      - 'src/app/c/**'
+      - '.github/workflows/google-wallet-checks.yml'
+permissions:
+  contents: read
+jobs:
+  wallet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --import tsx --test 'src/app/wallet-membership/[asset]/route.test.ts' 'src/app/c/[code]/wallet/route.test.ts' 'src/app/c/[code]/route.test.ts'
