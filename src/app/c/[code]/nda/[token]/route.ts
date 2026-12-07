@@ -32,7 +32,7 @@ type Snapshot = {
 };
 type NdaRead = { id: string; number: string; status: 'PENDING' | 'SIGNED'; snapshot: Snapshot; signedAt?: string | null; signerName?: string | null; canDownload?: boolean };
 
-function renderNda(record: NdaRead, code: string, token: string) {
+function renderNda(record: NdaRead) {
   const snapshot = record.snapshot;
   const customer = snapshot.customer;
   const clauses = Array.isArray(snapshot.clauses) ? snapshot.clauses : [];
@@ -104,7 +104,7 @@ function renderNda(record: NdaRead, code: string, token: string) {
         if(!response.ok)throw new Error('The signed PDF is not available yet.');
         const blob=await response.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');
         a.href=url;a.download='${escapeHtml(record.number)}-signed.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
-      }catch(error){document.getElementById('form-message').textContent=error.message||'Download failed.';}
+      }catch(error){document.getElementById('signed-message').textContent=error.message||'Download failed.';}
       finally{button.disabled=false;button.textContent='Download signed NDA';}
     }`;
   return `<!doctype html>
@@ -160,10 +160,11 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   const { code, token } = await params;
   if (!/^[A-Za-z0-9_-]{22}$/.test(code) || !/^[A-Za-z0-9_-]{43}$/.test(token)) return page(404, 'Signing link unavailable', 'This NDA signing link is not valid.');
   try {
+    const meta = clientMeta(_request);
     const response = await fetch(portalOrigin + '/api/v1/public-ndas/read', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ portalToken: code, ndaToken: token }),
+      body: JSON.stringify({ portalToken: code, ndaToken: token, clientIp: meta.clientIp, userAgent: meta.userAgent }),
       cache: 'no-store',
       redirect: 'error',
       signal: AbortSignal.timeout(15000),
@@ -173,7 +174,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
     if (!record?.snapshot?.customer?.name || !Array.isArray(record.snapshot.clauses) || !['PENDING', 'SIGNED'].includes(record.status)) {
       return page(404, 'Signing link unavailable', 'This NDA signing link is not valid.');
     }
-    return new Response(renderNda(record, code, token), { status: 200, headers: { ...privacyHeaders, 'Content-Type': 'text/html; charset=utf-8' } });
+    return new Response(renderNda(record), { status: 200, headers: { ...privacyHeaders, 'Content-Type': 'text/html; charset=utf-8' } });
   } catch {
     return page(503, 'Agreement temporarily unavailable', 'Please try again or contact your sourcing team.');
   }
