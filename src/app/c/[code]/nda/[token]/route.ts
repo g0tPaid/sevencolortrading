@@ -140,10 +140,12 @@ function renderNda(record: NdaRead) {
 </body></html>`;
 }
 
-async function readJson(request: Request) {
+async function readJson(request: Request): Promise<Record<string, unknown>> {
   const text = await request.text();
   if (text.length > 260_000) throw new Error('Request too large');
-  return JSON.parse(text);
+  const parsed: unknown = JSON.parse(text);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Invalid request body');
+  return parsed as Record<string, unknown>;
 }
 
 function clientMeta(request: Request) {
@@ -186,7 +188,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       request.headers.get('content-type')?.split(';')[0] !== 'application/json') {
     return Response.json({ message: 'Forbidden' }, { status: 403, headers: privacyHeaders });
   }
-  let body: any;
+  let body: Record<string, unknown>;
   try { body = await readJson(request); }
   catch { return Response.json({ message: 'Invalid request' }, { status: 400, headers: privacyHeaders }); }
   const meta = clientMeta(request);
