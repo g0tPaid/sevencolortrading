@@ -74,14 +74,15 @@ async function call(action: 'read' | 'sign' | 'download', code: string, token: s
   });
 }
 
-function render(data: PublicNda, code: string, token: string) {
+function render(data: PublicNda) {
   const snapshot = data.snapshot ?? {};
   const company = snapshot.company ?? {};
   const customer = snapshot.customer ?? {};
   const clauses = Array.isArray(snapshot.clauses) ? snapshot.clauses : [];
   const number = text(data.number) || text(snapshot.number) || 'NDA';
   const party = (value: Record<string, unknown>) =>
-    '<p><strong>' + escape(value.name) + '</strong></p>' +
+    '<p><strong>' + escape(text(value.legalName) || text(value.name)) + '</strong></p>' +
+    (text(value.tradingName) ? '<p>Trading as ' + escape(value.tradingName) + '</p>' : '') +
     (text(value.company) ? '<p>' + escape(value.company) + '</p>' : '') +
     (text(value.representative) ? '<p>' + escape(value.representative) + '</p>' : '') +
     (text(value.title) ? '<p>' + escape(value.title) + '</p>' : '') +
@@ -147,7 +148,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
     if (!response.ok) return unavailable(response.status === 404 ? 404 : 503);
     const data = await response.json() as PublicNda;
     if (!data || typeof data !== 'object' || !data.snapshot) return unavailable();
-    return render(data, code, token);
+    return render(data);
   } catch {
     return unavailable(503);
   }
