@@ -214,7 +214,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       const response = await fetch(portalOrigin + '/api/v1/public-ndas/download', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ portalToken: code, ndaToken: token }),
+        body: JSON.stringify({ portalToken: code, ndaToken: token, clientIp: meta.clientIp, userAgent: meta.userAgent }),
         cache: 'no-store',
         redirect: 'error',
         signal: AbortSignal.timeout(20000),
