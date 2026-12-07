@@ -40,7 +40,7 @@ test('NDA page fetches the customer-specific agreement and safely renders the pa
   assert.match(html, /Customer &lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.doesNotMatch(html, /<script>alert\(1\)<\/script>/);
   assert.match(html, /Review full agreement/);
-  assert.match(html, /Draw your signature/);
+  assert.match(html, /Draw your usual signature/);
   assert.match(html, /Sign &amp; Complete/);
   assert.match(html, /noindex,nofollow,noarchive/);
 });
