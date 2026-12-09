@@ -3,25 +3,30 @@ import {createHash} from 'node:crypto';
 import {walletWordmarkPng} from '@/lib/wallet-wordmark';
 
 export const runtime='nodejs';
+// The four colorways and 7 outlines are adapted from the supplied reference cards.
+// Wallet renders member details itself; never put a member ID, barcode or reward claim in shared artwork.
 const palette={
- bronze:{base:'#75462e',light:'#a16b48',dark:'#45291d',line:'#e2bd9a'},
- silver:{base:'#c7cbd0',light:'#e1e3e5',dark:'#8e959e',line:'#535a64'},
- gold:{base:'#d1b16c',light:'#ead6a6',dark:'#9a773b',line:'#7d5927'},
- platinum:{base:'#25272b',light:'#3d4046',dark:'#18191c',line:'#aab1bc'},
+ bronze:{top:'#F7E0C8',bottom:'#EBC9A1',pattern:'#AE6A31',bright:'#FFD99A',shade:'#9A561D'},
+ silver:{top:'#F2F4F6',bottom:'#DDE0E7',pattern:'#808996',bright:'#FFFFFF',shade:'#979FAB'},
+ gold:{top:'#FAE8A1',bottom:'#F2CD63',pattern:'#B88A21',bright:'#FFFCAA',shade:'#C68E0D'},
+ platinum:{top:'#2F3038',bottom:'#1E1E25',pattern:'#A8AFBB',bright:'#FFFFFF',shade:'#A1A9B5'},
 };
-const cache={'Content-Type':'image/png','Cache-Control':'public, max-age=86400','X-Content-Type-Options':'nosniff'};
-function waveArtwork(tier:keyof typeof palette){
+const cache={'Content-Type':'image/png','Cache-Control':'public, max-age=3600, stale-while-revalidate=86400','X-Content-Type-Options':'nosniff'};
+const mark='M74 0H364L156 395L184 446L392 52L419 100L181 543L102 397L286 47H105L78 94H207L181 141H0Z';
+const watermark='M17 24L72 8L51 91L62 103L83 15L91 22L69 121L40 97L58 27L29 35L27 44L46 38L43 51L10 61Z';
+function tierArtwork(tier:keyof typeof palette){
  const c=palette[tier];
- const paths=Array.from({length:56},(_,i)=>{
-  const t=i/55;
-  const x=725+174*t,y=-210+390*t;
-  return '<path d="M '+(x-105)+' '+y+' C '+(525+450*t)+' '+(y+100)+' '+(1150-550*t)+' '+(190-290*t)+' '+(1035-240*t)+' '+(360+90*t)+'" fill="none" stroke="'+c.line+'" stroke-width="0.8" opacity="0.30"/>';
- }).join('');
- const curves=Array.from({length:38},(_,i)=>{
-  const t=i/37;
-  return '<path d="M '+(810+220*t)+' -35 C '+(460+540*t)+' 110 '+(1335-350*t)+' 155 '+(720+370*t)+' 380" fill="none" stroke="'+c.line+'" stroke-width="0.7" opacity="0.20"/>';
- }).join('');
- return '<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="336" viewBox="0 0 1032 336"><defs><linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="'+c.light+'"/><stop offset=".45" stop-color="'+c.base+'"/><stop offset="1" stop-color="'+c.dark+'"/></linearGradient></defs><rect width="1032" height="336" fill="url(#metal)"/><rect x="15" y="15" width="1002" height="306" rx="15" stroke="'+c.line+'" stroke-opacity=".22" fill="none"/>'+paths+curves+'<path d="M45 280H570" stroke="'+c.line+'" stroke-opacity=".35" stroke-width="1"/></svg>';
+ // 1032 × 812 is Google's recommended generic-pass hero image size.
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="812" viewBox="0 0 1032 812">
+ <defs>
+ <linearGradient id="bg" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${c.top}"/><stop offset="1" stop-color="${c.bottom}"/></linearGradient>
+ <linearGradient id="metal" x1="0" x2="0" y1="0" y2="1"><stop stop-color="${c.bright}"/><stop offset="1" stop-color="${c.shade}"/></linearGradient>
+ <pattern id="pattern" width="240" height="230" patternUnits="userSpaceOnUse"><g fill="${c.pattern}" opacity=".12">
+ <path d="${watermark}" transform="translate(5 -12) scale(.95)"/><path d="${watermark}" transform="translate(125 -12) scale(.95)"/>
+ <path d="${watermark}" transform="translate(-55 103) scale(.95)"/><path d="${watermark}" transform="translate(65 103) scale(.95)"/><path d="${watermark}" transform="translate(185 103) scale(.95)"/>
+ </g></pattern>
+ </defs><rect width="1032" height="812" fill="url(#bg)"/><rect width="1032" height="812" fill="url(#pattern)"/>
+ <path d="${mark}" transform="translate(285 107) scale(1.1)" fill="url(#metal)"/></svg>`;
 }
 export async function GET(_request:Request,{params}:{params:Promise<{asset:string}>}){
  const {asset}=await params;
@@ -34,7 +39,7 @@ export async function GET(_request:Request,{params}:{params:Promise<{asset:strin
   }
   const match=/^(bronze|silver|gold|platinum)\.png$/.exec(asset);
   if(!match)return new Response(null,{status:404});
-  const data=await sharp(Buffer.from(waveArtwork(match[1] as keyof typeof palette))).png().toBuffer();
+  const data=await sharp(Buffer.from(tierArtwork(match[1] as keyof typeof palette))).png().toBuffer();
   return new Response(new Uint8Array(data),{headers:cache});
  }catch{return new Response(null,{status:503});}
 }
