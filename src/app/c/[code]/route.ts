@@ -118,7 +118,26 @@ export async function POST(request: Request, {params}: {params: Promise<{code:st
   try {
     const raw=await request.text();
     if(raw.length>6000)return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
-    const {number,revision,decision,reason}=JSON.parse(raw);
+    const {action,number,revision,decision,reason}=JSON.parse(raw);
+    if(action==='google-wallet-status'||action==='add-google-wallet'){
+      const checking=action==='google-wallet-status';
+      const wallet=await fetch(portalOrigin+'/api/v1/partner-shipments/'+code,{
+        method:'POST',
+        headers:{'Content-Type':'application/json',Origin:origin},
+        body:JSON.stringify({action}),
+        cache:'no-store',
+        redirect:'error',
+        signal:AbortSignal.timeout(checking?5000:60000),
+      });
+      const walletHeaders={'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
+      if(!wallet.ok)return Response.json({ok:false},{status:503,headers:walletHeaders});
+      const data=await wallet.json();
+      if(checking)return Response.json({enabled:data.enabled===true},{headers:walletHeaders});
+      if(typeof data.url!=='string'||!/^https:\/\/pay\.google\.com\/gp\/v\/save\/[A-Za-z0-9_.-]+$/.test(data.url)){
+        return Response.json({ok:false},{status:503,headers:walletHeaders});
+      }
+      return Response.json({url:data.url},{headers:walletHeaders});
+    }
     const response=await fetch(portalOrigin+'/api/v1/partner-shipments/'+code,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify({number,revision,decision,reason}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
     return Response.json({ok:response.ok},{status:response.ok?200:response.status===409?409:response.status===404?404:503,headers:{'Cache-Control':'private,no-store','Referrer-Policy':'no-referrer'}});
   }catch{return Response.json({ok:false},{status:503,headers:{'Cache-Control':'private,no-store'}})}
