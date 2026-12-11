@@ -69,6 +69,25 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
       return new Response(pdf.body, { headers: { ...privacyHeaders, 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="' + filename + '"', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" } });
     } catch { return new Response(null, { status: 503, headers: privacyHeaders }); }
   }
+  const updateAttachment = query.get('updateAttachment');
+  if (updateAttachment !== null) {
+    const fileHeaders = { ...privacyHeaders, 'Content-Security-Policy': "default-src 'none'; sandbox; frame-ancestors 'none'" };
+    if (!/^[a-z0-9]{20,40}$/.test(updateAttachment)) return new Response(null, { status: 404, headers: fileHeaders });
+    url.searchParams.set('updateAttachment', updateAttachment);
+    try {
+      const file = await fetch(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(20000) });
+      const mime = file.headers.get('content-type')?.split(';')[0];
+      if (!file.ok || !mime || !['image/jpeg', 'image/png', 'application/pdf', 'video/mp4'].includes(mime)) {
+        return new Response(null, { status: file.status === 404 ? 404 : 503, headers: fileHeaders });
+      }
+      const inline = mime === 'image/jpeg' || mime === 'image/png';
+      const upstreamName = /filename="([A-Za-z0-9._-]{1,120})"/.exec(file.headers.get('content-disposition') || '')?.[1];
+      const filename = upstreamName || 'attachment';
+      return new Response(file.body, { headers: { ...fileHeaders, 'Content-Type': mime, 'Content-Disposition': (inline ? 'inline' : 'attachment') + '; filename="' + filename + '"' } });
+    } catch { return new Response(null, { status: 503, headers: fileHeaders }); }
+  }
+  const updatesPage = query.get('updatesPage');
+  if (updatesPage && /^[1-9][0-9]{0,5}$/.test(updatesPage)) url.searchParams.set('updatesPage', updatesPage);
   const packagePhoto = query.get('packagePhoto');
   const qcPhoto = packagePhoto ?? query.get('qcPhoto');
   if (qcPhoto !== null) {
@@ -118,7 +137,16 @@ export async function POST(request: Request, {params}: {params: Promise<{code:st
   try {
     const raw=await request.text();
     if(raw.length>6000)return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
-    const {action,number,revision,decision,reason}=JSON.parse(raw);
+    const {action,number,revision,decision,reason,through}=JSON.parse(raw);
+    if (action === 'customer-updates-mark-read') {
+      const readHeaders = {'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
+      if (typeof through !== 'string' || through.length > 30 || !Number.isFinite(Date.parse(through))) return Response.json({ok:false},{status:400,headers:readHeaders});
+      const response = await fetch(portalOrigin+'/api/v1/partner-shipments/'+code,{
+        method:'POST',headers:{'Content-Type':'application/json',Origin:origin},
+        body:JSON.stringify({action,through}),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000),
+      });
+      return Response.json({ok:response.ok},{status:response.ok?200:response.status===400?400:response.status===404?404:503,headers:readHeaders});
+    }
     if(action==='google-wallet-status'||action==='add-google-wallet'){
       const checking=action==='google-wallet-status';
       const wallet=await fetch(portalOrigin+'/api/v1/partner-shipments/'+code,{
