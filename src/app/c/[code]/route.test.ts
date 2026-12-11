@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { GET } from './route';
+import { GET, POST } from './route';
 
 const code = 'a'.repeat(22);
 test('private dashboard preserves paid, unpaid and active filters on navigation and refresh', async (t) => {
@@ -80,4 +80,56 @@ test('branded dashboard adds a thinner membership and profile shortcut without b
   assert.ok(html.includes('src="?qcPhoto=aaaaaaaaaaaaaaaaaaaa"'));
   assert.doesNotMatch(html,/aria-label="Dashboard navigation"|class="sc-nav"|data-tab=/);
   assert.ok(!html.includes(originalBadge));
+});
+
+test('forwards customer-only attachment bytes and rejects invalid ids and unexpected content types', async t => {
+  const id = 'b'.repeat(24);
+  const captured: URL[] = [];
+  let mime = 'image/png';
+  let status = 200;
+  t.mock.method(globalThis, 'fetch', async (input: URL) => {
+    captured.push(new URL(input));
+    return new Response(new Uint8Array([137,80,78,71]), {status,headers:{'content-type':mime,'content-disposition':'inline; filename="photo.png"'}});
+  });
+  const request = (id: string) => GET(new Request('https://sourcing.center/c/'+code+'?updateAttachment='+id), {params:Promise.resolve({code})});
+  const photo = await request(id);
+  assert.equal(photo.status,200);
+  assert.equal(photo.headers.get('content-type'),'image/png');
+  assert.equal(photo.headers.get('cache-control'),'private, no-store');
+  assert.match(photo.headers.get('content-disposition')||'',/^inline/);
+  assert.deepEqual([...new Uint8Array(await photo.arrayBuffer())],[137,80,78,71]);
+  assert.equal(captured.at(-1)?.pathname,'/api/v1/partner-shipments/'+code);
+  assert.equal(captured.at(-1)?.searchParams.get('updateAttachment'),id);
+  assert.equal((await request('bad')).status,404);
+  assert.equal(captured.length,1);
+  mime='text/html';
+  assert.equal((await request(id)).status,503);
+  status=404;
+  assert.equal((await request(id)).status,404);
+});
+
+test('forwards read acknowledgment for the exact private link and rejects invalid requests', async t => {
+  const through='2026-12-11T07:00:00.000Z';
+  const captured: {url:string;body:unknown}[]=[];
+  t.mock.method(globalThis,'fetch',async(input:string,options:RequestInit)=>{
+    captured.push({url:input,body:JSON.parse(String(options.body))});
+    return Response.json({ok:true});
+  });
+  const request=(date:string,origin='https://sourcing.center')=>POST(new Request('https://sourcing.center/c/'+code,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify({action:'customer-updates-mark-read',through:date})}),{params:Promise.resolve({code})});
+  assert.equal((await request(through)).status,200);
+  assert.deepEqual(captured,[{url:'https://soloflow.practicalthings.store/api/v1/partner-shipments/'+code,body:{action:'customer-updates-mark-read',through}}]);
+  assert.equal((await request('invalid')).status,400);
+  assert.equal((await request(through,'https://example.com')).status,403);
+  assert.equal(captured.length,1);
+});
+
+test('forwards older customer update page navigation',async t=>{
+  const captured:URL[]=[];
+  t.mock.method(globalThis,'fetch',async(input:URL)=>{
+    captured.push(new URL(input));
+    return new Response('<main>Updates</main>',{headers:{'x-portal-representation':'sourcing-center'}});
+  });
+  const response=await GET(new Request('https://sourcing.center/c/'+code+'?updatesPage=2'),{params:Promise.resolve({code})});
+  assert.equal(response.status,200);
+  assert.equal(captured.at(-1)?.searchParams.get('updatesPage'),'2');
 });
