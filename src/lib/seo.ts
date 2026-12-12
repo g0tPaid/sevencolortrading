@@ -490,10 +490,12 @@ export function routeMetadata({
       type,
       url,
       siteName: "Sourcing Center",
+      images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Sourcing.center red 7 logo" }],
       locale: "en_US",
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
+      images: ["/icon-512.png"],
       title,
       description,
     },

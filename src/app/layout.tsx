@@ -61,10 +61,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Sourcing Center",
+    images: [{ url: "/icon-512.png", width: 512, height: 512, alt: "Sourcing.center red 7 logo" }],
     url: siteUrl,
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
+    images: ["/icon-512.png"],
     title: "China Sourcing Agent: Visit China, Own 3PL Warehouses",
     description: defaultDescription,
   },
