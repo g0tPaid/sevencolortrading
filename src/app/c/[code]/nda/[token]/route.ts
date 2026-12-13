@@ -7,7 +7,8 @@ const validToken = (value: string) => /^[A-Za-z0-9_-]{43}$/.test(value);
 const headers = {
   'Content-Type': 'text/html; charset=utf-8',
   'Cache-Control': 'private, no-store',
-  'Referrer-Policy': 'no-referrer',
+  // Preserve the HTTPS form POST Origin while never disclosing the private URL path.
+  'Referrer-Policy': 'strict-origin',
   'X-Robots-Tag': 'noindex, nofollow, noarchive',
   'X-Content-Type-Options': 'nosniff',
   'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
