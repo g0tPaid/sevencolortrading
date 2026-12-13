@@ -33,6 +33,7 @@ test('NDA page fetches the customer-specific agreement and safely renders the pa
   const response = await GET(new Request('https://sourcing.center/c/' + code + '/nda/' + token), { params });
   assert.equal(response.status, 200);
   assert.equal(called, true);
+  assert.equal(response.headers.get('referrer-policy'), 'strict-origin');
   const html = await response.text();
   assert.match(html, /Mutual agreement/);
   assert.match(html, /Xiamen Ajmal Seven Color Trading Co Ltd/);
@@ -88,5 +89,23 @@ test('invalid NDA paths are rejected without contacting the API', async (t) => {
     params: Promise.resolve({ code: 'invalid', token: 'invalid' }),
   });
   assert.equal(response.status, 404);
+  assert.equal(called, false);
+});
+
+
+test('NDA form still rejects missing, opaque and foreign origins without contacting the API', async (t) => {
+  let called = false;
+  t.mock.method(globalThis, 'fetch', async () => {
+    called = true;
+    return Response.json({});
+  });
+  for (const origin of [undefined, 'null', 'https://example.com']) {
+    const headers = new Headers({ 'content-type': 'application/x-www-form-urlencoded' });
+    if (origin !== undefined) headers.set('origin', origin);
+    const response = await POST(new Request('https://sourcing.center/c/' + code + '/nda/' + token, {
+      method: 'POST', headers, body: 'operation=download',
+    }), { params });
+    assert.equal(response.status, 403);
+  }
   assert.equal(called, false);
 });
