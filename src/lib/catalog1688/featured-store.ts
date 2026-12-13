@@ -15,6 +15,19 @@ export function openFeaturedStore(file: string) {
       category TEXT PRIMARY KEY, payload TEXT, saved_at INTEGER NOT NULL DEFAULT 0,
       attempted_at INTEGER NOT NULL DEFAULT 0
     )`);
+  // One-time migration: retry failed initial seeds after diagnostic upgrade, preserving saved listings.
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const version = Number(db.prepare("PRAGMA user_version").get()?.user_version ?? 0);
+    if (version < 1) {
+      db.exec("UPDATE featured_categories SET attempted_at=0 WHERE payload IS NULL; PRAGMA user_version=1;");
+    }
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    db.close();
+    throw error;
+  }
   return {
     close: () => db.close(),
     // Persist the claim before contacting the provider, including across restarts.

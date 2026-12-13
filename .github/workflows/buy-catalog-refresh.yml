@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           for attempt in $(seq 1 30); do
-            if curl --fail --silent --max-time 10 'https://sourcing.center/api/buy/featured?v=3&status=1' | jq -e '.catalogVersion == 3 and .connected == true' >/dev/null; then
+            if curl --fail --silent --max-time 10 'https://sourcing.center/api/buy/featured?v=4&status=1' | jq -e '.catalogVersion == 4 and .connected == true' >/dev/null; then
               exit 0
             fi
             sleep 15
@@ -35,10 +35,16 @@ jobs:
         run: |
           failed=0
           for category in $(seq 0 9); do
-            if ! curl --fail --silent --show-error --max-time 80 "https://sourcing.center/api/buy/featured?v=3&refresh=$category"; then
+            if ! curl --fail-with-body --silent --show-error --max-time 80 "https://sourcing.center/api/buy/featured?v=4&refresh=$category" -o /tmp/buy-refresh.json; then
               failed=1
             fi
+            cat /tmp/buy-refresh.json || true
             echo
+            if jq -e '.code | IN("JUSTONE_100","JUSTONE_302","JUSTONE_303","JUSTONE_600","JUSTONE_601","JUSTONE_602","LOCAL_DAILY_LIMIT")' /tmp/buy-refresh.json >/dev/null 2>&1; then
+              echo 'Provider account or quota blocked; stopping further requests.'
+              break
+            fi
           done
-          curl --fail --silent --show-error --max-time 10 'https://sourcing.center/api/buy/featured?v=3&status=1'
+          curl --fail --silent --show-error --max-time 10 'https://sourcing.center/api/buy/featured?v=4&status=1' | tee /tmp/buy-status.json
+          jq -e '.products > 0' /tmp/buy-status.json >/dev/null || failed=1
           exit "$failed"

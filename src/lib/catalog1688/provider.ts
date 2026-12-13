@@ -264,10 +264,16 @@ async function justOneCall(token: string, path: string, params: Record<string,st
   trialCalls++;
   const url = new URL("https://api.justoneapi.com/api/1688/" + path);
   url.search = new URLSearchParams({ ...params, token }).toString();
-  const res = await fetch(url, { cache:"no-store", redirect:"error", signal:AbortSignal.timeout(60_000), ...(body ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)} : {}) });
-  if (!res.ok) throw new Error("Catalog provider unavailable");
-  const payload = object(await res.json());
-  if (!payload || (payload.code !== 0 && payload.code !== "0")) throw new Error("Catalog provider unavailable");
+  let res: Response;
+  try {
+    res = await fetch(url, { cache:"no-store", redirect:"error", signal:AbortSignal.timeout(60_000), ...(body ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)} : {}) });
+  } catch { throw new Error("JUSTONE_NETWORK"); }
+  let payload: JsonObject | undefined;
+  try { payload = object(await res.json()); } catch { /* Some provider errors have no JSON body. */ }
+  const code = String(payload?.code ?? "");
+  if (["100","301","302","303","400","500","600","601","602"].includes(code)) throw new Error("JUSTONE_" + code);
+  if (!res.ok) throw new Error("JUSTONE_HTTP_" + res.status);
+  if (!payload || code !== "0") throw new Error("JUSTONE_INVALID_RESPONSE");
   return payload.data;
 }
 async function lookupJustOne(token: string, request: Search, page: number) {
@@ -294,4 +300,14 @@ async function lookupJustOne(token: string, request: Search, page: number) {
   if (!data || !Array.isArray(data.items)) throw new Error("Unrecognized catalog response");
   const offers = data.items.slice(0,PAGE_SIZE).map(row=>normalizeJustOneOffer(row)).filter((offer):offer is CatalogOffer=>offer!==null);
   return {offers:[...new Map(offers.map(offer=>[offer.id,offer])).values()],hasMore:data.has_next_page===true};
+}
+
+/** Only known safe error codes, never URLs, tokens, response bodies or raw network errors. */
+export function catalogFailureCode(error: unknown): string {
+  const message = error instanceof Error ? error.message : "";
+  if (/^JUSTONE_(?:100|301|302|303|400|500|600|601|602|HTTP_[1-5][0-9]{2}|NETWORK|INVALID_RESPONSE)$/.test(message)) return message;
+  if (message === "Catalog daily allowance reached") return "LOCAL_DAILY_LIMIT";
+  if (message === "Unrecognized catalog response") return "INVALID_CATALOG_SCHEMA";
+  if (message === "Empty supplier result") return "EMPTY_CATALOG";
+  return "CATALOG_UNAVAILABLE";
 }
