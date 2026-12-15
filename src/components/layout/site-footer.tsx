@@ -164,7 +164,7 @@ export function SiteFooter() {
           </div>
           <div className="flex flex-col gap-2 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              © 2024-2025 {company.legalName} 420 · Seven Color Trading DBA
+              © 2025-2027 {company.legalName} 420 · Seven Color Trading DBA
               sourcing.center. All rights reserved.
             </p>
             <p>{company.emails.corporate}</p>
