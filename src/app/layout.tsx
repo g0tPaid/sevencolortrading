@@ -75,7 +75,10 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   },
-  other: { "mobile-web-app-capable": "yes" },
+  other: {
+    "mobile-web-app-capable": "yes",
+    "p:domain_verify": "181206428cc40de20b8108cc827d7774",
+  },
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
