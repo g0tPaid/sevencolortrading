@@ -81,12 +81,26 @@ export default function FactoryRegisterPage() {
           申请成为供应商，向 Sourcing Center 买家供货。我们只合作经核实的工厂，不会对所有申请自动上架。
         </p>
 
+        <a href="#freight-forwarders" className="mt-5 inline-flex rounded-full border border-accent/30 px-5 py-2.5 text-sm font-semibold text-accent hover:bg-accent-soft">
+          Register as a freight forwarder · 货运代理登记
+        </a>
+
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="lg:sticky lg:top-28">
             <FactoryJoinBrief />
           </div>
           <FactoryRegisterForm />
         </div>
+
+        <section id="freight-forwarders" aria-labelledby="freight-forwarders-title" className="mt-12 grid scroll-mt-28 items-start gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="glass-card rounded-[1.5rem] p-6">
+            <h2 id="freight-forwarders-title" className="font-display text-2xl font-semibold text-ink">Freight forwarder registration</h2>
+            <p className="mt-2 text-accent" lang="zh-CN">货运代理合作登记</p>
+            <p className="mt-4 text-muted">Apply to support Sourcing Center shipments. Tell us which freight services and trade lanes your company handles so our logistics team can review your application.</p>
+            <p className="mt-2 text-sm text-muted" lang="zh-CN">欢迎申请成为物流合作伙伴。请填写贵公司的货运服务及主要航线，供我们的物流团队审核。</p>
+          </div>
+          <FactoryRegisterForm freightForwarder />
+        </section>
 
         <aside className="mt-10 glass-card rounded-[1.5rem] p-6 sm:p-7">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">

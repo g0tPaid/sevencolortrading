@@ -1,5 +1,6 @@
 "use client";
 
+import { FREIGHT_FORWARDER_SOURCE } from "@/lib/factory-applications";
 import { useMemo, useState } from "react";
 import {
   APPLICATION_STATUSES,
@@ -114,7 +115,9 @@ export function FactoryApplicationsTable({
                   {row.companyNameZh ? (
                     <p className="mt-0.5 text-sm text-muted">{row.companyNameZh}</p>
                   ) : null}
-                  {row.sourcePath === "/factory-growth" ? (
+                  {row.sourcePath === FREIGHT_FORWARDER_SOURCE ? (
+                    <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">Freight forwarder</p>
+                  ) : row.sourcePath === "/factory-growth" ? (
                     <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-accent">
                       Growth inquiry
                     </p>
@@ -157,7 +160,7 @@ export function FactoryApplicationsTable({
                   </dd>
                 </div>
                 <div className="sm:col-span-2">
-                  <dt className="text-[11px] uppercase tracking-[0.14em] text-muted">Categories</dt>
+                  <dt className="text-[11px] uppercase tracking-[0.14em] text-muted">{row.sourcePath === FREIGHT_FORWARDER_SOURCE ? "Freight services" : "Categories"}</dt>
                   <dd className="mt-1 text-ink">{row.categories.join(", ")}</dd>
                 </div>
                 {row.moq ? (

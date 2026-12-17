@@ -1,3 +1,4 @@
+import { FREIGHT_FORWARDER_SOURCE } from "@/lib/factory-applications";
 import type { FactoryApplication } from "@/lib/factory-applications";
 import { company } from "@/lib/content";
 
@@ -41,7 +42,9 @@ function summary(app: FactoryApplication) {
 function textBody(app: FactoryApplication): string {
   const s = summary(app);
   return [
-    app.sourcePath.includes("factory-growth")
+    app.sourcePath === FREIGHT_FORWARDER_SOURCE
+      ? `New freight forwarder application ${s.id}`
+      : app.sourcePath.includes("factory-growth")
       ? `New factory growth inquiry ${s.id}`
       : `New factory application ${s.id}`,
     `Company: ${s.companyNameEn}${s.companyNameZh ? ` / ${s.companyNameZh}` : ""}`,
@@ -105,7 +108,9 @@ async function notifyEmail(app: FactoryApplication): Promise<void> {
     body: JSON.stringify({
       from: `Sourcing Center <${from}>`,
       to: [to],
-      subject: app.sourcePath.includes("factory-growth")
+      subject: app.sourcePath === FREIGHT_FORWARDER_SOURCE
+        ? `Freight forwarder application: ${app.companyNameEn}`
+        : app.sourcePath.includes("factory-growth")
         ? `Factory growth inquiry: ${app.companyNameEn}`
         : `Factory application: ${app.companyNameEn}`,
       text: textBody(app),

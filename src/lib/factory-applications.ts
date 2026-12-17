@@ -1,3 +1,5 @@
+export const FREIGHT_FORWARDER_SOURCE = "/factories/register#freight-forwarders";
+
 export const APPLICATION_STATUSES = ["pending", "contacted", "approved", "rejected"] as const;
 
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];

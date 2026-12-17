@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, Factory, Send, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FREIGHT_FORWARDER_SOURCE } from "@/lib/factory-applications";
 import { trackGaEvent } from "@/lib/ga";
 import { FactoryGrowthPill } from "@/components/factories/factory-growth-pill";
 
@@ -22,6 +23,8 @@ const SUGGESTED_CATEGORIES = [
   "kitchen",
   "outdoor",
 ];
+
+const FREIGHT_SERVICES = ["Ocean freight", "Air freight", "Rail freight", "Road freight", "Express courier", "Customs clearance", "Warehousing", "Consolidation"];
 
 const EXPORT_OPTIONS: Array<{ value: "" | "none" | "some" | "established"; label: string; zh: string }> = [
   { value: "", label: "Select…", zh: "请选择" },
@@ -87,7 +90,8 @@ function FieldLabel({
 const inputClass =
   "glass-input w-full rounded-2xl px-4 py-3 text-ink outline-none placeholder:text-muted/70";
 
-export function FactoryRegisterForm() {
+export function FactoryRegisterForm({ freightForwarder = false }: { freightForwarder?: boolean }) {
+  const sourcePath = freightForwarder ? FREIGHT_FORWARDER_SOURCE : "/factories/register";
   const [form, setForm] = useState<FormState>(emptyForm);
   const [categories, setCategories] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
@@ -156,7 +160,7 @@ export function FactoryRegisterForm() {
     }
 
     if (merged.length === 0) {
-      setError("Please add at least one category. / 请至少选择或填写一个品类。");
+      setError(freightForwarder ? "Please add at least one freight service. / 请至少添加一项货运服务。" : "Please add at least one category. / 请至少选择或填写一个品类。");
       return;
     }
 
@@ -181,7 +185,7 @@ export function FactoryRegisterForm() {
           alibabaOrWebsite: form.alibabaOrWebsite,
           notes: form.notes,
           website_url: bait,
-          sourcePath: "/factories/register",
+          sourcePath,
         }),
       });
       const data = (await response.json().catch(() => null)) as { ok?: boolean; id?: string; error?: string } | null;
@@ -189,7 +193,7 @@ export function FactoryRegisterForm() {
         setError(data?.error || "Could not submit. Please try again. / 提交失败，请重试。");
         return;
       }
-      trackGaEvent("generate_lead", { method: "factory_application", source_path: "/factories/register" });
+      trackGaEvent("generate_lead", { method: freightForwarder ? "freight_forwarder_application" : "factory_application", source_path: sourcePath });
       setSubmittedId(data.id);
     } catch {
       setError("Network error. Please try again. / 网络错误，请重试。");
@@ -210,12 +214,17 @@ export function FactoryRegisterForm() {
         </span>
         <p className="mt-4 font-display text-2xl font-semibold text-ink">Application received</p>
         <p className="mt-1 text-sm text-muted">申请已提交</p>
+        {freightForwarder ? (
+          <p className="mt-4 text-sm text-muted">Our logistics team will review your application and contact you if there is a fit. / 我们的物流团队会审核申请，如有合适的合作机会将与您联系。</p>
+        ) : <>
         <p className="mt-4 text-sm leading-relaxed text-muted">
           The China desk will review your factory and contact you if we have a buyer fit. This is not
           an automatic listing.
         </p>
         <p className="mt-2 text-sm text-muted">中国团队将审核贵厂资料；合适时再与您联系，并非自动上架。</p>
+        </>}
         <p className="mt-5 font-mono text-[11px] text-muted">Ref {submittedId.slice(0, 8)}</p>
+        {!freightForwarder && <>
         <p className="mt-6 text-sm leading-relaxed text-muted">
           Optional and separate. Vendor registration stays free:{" "}
           <Link href="/factory-growth" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
@@ -229,6 +238,7 @@ export function FactoryRegisterForm() {
             工厂出海形象服务
           </Link>
         </p>
+        </>}
       </motion.div>
     );
   }
@@ -237,16 +247,16 @@ export function FactoryRegisterForm() {
     <form
       onSubmit={onSubmit}
       className="glass-panel relative rounded-[1.75rem] p-5 sm:p-7"
-      aria-label="Factory vendor registration"
+      aria-label={freightForwarder ? "Freight forwarder registration" : "Factory vendor registration"}
     >
       <div className="mb-5 flex items-center gap-2">
         <Factory className="h-5 w-5 text-accent" aria-hidden />
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">工厂登记</p>
-          <h3 className="font-display text-xl font-semibold text-ink">Apply to become a vendor</h3>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">{freightForwarder ? "货运代理登记" : "工厂登记"}</p>
+          <h3 className="font-display text-xl font-semibold text-ink">{freightForwarder ? "Apply as a freight forwarder" : "Apply to become a vendor"}</h3>
         </div>
       </div>
-      <FactoryGrowthPill className="mb-6" />
+      {!freightForwarder && <FactoryGrowthPill className="mb-6" />}
 
       <div
         className="absolute -left-[10000px] h-px w-px overflow-hidden"
@@ -351,10 +361,10 @@ export function FactoryRegisterForm() {
         </label>
 
         <div className="sm:col-span-2">
-          <FieldLabel en="Categories" zh="品类（可多选或自行填写）" required />
+          <FieldLabel en={freightForwarder ? "Freight services" : "Categories"} zh={freightForwarder ? "货运服务" : "品类（可多选或自行填写）"} required />
           <div className="mb-3 flex flex-wrap gap-2">
-            {SUGGESTED_CATEGORIES.map((tag) => {
-              const on = selected.has(tag);
+            {(freightForwarder ? FREIGHT_SERVICES : SUGGESTED_CATEGORIES).map((tag) => {
+              const on = selected.has(tag.toLowerCase());
               return (
                 <button
                   key={tag}
@@ -403,11 +413,12 @@ export function FactoryRegisterForm() {
                 setField("categoryDraft", "");
               }
             }}
-            placeholder="Type a category and press Enter，输入品类后回车"
+            placeholder={freightForwarder ? "Type a service and press Enter / 输入服务后回车" : "Type a category and press Enter，输入品类后回车"}
             className={inputClass}
           />
         </div>
 
+        {!freightForwarder && <>
         <label className="block text-sm">
           <FieldLabel en="MOQ" zh="起订量" />
           <input
@@ -435,6 +446,7 @@ export function FactoryRegisterForm() {
             ))}
           </select>
         </label>
+        </>}
         <label className="block text-sm">
           <FieldLabel en="Business license number" zh="统一社会信用代码" />
           <input
@@ -445,7 +457,7 @@ export function FactoryRegisterForm() {
           />
         </label>
         <label className="block text-sm">
-          <FieldLabel en="Alibaba or website" zh="阿里巴巴 / 官网" />
+          <FieldLabel en={freightForwarder ? "Company website" : "Alibaba or website"} zh={freightForwarder ? "公司网站" : "阿里巴巴 / 官网"} />
           <input
             name="alibabaOrWebsite"
             type="text"
@@ -457,13 +469,13 @@ export function FactoryRegisterForm() {
           />
         </label>
         <label className="block text-sm sm:col-span-2">
-          <FieldLabel en="Message" zh="备注" />
+          <FieldLabel en={freightForwarder ? "Trade lanes and capabilities" : "Message"} zh={freightForwarder ? "主要航线与服务能力" : "备注"} />
           <textarea
             name="notes"
             rows={3}
             value={form.notes}
             onChange={(e) => setField("notes", e.target.value)}
-            placeholder="Main products, capacity, certifications… 主营产品、产能、认证等"
+            placeholder={freightForwarder ? "e.g. Xiamen to Dubai by sea, LCL/FCL, customs clearance / 例如厦门至迪拜海运、拼箱及清关" : "Main products, capacity, certifications… 主营产品、产能、认证等"}
             className={`${inputClass} resize-y`}
           />
         </label>
