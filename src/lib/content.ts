@@ -18,7 +18,7 @@ export const company = {
     corporate: "info@sevencolor.online",
     sme: "info@sevencolortrading.com",
   },
-  phones: ["+971 58 906 1969", "+86 180 5926 2730", "+91 7736 667 000"],
+  phones: ["+971 58 906 1969", "+86 180 5926 2730"],
   whatsapp: "+971589061969",
   offices: [
     {
