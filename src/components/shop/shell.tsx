@@ -1,2 +1,18 @@
-import Link from "next/link";import {CartLink} from "./cart";
-export function ShopShell({children}:{children:React.ReactNode}){return <div className="mx-auto min-h-[70vh] max-w-6xl px-4 pb-16 pt-28 sm:px-6 sm:pt-32"><div className="mb-7 flex items-center justify-between gap-3"><Link href="/shop" className="text-sm font-semibold uppercase tracking-[.18em] text-accent">Sourcing Center / Shop</Link><div className="flex flex-wrap items-center justify-end gap-2"><Link href="/shop/account" className="rounded-full border border-line px-4 py-2 text-xs font-semibold text-accent">My account</Link><Link href="/shop/sourcing-cart" className="rounded-full bg-accent px-4 py-2 text-xs font-semibold text-white">Sourcing cart</Link><Link href="/shop/shipping-calculator" className="rounded-full border border-line px-4 py-2 text-xs font-semibold">Shipping calculator</Link><CartLink/></div></div>{children}<div className="mt-12 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-6 text-sm text-muted">{[["shipping","Shipping"],["returns","Returns & refunds"],["payment","Payment"],["privacy","Privacy"],["terms","Terms"]].map(([slug,title])=><Link key={slug} href={"/shop/policies/"+slug} className="hover:underline">{title}</Link>)}<Link href="/contact">Contact us</Link></div></div>}
+"use client";
+import Link from "next/link";
+import {usePathname} from "next/navigation";
+import {CartLink} from "./cart";
+export function ShopShell({children}:{children:React.ReactNode}){
+ const home=usePathname()==="/shop";
+ return <div className={"mx-auto min-h-[70vh] max-w-6xl px-3 pb-24 pt-24 sm:px-6 sm:pt-32 md:pb-16 "+(home?"":"pt-28")}>
+   <div className={"mb-4 flex flex-wrap items-center justify-between gap-2 "+(home?"hidden md:flex":"")}>
+     <Link href="/shop" className="text-sm font-semibold uppercase tracking-[.15em] text-accent">Sourcing Center / Shop</Link><div className="flex flex-wrap items-center gap-2">
+       <Link href="/shop/account" className="rounded-full border border-line px-4 py-2 text-xs font-semibold text-accent">My account</Link>
+       <Link href="/shop/sourcing-cart" className="rounded-full border border-line px-4 py-2 text-xs font-semibold">Sourcing cart</Link>
+       <Link href="/shop/shipping-calculator" className="rounded-full border border-line px-4 py-2 text-xs font-semibold">Shipping calculator</Link><CartLink/>
+     </div>
+   </div>
+   {children}
+   <div className="mt-10 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-6 text-sm text-muted">{[["shipping","Shipping"],["returns","Returns & refunds"],["payment","Payment"],["privacy","Privacy"],["terms","Terms"]].map(([slug,title])=><Link key={slug} href={"/shop/policies/"+slug} className="hover:underline">{title}</Link>)}<Link href="/shop/sourcing-cart">Sourcing cart</Link><Link href="/shop/shipping-calculator">Shipping calculator</Link><Link href="/contact">Contact us</Link></div>
+ </div>;
+}

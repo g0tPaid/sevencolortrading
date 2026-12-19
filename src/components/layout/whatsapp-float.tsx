@@ -30,6 +30,8 @@ export function WhatsAppFloat() {
 
   const href = whatsappHref(queryText ?? contextMessage ?? DEFAULT_WHATSAPP_MESSAGE);
 
+  if (pathname === "/shop") return null;
+
   return (
     <a
       href={href}
