@@ -7,7 +7,7 @@ import { whatsappHref } from "@/lib/whatsapp";
 type Colour = "Black" | "White";
 type Side = "Front" | "Back";
 
-const placements = ["Heart logo", "Sleeve print", "Big back print"] as const;
+const placements = ["Heart logo", "Big back print"] as const;
 const inputClass =
   "glass-input w-full rounded-2xl px-4 py-3 text-ink outline-none placeholder:text-muted/70";
 
@@ -25,8 +25,6 @@ function Tee({ colour, side }: { colour: Colour; side: Side }) {
         <>
           <image href="/seven-color-mark-clear.png" x="312" y="150" width="54" height="54" />
           <text x="339" y="228" textAnchor="middle" fontSize="19" fontWeight="800" fill={word}>your logo</text>
-          <image href="/seven-color-mark-clear.png" x="72" y="150" width="42" height="42" transform="rotate(-18 93 171)" />
-          <text x="93" y="212" textAnchor="middle" fontSize="13" fontWeight="700" fill={word}>sleeve</text>
         </>
       ) : (
         <>
@@ -86,7 +84,7 @@ export function TshirtsExperience() {
         </div>
         <p className="mt-4 text-center text-sm text-muted">
           {colour} cotton tee, {side.toLowerCase()} view.{" "}
-          {side === "Front" ? "Small heart logo plus sleeve print." : "Big back print with your website."}{" "}
+          {side === "Front" ? "Small heart logo." : "Big back print with your website."}{" "}
           Your artwork replaces the sample mark.
         </p>
       </div>
