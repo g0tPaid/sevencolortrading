@@ -272,7 +272,7 @@ export const knowledgeArticles = [
   },
   {
     slug: "china-quality-inspection-guide",
-    title: "China quality inspection guide: PSI, DUPRO, AQL",
+    title: "How QC inspection in China works: PSI, DUPRO, AQL and cost",
     category: "Verification",
     readTime: "9 min",
     excerpt:
@@ -352,19 +352,19 @@ export const knowledgeArticles = [
   },
   {
     slug: "how-to-source-from-1688",
-    title: "How to source from 1688 without a Chinese account",
+    title: "How to buy from 1688 without Chinese, Alipay or a China address",
     category: "Procurement",
     readTime: "7 min",
     excerpt:
-      "1688 is a domestic catalog. The Xiamen desk pays in RMB, receives into our warehouse, inspects, then exports. Not a 1688 app.",
+      "Buy from 1688 without Chinese: send link or photo, we pay in RMB, receive at our China warehouse, QC photos and video, then ship. Start with 1 piece.",
   },
   {
     slug: "china-sourcing-agent-cost",
-    title: "China sourcing agent cost: what we publish and what we quote",
+    title: "How much does a China sourcing agent cost?",
     category: "Procurement",
     readTime: "5 min",
     excerpt:
-      "Published inspection rate: USD 110 per inspector day. Sourcing, 3PL, and freight are quoted from the RFQ. No invented commission percentage.",
+      "Sourcing agent cost explained: product, service fee quoted per RFQ, QC at USD 110 per inspector day, freight, duty and landed cost. Start with 1 piece.",
   },
   {
     slug: "how-to-find-a-chinese-factory",
@@ -392,11 +392,11 @@ export const knowledgeArticles = [
   },
   {
     slug: "how-to-choose-china-sourcing-agent",
-    title: "How to choose a China sourcing agent (without a #1 claim)",
+    title: "Best sourcing agent in China for small orders: how to choose",
     category: "Company",
     readTime: "6 min",
     excerpt:
-      "Verify legal name, licenses, DUNS, own warehouses vs broker, on-ground inspection, and published vs quoted prices.",
+      "Choose by MOQ, QC, warehouse, fees and proof. Start with 1 piece, QC photo and video, inspection USD 110 per day. No number 1 claim.",
   },
 ];
 

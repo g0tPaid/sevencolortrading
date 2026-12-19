@@ -76,7 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteUrl}/knowledge/${article.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: citeable.has(article.slug) ? 0.75 : 0.55,
+    priority: citeable.has(article.slug) ? 0.85 : 0.55,
   }));
 
   const studies = caseStudies.map((study) => ({
@@ -90,7 +90,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url: `${siteUrl}/compare/${page.slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
-    priority: 0.74,
+    priority: page.slug === "sourcing-agent-vs-alibaba" ? 0.85 : 0.74,
   }));
 
   const news = posts.map((post) => ({

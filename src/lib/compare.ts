@@ -26,20 +26,20 @@ export const comparePages: ComparePage[] = [
   {
     slug: "sourcing-agent-vs-alibaba",
     eyebrow: "Compare",
-    title: "Sourcing agent vs Alibaba",
+    title: "Sourcing agent vs Alibaba: which is better for small sellers?",
     description:
-      "When a China sourcing desk with own warehouses beats browsing a marketplace, and when a catalog is enough.",
+      "Sourcing agent vs Alibaba for small sellers: MOQ, QC, warehouse checks, consolidation and landed cost. Start with 1 piece, inspection USD 110 per day.",
     answer:
-      "Alibaba is a marketplace of listings. A sourcing agent (Sourcing Center / Seven Color Trading) is an on-ground desk: verified factories, photo/video QC, optional hosted visit, and own 3PL in Xiamen and Dubai. Use a marketplace to scan. Use a desk when you need a factory you can actually buy from, proof before a deposit, and stock that can sit in a warehouse you did not have to onboard separately.",
+      "Alibaba is a marketplace. A sourcing agent is a human desk in China. Use Alibaba when you can verify the supplier, manage QC and handle shipping yourself. Use Sourcing Center when you want to start with 1 piece, have goods received at our China warehouse, see QC photos and video before shipping, consolidate orders, and get one landed cost quote. Formal inspection is USD 110 per inspector day. WhatsApp +86 180 5926 2730.",
     left: {
       name: "Sourcing Center desk",
       tag: "On-ground agent",
       points: [
         "China relationship manager shortlists verified makers, not a public catalog dump.",
         "Photo/video QC before goods leave; hold the ship until you sign off.",
-        "Own 3PL from our Xiamen warehouse and Dubai on the same desk as sourcing.",
+        "Own China warehouse receiving and consolidation on the same desk as sourcing.",
         "Hosted factory visit when catalog photos are not enough.",
-        "D&B registered China–UAE trade company, not a listing account.",
+        "Start with 1 piece where possible, small private label first run support.",
       ],
     },
     right: {
@@ -54,23 +54,23 @@ export const comparePages: ComparePage[] = [
       ],
     },
     verdict:
-      "Scan the marketplace if you want a map of the category. Switch to a sourcing desk when you need a factory match, QC, and a warehouse in Xiamen or Dubai without assembling a broker stack.",
+      "An agent is not magic. Product cost, freight and duty still apply. If you already have a trusted factory, stable QC and full container volume, direct buying may be cheaper. If you are testing, private labelling or buying from several suppliers, a human desk reduces expensive mistakes.",
     faqs: [
       {
         q: "Is a sourcing agent the same as buying on Alibaba?",
-        a: "No. Alibaba is a marketplace of supplier listings. Sourcing Center is Seven Color Trading Co Ltd, a China–UAE desk that shortlists verified factories, runs photo/video QC, and can hold stock in its own Xiamen and Dubai warehouses.",
+        a: "No. Alibaba is a marketplace of supplier listings. Sourcing Center is a human desk in China that checks suppliers, receives goods at our China warehouse, and runs QC photos and video before shipping.",
       },
       {
         q: "When should I use a sourcing agent instead of Alibaba?",
-        a: "When you need a first SKU path, samples without a 3,000-piece speech, proof before a deposit, a hosted factory visit, or 3PL next to the factory relationship. Use Alibaba to browse; use the desk to buy.",
+        a: "When you want to start with 1 piece, consolidate several suppliers, private label a small first run, or see warehouse QC before shipping. Use Alibaba to browse; use the desk to buy.",
       },
       {
-        q: "Does Sourcing Center replace Alibaba search?",
-        a: "You can still scan catalogs. The desk’s job is matching, verification, QC, and fulfillment, not hosting a public storefront of every factory in China.",
+        q: "Can Sourcing Center buy an Alibaba product for me?",
+        a: "Send the link. We check the supplier and quote landed cost before you commit.",
       },
       {
-        q: "Is there a minimum order quantity?",
-        a: "Sourcing Center does not require a marketplace-style MOQ. Sampling can start from one unit; production scales when you are ready.",
+        q: "Can I start small?",
+        a: "Yes. Start with 1 piece where possible, check QC photos and video, then scale.",
       },
     ],
     related: [

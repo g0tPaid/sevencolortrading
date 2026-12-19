@@ -23,6 +23,37 @@ export function ChinaQualityInspectionGuide() {
   return (
     <>
       <P>
+        QC inspection in China works by checking goods before they leave China, while the supplier
+        can still fix defects. Sourcing Center sends QC photos and video from our China warehouse
+        for small orders, and formal on-the-ground inspection is USD 110 per inspector day for
+        factory audit, during production checks, pre-shipment inspection and loading supervision.
+        Start with 1 piece sample, approve the standard, then inspect production against it.
+        WhatsApp +86 180 5926 2730.
+      </P>
+      <H2>Inspection types and cost</H2>
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full min-w-[32rem] border-collapse text-left text-sm">
+          <caption className="mb-3 text-left text-xs font-semibold uppercase tracking-[0.16em] text-accent">How QC inspection in China works</caption>
+          <thead><tr className="border-b border-line"><th className="py-3 pr-4 font-display font-semibold text-ink">Type</th><th className="py-3 pr-4 font-display font-semibold text-ink">When</th><th className="py-3 font-display font-semibold text-ink">What is checked</th></tr></thead>
+          <tbody className="text-muted">
+            {[["Sample QC", "Before bulk", "Quality, size, colour, packing, function"], ["Factory audit", "Before deposit", "License, line, capacity, process"], ["DUPRO", "During production", "Early defects while correction is possible"], ["PSI", "Finished goods", "Quantity, workmanship, labelling, carton marks"], ["Loading supervision", "Container loading", "Carton count, stuffing, seal, dock photos"]].map(([a, b, c]) => (
+              <tr key={a} className="border-b border-line/80 align-top"><td className="py-3 pr-4 font-medium text-ink">{a}</td><td className="py-3 pr-4">{b}</td><td className="py-3">{c}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <P>
+        You receive photos, video, defect notes, quantity count, packing check and a clear ship or
+        hold recommendation. If defects are found, options are rework, replace, discount with your
+        approval, or hold shipment.
+      </P>
+      <H2>FAQ</H2>
+      <dl className="mt-6 space-y-4">
+        {[["How much is inspection?", "USD 110 per inspector day."], ["Do small orders need formal inspection?", "Start with 1 piece and warehouse QC. Formal inspection makes sense when order value or defect risk is high."], ["What is AQL?", "A sampling standard for acceptable defect levels. Tell us your required level before inspection."], ["Can you inspect goods from another supplier?", "Send product, quantity and location in China for confirmation."]].map(([q, a]) => (
+          <div key={q} className="glass-card rounded-2xl p-5"><dt className="font-medium text-ink">{q}</dt><dd className="mt-2 text-sm leading-relaxed" data-seo-answer>{a}</dd></div>
+        ))}
+      </dl>
+      <P>
         Catalog photos are not an inspection. Xiamen Ajmal Seven Color Trading Co Ltd (Sourcing
         Center, sourcing.center) runs on-the-ground QC from the China desk: factory audits,
         during-production (DUPRO), pre-shipment (PSI), loading supervision, and photo/video defect

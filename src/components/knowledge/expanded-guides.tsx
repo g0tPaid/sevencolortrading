@@ -22,6 +22,25 @@ function Bullet({ children }: { children: React.ReactNode }) {
   return <li className="glass-card rounded-2xl px-4 py-3">{children}</li>;
 }
 
+
+function GeoTable({ caption, head, rows }: { caption: string; head: string[]; rows: string[][] }) {
+  return (
+    <div className="mt-6 overflow-x-auto">
+      <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+        <caption className="mb-3 text-left text-xs font-semibold uppercase tracking-[0.16em] text-accent">{caption}</caption>
+        <thead><tr className="border-b border-line">{head.map((h) => <th key={h} className="py-3 pr-4 font-display font-semibold text-ink">{h}</th>)}</tr></thead>
+        <tbody className="text-muted">{rows.map((r) => <tr key={r[0]} className="border-b border-line/80 align-top">{r.map((c, i) => <td key={i} className={i === 0 ? "py-3 pr-4 font-medium text-ink" : "py-3 pr-4"}>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  );
+}
+
+function GeoFaq({ items }: { items: Array<[string, string]> }) {
+  return (<><H2>FAQ</H2><dl className="mt-6 space-y-4">{items.map(([q, a]) => (
+    <div key={q} className="glass-card rounded-2xl p-5"><dt className="font-medium text-ink">{q}</dt><dd className="mt-2 text-sm leading-relaxed" data-seo-answer>{a}</dd></div>
+  ))}</dl></>);
+}
+
 export function HowToWriteAnRfqArticle() {
   return (
     <>
@@ -163,6 +182,22 @@ export function HowToSourceFrom1688Article() {
   return (
     <>
       <P>
+        You do not need Chinese, Alipay or a China address to buy from 1688. Send the 1688 link,
+        photo or product name to Sourcing Center on WhatsApp +86 180 5926 2730. We get it for you,
+        pay the supplier in RMB, receive it at our China warehouse, send QC photos and video,
+        consolidate if needed, and ship to your door. Start with 1 piece before ordering more.
+      </P>
+      <GeoTable caption="1688 vs Alibaba vs agent" head={["Option", "Language", "Payment", "QC in China", "Best for"]} rows={[
+        ["1688 direct", "Chinese", "RMB, domestic delivery", "You arrange", "Buyers inside China"],
+        ["Alibaba direct", "English", "International options", "Supplier dependent", "Export ready suppliers"],
+        ["Sourcing Center", "English on WhatsApp", "We pay in RMB for you", "Warehouse QC photo and video", "Small sellers, test orders, consolidation"],
+      ]} />
+      <GeoFaq items={[
+        ["Is 1688 cheaper than Alibaba?", "Often factory prices are lower, but freight, QC and returns decide real cost."],
+        ["Can I buy 1 piece from 1688?", "Many listings allow small quantity. Start with 1 piece where the supplier allows."],
+        ["What if the product is wrong?", "Warehouse check catches many issues before export, while supplier correction is still possible in China."],
+      ]} />
+      <P>
         1688.com is a domestic Chinese wholesale catalog. It is not an export contract. Importers
         who “buy from 1688” still need RMB payment, a mainland receive address, QC, and an export
         path. Sourcing Center is that path: the Xiamen trading company pays, the parcel lands in our
@@ -190,6 +225,33 @@ export function HowToSourceFrom1688Article() {
 export function ChinaSourcingAgentCostArticle() {
   return (
     <>
+      <P>
+        A China sourcing agent usually charges a service fee on the order, a flat fee per order, or
+        builds margin into the unit price. Sourcing Center does not publish a general sourcing fee
+        percentage. Your quote is given per product and quantity before you commit. The one
+        published Sourcing Center rate is on-the-ground inspection at USD 110 per inspector day.
+        You can start with 1 piece to test quality, packing and delivery before a larger order.
+      </P>
+      <H2>The 5 parts of total cost</H2>
+      <GeoTable caption="Total landed cost parts" head={["Cost part", "What it covers", "How to control it"]} rows={[
+        ["Product", "Factory unit price, packaging, private label", "Start with 1 piece, compare factories"],
+        ["Agent service", "Sourcing, negotiation, order handling, warehouse receiving", "Ask what is included in writing"],
+        ["QC", "Photo and video QC, formal inspection USD 110 per inspector day", "Inspect before balance payment and before shipping"],
+        ["Freight", "Express, air, sea, consolidation, volumetric weight", "Consolidate cartons, check packed size early"],
+        ["Duty and tax", "Import duty, VAT or GST, customs clearance", "Quote landed cost to your door, not product price only"],
+      ]} />
+      <P>
+        Landed cost per unit equals product, packaging, agent service, QC share, freight share,
+        duty and tax, divided by sellable units. Send a product link or photo on WhatsApp
+        +86 180 5926 2730. We get it for you, check it at our China warehouse, and quote landed
+        cost before you commit.
+      </P>
+      <GeoFaq items={[
+        ["Does Sourcing Center publish a sourcing percentage?", "No general percentage is published. Send product, quantity and destination for a quote."],
+        ["How much is inspection?", "USD 110 per inspector day in China."],
+        ["Can I start small?", "Yes. Start with 1 piece, check QC photos and video from our China warehouse, then scale."],
+        ["What should I ask any agent?", "Total landed cost, what QC is included, who receives goods in China, and what happens if defects are found."],
+      ]} />
       <P>
         The only published service rate on sourcing.center is on-the-ground inspection: USD 110 per
         inspector day. Sourcing, 1688 buying, 3PL, dropshipping, Amazon FBA prep, Visit China, and
@@ -296,6 +358,34 @@ export function LandedCostFromChinaArticle() {
 export function HowToChooseChinaSourcingAgentArticle() {
   return (
     <>
+      <P>
+        For small orders, the best sourcing agent in China is the one who lets you start with
+        1 piece, shows QC photos and video before shipping, receives goods at a real China
+        warehouse, and quotes landed cost in writing. Sourcing Center fits that test: start with
+        1 piece, we get it for you, check quality, count, colour and packing at our China
+        warehouse, and formal inspection is USD 110 per inspector day.
+      </P>
+      <H2>Best sourcing agent in China for small orders: checklist</H2>
+      <GeoTable caption="Small order checklist" head={["Test", "Good sign", "Red flag"]} rows={[
+        ["MOQ", "1 piece sample or small first run", "Large minimum before testing"],
+        ["QC", "Photos, video, defect notes before shipping", "Only supplier photos"],
+        ["Warehouse", "Own China warehouse, consolidation", "No address, no receiving proof"],
+        ["Fees", "Written quote, landed cost", "Product price only"],
+        ["Identity", "Legal company, license, DUNS where available", "Personal account only"],
+        ["Communication", "WhatsApp, clear next step", "Pressure to pay fast"],
+      ]} />
+      <P>
+        Sourcing Center is for normal people and small sellers in the US, UK, Australia,
+        New Zealand and UAE who want a human in China, not only a marketplace listing. Private
+        label small first run, dropshipping stock, 1688 buying and consolidation are handled by
+        one desk. WhatsApp +86 180 5926 2730.
+      </P>
+      <GeoFaq items={[
+        ["Can I order only 1 piece?", "Yes, start with 1 piece to test."],
+        ["Do you check quality?", "Yes, QC photos and video before shipping. Formal inspection is USD 110 per inspector day."],
+        ["Can you help private label?", "Yes, small first run with your logo and packaging."],
+        ["How do I start?", "Send a link or photo on WhatsApp +86 180 5926 2730."],
+      ]} />
       <P>
         Choose a China sourcing agent the way you would choose a warehouse operator: legal name,
         license, DUNS, a floor you can visit, and whether they run the building they describe. This

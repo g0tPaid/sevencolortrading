@@ -185,9 +185,9 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
       "Define the product, find factories, sample, negotiate, inspect, ship, and receive. Marketplace vs desk. No MOQ. Own 3PL from our Xiamen warehouse and Dubai.",
   },
   "china-quality-inspection-guide": {
-    title: "China Quality Inspection Guide: PSI, DUPRO, and AQL",
+    title: "How QC Inspection in China Works: PSI, DUPRO, AQL and Cost",
     description:
-      "Factory audit, DUPRO, PSI, loading supervision, photo/video QC, and AQL. Remote vs on-the-ground. USD 110 per inspector day from the China desk.",
+      "QC inspection in China explained: factory audit, DUPRO, pre-shipment inspection, loading supervision, photo and video reports. Inspection USD 110 per inspector day.",
   },
   "3pl-warehouses-xiamen-dubai": {
     title: "3PL Warehouses in Xiamen and Dubai for China Importers",
@@ -230,19 +230,19 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
       "Incoterms for China to GCC freight when stock can sit in Xiamen or Dubai / Al Ain. Sea, air, and express from the same desk as Sourcing Center 3PL.",
   },
   "how-to-choose-china-sourcing-agent": {
-    title: "How to Choose a China Sourcing Agent (Verify the Desk)",
+    title: "Best Sourcing Agent in China for Small Orders: How to Choose",
     description:
-      "Legal name, licenses, DUNS, own warehouses vs broker, on-ground inspection, published vs quoted prices. No #1 claim. Checklist from Sourcing Center.",
+      "Choose a China sourcing agent for small orders by MOQ, QC, warehouse, fees and proof. Start with 1 piece, QC photo and video, inspection USD 110 per day.",
   },
   "how-to-source-from-1688": {
-    title: "How to Source from 1688 Without a Chinese Account",
+    title: "How to Buy From 1688 Without Chinese, Alipay or a China Address",
     description:
-      "1688 is a domestic catalog. Xiamen desk pays in RMB, receives into our warehouse, inspects, then exports. Not a 1688 app. Guide from Sourcing Center.",
+      "Buy from 1688 without Chinese: send link or photo, Sourcing Center pays in RMB, receives at our China warehouse, QC photos and video, then ships. Start with 1 piece.",
   },
   "china-sourcing-agent-cost": {
-    title: "China Sourcing Agent Cost: USD 110 Inspection, RFQ Quotes",
+    title: "How Much Does a China Sourcing Agent Cost? Fees Explained",
     description:
-      "Published inspection rate: USD 110 per inspector day. Sourcing, 3PL, and freight are quoted from the RFQ. No invented commission percentage.",
+      "China sourcing agent cost explained: product, service fee, QC at USD 110 per inspector day at Sourcing Center, freight, duty and landed cost. Start with 1 piece.",
   },
   "how-to-find-a-chinese-factory": {
     title: "How to Find a Chinese Factory You Can Actually Buy From",
@@ -268,9 +268,9 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
 
 export const compareMeta: Record<string, { title: string; description: string }> = {
   "sourcing-agent-vs-alibaba": {
-    title: "Sourcing Agent vs Alibaba: When a China Desk Wins",
+    title: "Sourcing Agent vs Alibaba: Cost, QC, MOQ and Risk Compared",
     description:
-      "Alibaba is a catalog. Sourcing Center is an on-ground China desk: verified factories, no MOQ, photo/video QC, own 3PL from Xiamen and Dubai.",
+      "Sourcing agent vs Alibaba for small sellers: MOQ, QC, warehouse checks, consolidation and landed cost. Start with 1 piece, inspection USD 110 per day.",
   },
   "china-3pl-vs-diy-freight": {
     title: "China 3PL vs DIY Freight: Warehouse or You Stitch It",
