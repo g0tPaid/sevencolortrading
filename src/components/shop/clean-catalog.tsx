@@ -27,8 +27,8 @@ export function CleanCatalog() {
   return (
     <section className="mb-10">
       <div className="rounded-[2rem] border border-line bg-paper-elevated p-5 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">Sourcing Center Shop</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Shop products from China</h2>
+        <p className="text-xs font-semibold uppercase tracking-[.2em] text-accent">Buy from China · Wholesale China products · China supplier</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Buy From China - Wholesale Products, QC Checked, Ship Worldwide</h1>
         <p className="mt-3 max-w-2xl text-muted">
           {products.length} products, clear USD prices. Order on WhatsApp, we get it for you, check quality with
           photo and video QC at our China warehouse, then ship to your door. Start with 1 piece.
