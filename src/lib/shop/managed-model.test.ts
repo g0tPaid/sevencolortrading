@@ -1,0 +1,7 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {emptyManagedProduct,validateManagedProduct,publicProduct,quoteUnit,available} from "./managed-model";
+const sample={...emptyManagedProduct,id:"test-item",name:"Sample",price:20,category:"Clothing",sizes:["S","M"],colors:["Black"],media:[{kind:"image",url:"https://example.com/item.jpg"}],variants:[{size:"M",color:"Black",price:25,stock:0}],tiers:[{quantity:10,price:17}],supplier:"Private",cost:5,status:"published"};
+test("supplier and internal fields are excluded from public product",()=>{const visible=publicProduct(validateManagedProduct(sample));assert.equal("cost" in visible,false);assert.equal("supplier" in visible,false);assert.equal("revision" in visible,false);assert.equal(visible.image,"https://example.com/item.jpg");});
+test("quantity and variant pricing",()=>{const p=publicProduct(validateManagedProduct(sample));assert.equal(quoteUnit(p,"M","Black",1),25);assert.equal(quoteUnit(p,"M","Black",10),17);assert.equal(available(p,"M","Black"),0);});
+test("publishing requires positive price and cover; variants must match options",()=>{assert.throws(()=>validateManagedProduct({...sample,price:0}));assert.throws(()=>validateManagedProduct({...sample,media:[]}));assert.throws(()=>validateManagedProduct({...sample,sizes:["S"]}));assert.equal(validateManagedProduct({...sample,media:[],price:0,status:"draft"}).status,"draft");});

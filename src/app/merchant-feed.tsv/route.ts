@@ -1,0 +1,1 @@
+import {publishedProducts} from "@/lib/shop/managed-store";import {merchantFeed} from "@/lib/shop/managed-feed";export const dynamic="force-dynamic";export const runtime="nodejs";export function GET(){return new Response(merchantFeed(publishedProducts()),{headers:{"Content-Type":"text/tab-separated-values; charset=utf-8","Cache-Control":"public, max-age=300"}});}

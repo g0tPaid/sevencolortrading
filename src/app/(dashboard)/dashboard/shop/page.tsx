@@ -1,1 +1,1 @@
-import {ShopAdmin} from "@/components/shop/admin";export default function Page(){return <ShopAdmin/>}
+import {ManagedCatalogAdmin} from "@/components/shop/managed-admin";export default function Page(){return <ManagedCatalogAdmin/>}
