@@ -3,26 +3,26 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Search, Heart, ShoppingBag, LayoutGrid, UserRound, House, X, Plus, Minus, SlidersHorizontal, ShieldCheck, Globe, PackageCheck, MessageCircle, ArrowUpRight, Share2 } from "lucide-react";
-import products from "@/lib/shop/clean-products.json";
+import {quoteUnit,available,type PublicShopProduct} from "@/lib/shop/managed-model";
 
-type P = (typeof products)[number];
+type P = PublicShopProduct;
 type Line = { id: string; size: string; color: string; qty: number };
 const WA = "8618059262730";
 const money = (n:number) => "$" + n.toFixed(2).replace(/\.00$/, "");
 const url = (p:P) => "https://sourcing.center/shop#" + p.id;
 const wa = (message:string) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
 const support = wa("Hi Sourcing Center, I need support with your shop.");
-const groups = ["All", ...Array.from(new Set(products.map(p=>p.category)))];
 const labels:Record<string,string> = {"Women Shirts":"Women's tops","Men T-Shirts":"Men's tees","Men Shorts":"Men's shorts","General":"More finds"};
 const keyOf = (l:Line) => JSON.stringify([l.id,l.size,l.color]);
-const productById = (id:string) => products.find(p=>p.id===id);
 const button = "inline-flex min-h-11 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const primary = button + " bg-[#d60000] text-white hover:bg-[#b80000]";
 const secondary = button + " border border-line bg-paper text-ink hover:bg-canvas";
 const navClass = "relative flex min-h-12 flex-1 flex-col items-center justify-center gap-1 text-[10px] font-medium leading-none";
 const imgClass = "w-full object-cover transition-transform duration-300 motion-safe:group-hover:scale-[1.025]";
 
-export function CleanCatalog({ sourcing, retail }: { sourcing?: ReactNode; retail?: ReactNode }) {
+export function CleanCatalog({ sourcing, retail, products }: { sourcing?: ReactNode; retail?: ReactNode; products: P[] }) {
+  const groups = ["All", ...Array.from(new Set(products.map(p=>p.category)))];
+  const productById = (id:string) => products.find(p=>p.id===id);
   const [mode,setMode] = useState<"shop"|"source">("shop");
   const [q,setQ] = useState("");
   const [cat,setCat] = useState("All");
@@ -43,13 +43,13 @@ export function CleanCatalog({ sourcing, retail }: { sourcing?: ReactNode; retai
   const gridRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement|null>(null);
-  const open = (p:P) => { setPanel(null);setSel(p);setSize("");setColor("");setQty(1);setStatus(""); };
+  const open = (p:P) => { setPanel(null);setSel(p);setSize("");setColor("");setQty(p.moq);setStatus(""); };
   useEffect(()=>{
     try {
       const fav:unknown = JSON.parse(localStorage.getItem("sc-shop-favorites-v1")||"[]");
       const saved:unknown = JSON.parse(localStorage.getItem("sc-shop-quote-v2")||"[]");
       if(Array.isArray(fav))setFavorites(fav.filter((id):id is string=>typeof id==="string"&&!!productById(id)));
-      if(Array.isArray(saved))setCart(saved.filter((l):l is Line=>!!l&&typeof l.id==="string"&&!!productById(l.id)&&typeof l.size==="string"&&typeof l.color==="string"&&Number.isInteger(l.qty)&&l.qty>0&&l.qty<=9999));
+      if(Array.isArray(saved))setCart(saved.filter((l):l is Line=>!!l&&typeof l.id==="string"&&!!productById(l.id)&&typeof l.size==="string"&&typeof l.color==="string"&&Number.isInteger(l.qty)&&l.qty>0&&l.qty<=9999).map(l=>({...l,qty:Math.max(l.qty,productById(l.id)?.moq??1)})));
     } catch {}
     setLoaded(true);
     const fromHash=()=>{const p=productById(window.location.hash.slice(1));if(p){setMode("shop");open(p);}};
@@ -71,17 +71,20 @@ export function CleanCatalog({ sourcing, retail }: { sourcing?: ReactNode; retai
   const scrollTo = (target:"search"|"categories"|"grid")=>{setMode("shop");requestAnimationFrame(()=>{if(target==="search"){searchRef.current?.scrollIntoView({block:"center"});searchRef.current?.focus();}else (target==="categories"?categoryRef:gridRef).current?.scrollIntoView({block:"start"});});};
   const toggleFavorite = (id:string)=>setFavorites(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);
   const add = (p:P, s="",c="",n=1)=>{
-    const line={id:p.id,size:s,color:c,qty:n};
-    setCart(prev=>{const k=keyOf(line);const exists=prev.find(x=>keyOf(x)===k);return exists?prev.map(x=>keyOf(x)===k?{...x,qty:Math.min(9999,x.qty+n)}:x):[...prev,line];});
+    if(available(p,s,c)===0){setStatus("This option is currently out of stock.");return;}
+    const line={id:p.id,size:s,color:c,qty:Math.max(p.moq,n)};
+    setCart(prev=>{const k=keyOf(line);const exists=prev.find(x=>keyOf(x)===k);return exists?prev.map(x=>keyOf(x)===k?{...x,qty:Math.min(9999,x.qty+line.qty)}:x):[...prev,line];});
     setStatus("Added to quote cart");
   };
-  const changeQty = (line:Line,delta:number)=>setCart(prev=>prev.map(x=>keyOf(x)===keyOf(line)?{...x,qty:Math.max(1,Math.min(9999,x.qty+delta))}:x));
-  const list = products.filter(p=>(cat==="All"||p.category===cat)&&(!onlySaved||favorites.includes(p.id))&&[p.name,p.category,labels[p.category]||""].join(" ").toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>sort==="low"?a.price-b.price:sort==="high"?b.price-a.price:0);
-  const total = cart.reduce((s,l)=>s+(productById(l.id)?.price||0)*l.qty,0);
+  const changeQty = (line:Line,delta:number)=>setCart(prev=>prev.map(x=>keyOf(x)===keyOf(line)?{...x,qty:Math.max(productById(x.id)?.moq??1,Math.min(9999,x.qty+delta))}:x));
+  const list = products.filter(p=>(cat==="All"||p.category===cat)&&(!onlySaved||favorites.includes(p.id))&&[p.name,p.category,p.brand,...p.tags,labels[p.category]||""].join(" ").toLowerCase().includes(q.trim().toLowerCase())).sort((a,b)=>sort==="low"?a.price-b.price:sort==="high"?b.price-a.price:0);
+  const total = cart.reduce((s,l)=>{const p=productById(l.id);return s+(p?quoteUnit(p,l.size,l.color,l.qty):0)*l.qty;},0);
+  const allFree=cart.length>0&&cart.every(l=>productById(l.id)?.freeShipping===true);
+  const unavailableCart=cart.some(l=>{const p=productById(l.id);return !p||available(p,l.size,l.color)===0;});
   const count=cart.reduce((s,l)=>s+l.qty,0);
   const detail=(l:Line)=>[l.size&&"Size: "+l.size,l.color&&"Color: "+l.color,"Qty: "+l.qty].filter(Boolean).join(", ");
-  const quoteLink = wa("Hi Sourcing Center, please quote these shop products:\n"+cart.map(l=>{const p=productById(l.id)!;return "- "+p.name+" ("+money(p.price)+" each), "+detail(l)+" "+url(p);}).join("\n")+"\nProduct estimate: "+money(total)+" USD. Shipping is flat $9.99 worldwide, delivery 7-15 days. Please confirm availability.");
-  const buyLink = (p:P,s="",c="",n=1)=>wa("Hi Sourcing Center, I want to buy "+p.name+" ("+money(p.price)+" each). "+detail({id:p.id,size:s,color:c,qty:n})+". "+url(p)+" Shipping is flat $9.99 worldwide, delivery 7-15 days. Please confirm stock and size/color.");
+  const quoteLink = wa("Hi Sourcing Center, please quote these shop products:\n"+cart.map(l=>{const p=productById(l.id)!;return "- "+p.name+" ("+money(quoteUnit(p,l.size,l.color,l.qty))+" each), "+detail(l)+" "+url(p);}).join("\n")+"\nProduct estimate: "+money(total)+" USD. "+(allFree?"Free shipping listed for all items.":"Shipping is flat $9.99 worldwide.")+" Please confirm availability and delivery timing.");
+  const buyLink = (p:P,s="",c="",n=1)=>wa("Hi Sourcing Center, I want to buy "+p.name+" ("+money(quoteUnit(p,s,c,n))+" each). "+detail({id:p.id,size:s,color:c,qty:n})+". "+url(p)+" "+(p.freeShipping?"Free shipping listed.":"Shipping is flat $9.99 worldwide.")+" "+(p.delivery?"Delivery estimate: "+p.delivery+".":"")+" Please confirm stock and size/color.");
   const share = async(p:P)=>{try{if(navigator.share)await navigator.share({title:p.name,url:url(p)});else{await navigator.clipboard.writeText(url(p));setStatus("Product link copied");}}catch{setStatus("Share this link: "+url(p));}};
   return (
     <section className="mb-8 min-w-0 pb-20 md:pb-0">
@@ -93,7 +96,7 @@ export function CleanCatalog({ sourcing, retail }: { sourcing?: ReactNode; retai
         <div className="relative isolate overflow-hidden rounded-3xl bg-[#1d1d1f] px-5 py-6 text-white sm:px-8 sm:py-9">
           <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-[42%] overflow-hidden opacity-60 [mask-image:linear-gradient(to_right,transparent,black_45%)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={products[2].image} alt="" className="h-full w-full object-cover" />
+            {products.length>0&&<img src={(products[2]??products[0]).image} alt="" className="h-full w-full object-cover" />}
           </div>
           <div className="relative max-w-[75%] sm:max-w-xl">
             <p className="mb-2 text-xs font-semibold text-white/80">Sourcing Center Shop</p>
@@ -134,7 +137,7 @@ export function CleanCatalog({ sourcing, retail }: { sourcing?: ReactNode; retai
           <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
             {list.slice(0,limit).map(p=><article key={p.id} id={p.id} className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-line bg-paper-elevated shadow-sm transition-shadow hover:shadow-md">
               <button onClick={()=>open(p)} className="block w-full flex-1 text-left">
-                <div className="relative overflow-hidden bg-canvas">
+                <div className="relative overflow-hidden bg-canvas">{p.featured&&<span className="absolute bottom-2 left-2 z-10 rounded-md bg-black/75 px-2 py-1 text-[10px] text-white">Featured</span>}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.image} alt={p.name} loading="lazy" decoding="async" className={imgClass+" aspect-[4/5]"}/>
                   {!!p.was&&p.was>p.price&&<span className="absolute left-2 top-2 rounded-md bg-[#d60000] px-1.5 py-1 text-[10px] font-bold text-white">-{Math.round((1-p.price/p.was)*100)}%</span>}
@@ -143,7 +146,7 @@ export function CleanCatalog({ sourcing, retail }: { sourcing?: ReactNode; retai
                   <p className="truncate text-[10px] font-medium text-muted">{labels[p.category]||p.category}</p>
                   <h3 className="mt-1 min-h-10 line-clamp-2 text-[13px] font-semibold leading-5 sm:text-sm">{p.name}</h3>
                   <p className="mt-1 flex flex-wrap items-baseline gap-1.5"><strong className="text-lg font-bold text-accent">{money(p.price)}</strong>{!!p.was&&p.was>p.price&&<span className="text-xs text-muted line-through">{money(p.was)}</span>}</p>
-                  <p className="mt-1 text-[10px] leading-tight text-muted">Sample 1 pc · QC before ship</p>
+                  <p className="mt-1 text-[10px] leading-tight text-muted">{p.stock===0?"Out of stock":p.moq===1?"Sample 1 pc · QC before ship":"MOQ "+p.moq+" pcs · QC before ship"}</p>
                 </div>
               </button>
               <button aria-label={favorites.includes(p.id)?"Remove "+p.name+" from wishlist":"Save "+p.name+" to wishlist"} aria-pressed={favorites.includes(p.id)} onClick={()=>toggleFavorite(p.id)} className="absolute right-2 top-2 flex size-9 items-center justify-center rounded-full bg-white/95 text-[#1d1d1f] shadow"><Heart size={18} className={favorites.includes(p.id)?"text-[#d60000]":""} fill={favorites.includes(p.id)?"#d60000":"none"}/></button>
@@ -178,34 +181,34 @@ export function CleanCatalog({ sourcing, retail }: { sourcing?: ReactNode; retai
         {sel&&<>
           <div className="grid gap-5 p-4 md:grid-cols-2 md:p-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={sel.image} alt={sel.name} className="aspect-square w-full rounded-2xl bg-canvas object-contain"/>
+            <div className="space-y-2"><img src={sel.image} alt={sel.name} className="aspect-square w-full rounded-2xl bg-canvas object-contain"/>{sel.media.length>1&&<div className="flex gap-2 overflow-x-auto">{sel.media.slice(1).map((m,i)=>m.kind==="image"?<a key={i} href={m.url} target="_blank" rel="noreferrer"><img src={m.url} alt={sel.name+" gallery "+(i+2)} className="size-20 rounded-lg object-cover"/></a>:<video key={i} src={m.url} controls preload="none" className="h-24 w-36 shrink-0 rounded-lg bg-black"/>)}</div>}</div>
             <div>
               <p className="text-xs text-muted">{labels[sel.category]||sel.category}</p><h3 className="mt-1 text-2xl font-bold leading-tight">{sel.name}</h3>
-              <p className="mt-3 text-3xl font-bold text-accent">{money(sel.price)} <span className="text-xs font-normal text-muted">USD / shown unit</span></p>
+              <p className="mt-3 text-3xl font-bold text-accent">{money(quoteUnit(sel,size,color,qty))} <span className="text-xs font-normal text-muted">USD / shown unit</span></p>{sel.brand&&<p className="mt-2 text-sm text-muted">{sel.brand}</p>}{sel.description&&<p className="mt-2 whitespace-pre-wrap text-sm">{sel.description}</p>}{sel.tiers.length>0&&<div className="mt-3 space-y-1 rounded-xl border border-line p-3 text-xs"><strong>Wholesale pricing</strong>{sel.tiers.map(t=><p key={t.quantity}>{t.quantity}+ pcs · {money(t.price)} each</p>)}</div>}
               <div className="mt-3 flex gap-2"><button className={secondary+" gap-2"} onClick={()=>toggleFavorite(sel.id)}><Heart size={17} fill={favorites.includes(sel.id)?"currentColor":"none"}/> {favorites.includes(sel.id)?"Saved":"Save"}</button><button className={secondary+" gap-2"} onClick={()=>share(sel)}><Share2 size={17}/> Share</button></div>
               {sel.sizes.length>0&&<fieldset className="mt-5"><legend className="mb-2 text-sm font-semibold">Size preference</legend><div className="flex flex-wrap gap-2">{sel.sizes.map(s=><button key={s} aria-pressed={size===s} onClick={()=>setSize(size===s?"":s)} className={secondary+" "+(size===s?"!border-accent text-accent":"")}>{s}</button>)}</div></fieldset>}
               {sel.colors.length>0&&<fieldset className="mt-4"><legend className="mb-2 text-sm font-semibold">Colour preference</legend><div className="flex flex-wrap gap-2">{sel.colors.map(c=><button key={c} aria-pressed={color===c} onClick={()=>setColor(color===c?"":c)} className={secondary+" "+(color===c?"!border-accent text-accent":"")}>{c}</button>)}</div></fieldset>}
-              <div className="mt-5 flex items-center justify-between"><span className="text-sm font-semibold">Quantity</span><div className="flex items-center rounded-xl border border-line"><button aria-label="Decrease quantity" disabled={qty<=1} onClick={()=>setQty(n=>Math.max(1,n-1))} className="p-3 disabled:opacity-30"><Minus size={18}/></button><input aria-label="Quantity" type="number" min={1} max={9999} value={qty} onChange={e=>setQty(Math.max(1,Math.min(9999,Math.floor(Number(e.target.value)||1))))} className="w-16 bg-transparent text-center text-base"/><button aria-label="Increase quantity" onClick={()=>setQty(n=>Math.min(9999,n+1))} className="p-3"><Plus size={18}/></button></div></div>
-              <div className="mt-4 rounded-xl border border-line bg-canvas p-3"><div className="flex items-center gap-2 text-sm font-semibold"><Globe size={17} className="text-accent"/> Flat $9.99 shipping worldwide · Estimated delivery: 7-15 days</div><p className="mt-1 text-xs text-muted">Defective or damaged items are replaced or refunded. Destination and customs may affect delivery.</p></div>
+              <div className="mt-5 flex items-center justify-between"><span className="text-sm font-semibold">Quantity</span><div className="flex items-center rounded-xl border border-line"><button aria-label="Decrease quantity" disabled={qty<=sel.moq} onClick={()=>setQty(n=>Math.max(sel.moq,n-1))} className="p-3 disabled:opacity-30"><Minus size={18}/></button><input aria-label="Quantity" type="number" min={sel.moq} max={9999} value={qty} onChange={e=>setQty(Math.max(sel.moq,Math.min(9999,Math.floor(Number(e.target.value)||sel.moq))))} className="w-16 bg-transparent text-center text-base"/><button aria-label="Increase quantity" onClick={()=>setQty(n=>Math.min(9999,n+1))} className="p-3"><Plus size={18}/></button></div></div>
+              <div className="mt-4 rounded-xl border border-line bg-canvas p-3"><div className="flex items-center gap-2 text-sm font-semibold"><Globe size={17} className="text-accent"/> {sel.freeShipping?"Free shipping":"Flat $9.99 shipping worldwide"} · Estimated delivery: {sel.delivery||"7-15 days"}</div><p className="mt-1 text-xs text-muted">Defective or damaged items are replaced or refunded. Destination and customs may affect delivery.</p></div>
               <p className="mt-4 text-xs leading-relaxed text-muted">Stock and variants are confirmed by our team before payment. Payment by Wise or Kem USDT. QC photos and videos provided before shipping.</p><Link href="/shop/shipping-calculator" className="mt-3 inline-block text-sm font-semibold text-accent">Estimate shipping ↗</Link>
             </div>
           </div>
           <div className="sticky bottom-0 border-t border-line bg-paper/95 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur-xl">
             {status&&<p className="mb-2 break-all text-xs font-medium text-accent" role="status">{status}</p>}
-            <div className="grid grid-cols-2 gap-2"><button className={secondary} onClick={()=>add(sel,size,color,qty)}>Add to quote</button><a className={primary} href={buyLink(sel,size,color,qty)} target="_blank" rel="noreferrer">Buy on WhatsApp</a></div>
+            <div className="grid grid-cols-2 gap-2"><button className={secondary+" disabled:opacity-50"} disabled={available(sel,size,color)===0} onClick={()=>add(sel,size,color,qty)}>Add to quote</button>{available(sel,size,color)===0?<span className={secondary}>Out of stock</span>:<a className={primary} href={buyLink(sel,size,color,qty)} target="_blank" rel="noreferrer">Buy on WhatsApp</a>}</div>
             <button onClick={()=>{setSel(null);setPanel("cart");setStatus("");}} className="mt-2 w-full py-2 text-center text-xs font-semibold text-muted">View quote cart ({count})</button>
           </div>
         </>}
         {panel==="filter"&&<div className="space-y-5 p-5 pb-8"><label className="block text-sm font-semibold">Category<select value={cat} onChange={e=>{setCat(e.target.value);setLimit(20);}} className="mt-2 block w-full rounded-xl border border-line bg-paper p-3">{groups.map(c=><option key={c} value={c}>{labels[c]||c}</option>)}</select></label><label className="block text-sm font-semibold">Sort by<select value={sort} onChange={e=>{setSort(e.target.value);setLimit(20);}} className="mt-2 block w-full rounded-xl border border-line bg-paper p-3"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label><button className={primary+" w-full"} onClick={close}>Show {list.length} products</button></div>}
         {panel==="cart"&&<div className="p-5">
-          <div className="mb-3 rounded-xl border border-line bg-canvas p-3"><div className="flex items-center gap-2 text-sm font-semibold"><Globe size={17} className="text-accent"/> Flat $9.99 shipping worldwide · Estimated delivery: 7-15 days</div><p className="mt-1 text-xs text-muted">Defective or damaged items are replaced or refunded. Destination and customs may affect delivery.</p></div>
+          <div className="mb-3 rounded-xl border border-line bg-canvas p-3"><div className="flex items-center gap-2 text-sm font-semibold"><Globe size={17} className="text-accent"/> {allFree?"Free shipping":"Flat $9.99 shipping worldwide"} · Estimated delivery: 7-15 days</div><p className="mt-1 text-xs text-muted">Defective or damaged items are replaced or refunded. Destination and customs may affect delivery.</p></div>
           {!cart.length?<p className="py-8 text-center text-muted">Your quote cart is empty. Add a product to request a quote.</p>:<>
             <div className="divide-y divide-line">{cart.map(l=>{const p=productById(l.id)!;return <div key={keyOf(l)} className="flex gap-3 py-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={p.image} alt={p.name} className="size-20 shrink-0 rounded-xl object-cover"/>
-              <div className="min-w-0 flex-1"><h3 className="text-sm font-semibold">{p.name}</h3><p className="text-xs text-muted">{[l.size,l.color].filter(Boolean).join(" · ")||"Variants to confirm"}</p><p className="mt-1 font-semibold text-accent">{money(p.price*l.qty)}</p><div className="mt-2 flex items-center gap-2"><button aria-label={"Decrease "+p.name+" quantity"} className={secondary+" !min-h-9"} onClick={()=>changeQty(l,-1)}><Minus size={14}/></button><span className="text-sm">{l.qty}</span><button aria-label={"Increase "+p.name+" quantity"} className={secondary+" !min-h-9"} onClick={()=>changeQty(l,1)}><Plus size={14}/></button><button className="ml-auto text-xs text-muted underline" onClick={()=>setCart(prev=>prev.filter(x=>keyOf(x)!==keyOf(l)))}>Remove</button></div></div>
+              <div className="min-w-0 flex-1"><h3 className="text-sm font-semibold">{p.name}</h3><p className="text-xs text-muted">{[l.size,l.color].filter(Boolean).join(" · ")||"Variants to confirm"}</p><p className="mt-1 font-semibold text-accent">{money(quoteUnit(p,l.size,l.color,l.qty)*l.qty)}</p><div className="mt-2 flex items-center gap-2"><button aria-label={"Decrease "+p.name+" quantity"} className={secondary+" !min-h-9"} onClick={()=>changeQty(l,-1)}><Minus size={14}/></button><span className="text-sm">{l.qty}</span><button aria-label={"Increase "+p.name+" quantity"} className={secondary+" !min-h-9"} onClick={()=>changeQty(l,1)}><Plus size={14}/></button><button className="ml-auto text-xs text-muted underline" onClick={()=>setCart(prev=>prev.filter(x=>keyOf(x)!==keyOf(l)))}>Remove</button></div></div>
             </div>;})}</div>
-            <div className="mt-4 flex justify-between border-t border-line pt-4 font-semibold"><span>Product estimate</span><span>{money(total)} USD</span></div><p className="my-3 text-xs text-muted">Shipping: flat $9.99 worldwide, delivery 7-15 days. Availability confirmed by our team. Payment by Wise or Kem USDT after confirmation.</p><a className={primary+" w-full"} href={quoteLink} target="_blank" rel="noreferrer">Request quote on WhatsApp</a>
+            <div className="mt-4 flex justify-between border-t border-line pt-4 font-semibold"><span>Product estimate</span><span>{money(total)} USD</span></div><p className="my-3 text-xs text-muted">{allFree?"Free shipping listed.":"Shipping: flat $9.99 worldwide."} Delivery and availability confirmed by our team. Payment by Wise or Kem USDT after confirmation.</p>{unavailableCart?<p className="text-sm text-accent">Remove unavailable items before requesting a quote.</p>:<a className={primary+" w-full"} href={quoteLink} target="_blank" rel="noreferrer">Request quote on WhatsApp</a>}
           </>}
           <button onClick={close} className={secondary+" mt-3 w-full"}>Continue shopping</button>
         </div>}
