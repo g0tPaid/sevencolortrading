@@ -26,6 +26,7 @@ const routes: Array<{ path: string; priority: number; changeFrequency: MetadataR
   { path: "/services", priority: 0.8, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
   { path: "/book", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/shop", priority: 0.9, changeFrequency: "weekly" },
   { path: "/tshirts", priority: 0.88, changeFrequency: "weekly" },
   { path: "/industries", priority: 0.6, changeFrequency: "monthly" },
   { path: "/how-it-works", priority: 0.6, changeFrequency: "monthly" },
