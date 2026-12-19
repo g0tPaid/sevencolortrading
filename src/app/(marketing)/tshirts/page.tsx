@@ -7,7 +7,7 @@ import { routeMetadata } from "@/lib/seo";
 export const metadata: Metadata = routeMetadata({
   title: "Custom T-Shirts From China | Sourcing Center",
   description:
-    "Custom black and white cotton t-shirts from China with heart logo and big back print. Sample first, QC photos and video before shipping, quote by quantity and print on WhatsApp.",
+    "Custom black and white cotton t-shirts from China, Print on Demand (POD) or bulk, heart logo and big back print. Sample first, QC photos and video before shipping, quote on WhatsApp.",
   path: "/tshirts",
 });
 
@@ -34,6 +34,10 @@ const faqs = [
   {
     q: "Can I start with a small order?",
     a: "Yes. Start with a sample first, approve it from QC photos and video, then order a small first batch before scaling up.",
+  },
+  {
+    q: "Do you offer Print on Demand (POD)?",
+    a: "Yes. With POD we print your tee when your customer orders, so you do not hold stock. Start with a sample first, approve fabric and print from QC photos and video, then sell. Bulk orders are also available.",
   },
   {
     q: "Where can my logo be printed?",
@@ -63,8 +67,8 @@ export default function TshirtsPage() {
       />
       <PageHero
         eyebrow="Custom t-shirts"
-        title="Your logo. On a tee. From China."
-        description="Black or white cotton tees with a heart logo and big back print. Sample first, QC before shipping, quote by quantity and print."
+        title="Your logo. On a tee. Print on Demand from China."
+        description="Black or white cotton tees, Print on Demand (POD) or bulk, heart logo and big back print. Sample first, QC before shipping, quote by quantity and print."
       />
       <Container className="pb-16">
         <TshirtsExperience />

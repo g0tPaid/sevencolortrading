@@ -6,6 +6,7 @@ import { whatsappHref } from "@/lib/whatsapp";
 
 type Colour = "Black" | "White";
 type Side = "Front" | "Back";
+type OrderType = "Print on Demand (POD)" | "Bulk order";
 
 const placements = ["Heart logo", "Big back print"] as const;
 const inputClass =
@@ -41,6 +42,7 @@ export function TshirtsExperience() {
   const [colour, setColour] = useState<Colour>("Black");
   const [side, setSide] = useState<Side>("Front");
   const [chosen, setChosen] = useState<string[]>([...placements]);
+  const [orderType, setOrderType] = useState<OrderType>("Print on Demand (POD)");
   const [quantity, setQuantity] = useState("50");
   const [country, setCountry] = useState("");
   const [sizes, setSizes] = useState("");
@@ -51,6 +53,7 @@ export function TshirtsExperience() {
       [
         "Hi Sourcing Center, I would like a custom t-shirts quote.",
         "",
+        `Order type: ${orderType}`,
         `Colour: ${colour}`,
         `Print placements: ${chosen.join(", ") || "To discuss"}`,
         `Quantity: ${quantity || "To discuss"}`,
@@ -59,7 +62,7 @@ export function TshirtsExperience() {
         "",
         "Please quote by quantity and print, starting with a sample. Thank you.",
       ].join("\n"),
-    [colour, chosen, quantity, sizes, country],
+    [orderType, colour, chosen, quantity, sizes, country],
   );
 
   const toggle = (p: string) =>
@@ -100,8 +103,17 @@ export function TshirtsExperience() {
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Quote builder</p>
         <h2 className="mt-1 font-display text-2xl font-semibold text-ink">Build your tee. Get a real quote.</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          No invented prices. We quote by quantity, print placements and shipping, and start with a sample you approve from QC photos and video.
+          Print on Demand (POD) or bulk. No invented prices. We quote by quantity, print placements and shipping, and start with a sample you approve from QC photos and video.
         </p>
+        <fieldset className="mt-6">
+          <legend className="mb-2 text-sm text-muted">Order type</legend>
+          <div className="flex flex-wrap gap-2">
+            {(["Print on Demand (POD)", "Bulk order"] as OrderType[]).map((t) => (
+              <button key={t} type="button" aria-pressed={orderType === t} onClick={() => setOrderType(t)} className={pill(orderType === t)}>{t}</button>
+            ))}
+          </div>
+          <p className="mt-2 text-sm text-muted">POD: we print when your customer orders, sample first so you approve quality before selling.</p>
+        </fieldset>
         <fieldset className="mt-6">
           <legend className="mb-2 text-sm text-muted">Print placements</legend>
           <div className="flex flex-wrap gap-2">
