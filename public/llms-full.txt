@@ -174,3 +174,6 @@ Knowledge:
 Updates: https://sourcing.center/updates (dated pointers into Knowledge/compare/cases, not a newsroom)
 News: https://sourcing.center/news (bilingual EN/中文 China sourcing briefs for importers: manufacturing, supply chain, tariffs, logistics, factory/policy. Cited sources only; no invented facts. Seed explainer: https://sourcing.center/news/how-this-news-desk-works)
 
+## Booking
+
+- [Book a consultation](https://sourcing.center/book): Book a sourcing, QC inspection, private label, dropshipping or shipping/DDP consultation. Pick a China-time slot, confirm on WhatsApp +86 180 5926 2730.
