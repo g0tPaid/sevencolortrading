@@ -40,6 +40,11 @@ function database(){
   newProducts5.forEach((row)=>insert5.run(row.id,JSON.stringify({...emptyManagedProduct,...row})));
   d.prepare("INSERT INTO managed_meta(key,value) VALUES('seed-v5-gloves-bracelet-scrunchie',?)").run(String(newProducts5.length));
  }
+  if(!d.prepare("SELECT value FROM managed_meta WHERE key='seed-v6-feature-new-aj-products'").get()){
+   const order=["cat-knit-cardigan","new-orleans-graphic-t-shirt","two-tone-knit-gloves","airplane-rope-bracelet","teddy-bear-plaid-scrunchie"];
+   order.forEach((id,i)=>{const v=d.prepare("SELECT data FROM managed_products WHERE id=?").get(id);if(v){const row=JSON.parse(String(v.data));row.featured=true;row.position=-10+i;d.prepare("UPDATE managed_products SET data=? WHERE id=?").run(JSON.stringify(row),id);}});
+   d.prepare("INSERT INTO managed_meta(key,value) VALUES('seed-v6-feature-new-aj-products',?)").run(String(order.length));
+  }
  });db=d;return d;}catch(e){d.close();throw e;}
 }
 function decode(v:unknown){return JSON.parse(String(v)) as ManagedShopProduct;}
