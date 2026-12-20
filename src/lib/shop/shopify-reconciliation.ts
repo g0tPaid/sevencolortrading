@@ -2,7 +2,7 @@ import type {ManagedShopProduct} from "./managed-model";
 
 export type ShopifySnapshot = {
   checkedOn:string; currency:string; storeHost:string; presentmentCurrencies:string[]; googleChannelPublished:number;
-  products:{id:string;handle:string;title:string;status:string;variants:{id:string;sku:string;price:string;tracked:boolean;inventoryPolicy:string;options:{name:string;value:string}[]}[]}[];
+  products:{id:string;handle:string;title:string;status:string;variants:{id:string;sku:string;price:string;tracked:boolean|null;inventoryPolicy:string;available?:boolean;options:{name:string;value:string}[]}[]}[];
 };
 type LocalProduct=Pick<ManagedShopProduct,"id"|"name"|"status"|"price"|"sizes"|"colors"|"variants"|"stock"|"moq"|"tiers">;
 const norm=(value:string)=>value.trim().toLowerCase();
@@ -32,7 +32,7 @@ export function reconcileShopify(local:LocalProduct[], snapshot:ShopifySnapshot)
       matchStatus:match?"matched" as const:candidates.length?"review" as const:"unmatched" as const,
       expectedOptions:expected.size,shopifyVariants:match?.variants.length??0,missingOptions,extraOptions,
       minPrice:prices.length?Math.min(...prices):null,maxPrice:prices.length?Math.max(...prices):null,
-      stockUntracked:match?match.variants.some(v=>!v.tracked):null,localStockUnknown:p.stock===null,
+      stockUntracked:match?match.variants.some(v=>v.tracked===false):null,localStockUnknown:p.stock===null,
       quantityRules:p.moq>1||p.tiers.length>0};
   });
   const published=rows.filter(r=>r.status==="published");
