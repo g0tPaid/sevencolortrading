@@ -23,6 +23,11 @@ function database(){
   ajProducts.forEach((row)=>insert2.run(row.id,JSON.stringify({...emptyManagedProduct,...row})));
   d.prepare("INSERT INTO managed_meta(key,value) VALUES('seed-v2-aj-products',?)").run(String(ajProducts.length));
  }
+ if(!d.prepare("SELECT value FROM managed_meta WHERE key='seed-v3-remove-ip-risk'").get()){
+  const remove=d.prepare("DELETE FROM managed_products WHERE id=?");
+  ["boston-baseball-31","dnserror-large-shirt","cars-tag-set-of-5"].forEach((id)=>remove.run(id));
+  d.prepare("INSERT INTO managed_meta(key,value) VALUES('seed-v3-remove-ip-risk',?)").run("3");
+ }
  });db=d;return d;}catch(e){d.close();throw e;}
 }
 function decode(v:unknown){return JSON.parse(String(v)) as ManagedShopProduct;}
