@@ -2578,5 +2578,9 @@
         }
       ]
     }
-  ]
+  ],
+  "presentmentCurrencies": [
+    "CNY"
+  ],
+  "googleChannelPublished": 94
 }

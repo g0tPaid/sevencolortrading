@@ -1,7 +1,7 @@
 import type {ManagedShopProduct} from "./managed-model";
 
 export type ShopifySnapshot = {
-  checkedOn:string; currency:string; storeHost:string;
+  checkedOn:string; currency:string; storeHost:string; presentmentCurrencies:string[]; googleChannelPublished:number;
   products:{id:string;handle:string;title:string;status:string;variants:{id:string;sku:string;price:string;tracked:boolean;inventoryPolicy:string;options:{name:string;value:string}[]}[]}[];
 };
 type LocalProduct=Pick<ManagedShopProduct,"id"|"name"|"status"|"price"|"sizes"|"colors"|"variants"|"stock"|"moq"|"tiers">;
@@ -37,7 +37,7 @@ export function reconcileShopify(local:LocalProduct[], snapshot:ShopifySnapshot)
   });
   const published=rows.filter(r=>r.status==="published");
   const unmatchedShopify=snapshot.products.filter(p=>!linked.has(p.id)).map(p=>({id:p.id,handle:p.handle,title:p.title}));
-  return {checkedOn:snapshot.checkedOn,currency:snapshot.currency,shopifyCount:snapshot.products.length,rows,unmatchedShopify,
+  return {checkedOn:snapshot.checkedOn,currency:snapshot.currency,presentmentCurrencies:snapshot.presentmentCurrencies,googleChannelPublished:snapshot.googleChannelPublished,shopifyCount:snapshot.products.length,rows,unmatchedShopify,
     summary:{published:published.length,matched:published.filter(r=>r.match).length,
       needsOptions:published.filter(r=>r.match&&(r.missingOptions>0||r.extraOptions>0)).length,
       stockUntracked:published.filter(r=>r.stockUntracked).length,
