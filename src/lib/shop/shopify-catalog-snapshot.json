@@ -1,0 +1,2582 @@
+{
+  "checkedOn": "2026-12-20",
+  "currency": "CNY",
+  "storeHost": "store.sourcing.center",
+  "products": [
+    {
+      "id": "9848486658137",
+      "handle": "monster-knit-beanie",
+      "title": "Monster Knit Beanie",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514722824281",
+          "sku": "monster-knit-beanie",
+          "price": "106.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848486723673",
+      "handle": "cat-pom-pom-socks",
+      "title": "Cat Pom-Pom Socks",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514724397145",
+          "sku": "cat-pom-pom-socks",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848486756441",
+      "handle": "affirmation-enamel-pins",
+      "title": "Affirmation Enamel Pins",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514724429913",
+          "sku": "affirmation-enamel-pins",
+          "price": "39.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488099929",
+      "handle": "cat-cult-100-cotton",
+      "title": "Cat Cult Cotton T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514729050201",
+          "sku": "cat-cult-100-cotton",
+          "price": "113.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488132697",
+      "handle": "generic-jean-jacket",
+      "title": "Jean Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514729082969",
+          "sku": "generic-jean-jacket",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488198233",
+      "handle": "100-cotton-blanks-high-quality",
+      "title": "100% Cotton Blank T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514729148505",
+          "sku": "100-cotton-blanks-high-quality",
+          "price": "26.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488231001",
+      "handle": "generic-winter-jacket",
+      "title": "Winter Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514729181273",
+          "sku": "generic-winter-jacket",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488296537",
+      "handle": "heart-ring",
+      "title": "Heart Ring",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514729803865",
+          "sku": "heart-ring",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488362073",
+      "handle": "dino-sweater",
+      "title": "Dino Sweater",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514729869401",
+          "sku": "dino-sweater",
+          "price": "200.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488394841",
+      "handle": "coral-t-shirt",
+      "title": "Coral T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514729902169",
+          "sku": "coral-t-shirt",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488460377",
+      "handle": "los-angel-cotton-100",
+      "title": "Los Angeles Cotton T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514729967705",
+          "sku": "los-angel-cotton-100",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488558681",
+      "handle": "pinker-jacket",
+      "title": "Pinker Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514730623065",
+          "sku": "pinker-jacket",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488624217",
+      "handle": "leather-heavy-generic",
+      "title": "Heavy Leather Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514731245657",
+          "sku": "leather-heavy-generic",
+          "price": "602.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488689753",
+      "handle": "the-half-red",
+      "title": "Half Red T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514731311193",
+          "sku": "the-half-red",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488755289",
+      "handle": "hearty-jacket",
+      "title": "Hearty Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514731376729",
+          "sku": "hearty-jacket",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488820825",
+      "handle": "knitted-jacket-cutesy",
+      "title": "Knitted Jacket Cutesy",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514731409497",
+          "sku": "knitted-jacket-cutesy",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488886361",
+      "handle": "color-knitted-sweater",
+      "title": "Color Knitted Sweater",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514732064857",
+          "sku": "color-knitted-sweater",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488919129",
+      "handle": "small-hearts-tiny",
+      "title": "Small Hearts T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514732097625",
+          "sku": "small-hearts-tiny",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848488984665",
+      "handle": "blueroses",
+      "title": "Blue Roses T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514732163161",
+          "sku": "blueroses",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489082969",
+      "handle": "black-heart-pinky",
+      "title": "Black Heart Pink T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514732818521",
+          "sku": "black-heart-pinky",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489148505",
+      "handle": "cutey-jacket-knitted",
+      "title": "Cutey Jacket Knitted",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514732884057",
+          "sku": "cutey-jacket-knitted",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489214041",
+      "handle": "starry-pure-silver-ear-rings",
+      "title": "Starry Pure Silver Earrings",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514733146201",
+          "sku": "starry-pure-silver-ear-rings",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489279577",
+      "handle": "leather-bag",
+      "title": "Leather Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514733211737",
+          "sku": "leather-bag",
+          "price": "193.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489345113",
+      "handle": "stafdrone-cotton",
+      "title": "Stafdrone Cotton T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514733277273",
+          "sku": "stafdrone-cotton",
+          "price": "100.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489377881",
+      "handle": "wrigleyville",
+      "title": "Wrigleyville T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514733310041",
+          "sku": "wrigleyville",
+          "price": "200.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489476185",
+      "handle": "eyeher-shirt",
+      "title": "Eyeher Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514733965401",
+          "sku": "eyeher-shirt",
+          "price": "193.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489508953",
+      "handle": "no-war-shirt",
+      "title": "No War Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514733998169",
+          "sku": "no-war-shirt",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489640025",
+      "handle": "oklohoma-city-100-cotton",
+      "title": "Oklahoma City Cotton T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514734653529",
+          "sku": "oklohoma-city-100-cotton",
+          "price": "73.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489672793",
+      "handle": "usa-100-cotton",
+      "title": "USA Cotton T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514734719065",
+          "sku": "usa-100-cotton",
+          "price": "100.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489705561",
+      "handle": "davinci-socks-set-of-8",
+      "title": "Da Vinci Socks Set of 8",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514734751833",
+          "sku": "davinci-socks-set-of-8",
+          "price": "79.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489771097",
+      "handle": "teeny-leather-bag-generic",
+      "title": "Small Leather Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514734817369",
+          "sku": "teeny-leather-bag-generic",
+          "price": "267.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489836633",
+      "handle": "oil-rig-aluminum-toy-set",
+      "title": "Oil Rig Aluminum Toy Set",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514735439961",
+          "sku": "oil-rig-aluminum-toy-set",
+          "price": "160.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489869401",
+      "handle": "500-socks-set-of-3",
+      "title": "Socks Set of 3",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514735472729",
+          "sku": "500-socks-set-of-3",
+          "price": "39.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489934937",
+      "handle": "madee-extreme-college-jacket",
+      "title": "Madee Extreme College Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514735538265",
+          "sku": "madee-extreme-college-jacket",
+          "price": "395.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848489967705",
+      "handle": "frl-jacket",
+      "title": "Frl Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514735571033",
+          "sku": "frl-jacket",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490131545",
+      "handle": "cali-jacket",
+      "title": "Cali Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514736423001",
+          "sku": "cali-jacket",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490164313",
+      "handle": "m-shoes-generic",
+      "title": "M Shoes",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514736455769",
+          "sku": "m-shoes-generic",
+          "price": "267.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490229849",
+      "handle": "shorts-31gg-generic-shorts",
+      "title": "Shorts 31GG",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514737078361",
+          "sku": "shorts-31gg-generic-shorts",
+          "price": "100.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490295385",
+      "handle": "modern-generic-daily-side-bag",
+      "title": "Modern Daily Side Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514737143897",
+          "sku": "modern-generic-daily-side-bag",
+          "price": "200.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490328153",
+      "handle": "oversized-walk-with-god-shirt",
+      "title": "Oversized Walk With God Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514737176665",
+          "sku": "oversized-walk-with-god-shirt",
+          "price": "247.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490393689",
+      "handle": "emotion-love-hate-generic",
+      "title": "Emotion Love Hate T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514737242201",
+          "sku": "emotion-love-hate-generic",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490459225",
+      "handle": "summer-top",
+      "title": "Summer Top",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514737274969",
+          "sku": "summer-top",
+          "price": "200.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490491993",
+      "handle": "cross-american-flag",
+      "title": "Cross American Flag T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514737897561",
+          "sku": "cross-american-flag",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490623065",
+      "handle": "summer-oversized-shirt-unisex",
+      "title": "Summer Oversized Unisex Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514738585689",
+          "sku": "summer-oversized-shirt-unisex",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490655833",
+      "handle": "no-oversized-shirt",
+      "title": "Oversized Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514738618457",
+          "sku": "no-oversized-shirt",
+          "price": "200.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490721369",
+      "handle": "office-horse-durable-bag-unisex",
+      "title": "Office Durable Unisex Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514738683993",
+          "sku": "office-horse-durable-bag-unisex",
+          "price": "334.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490754137",
+      "handle": "oversized-pants-for-her-comfy",
+      "title": "Women's Oversized Comfy Pants",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514738716761",
+          "sku": "oversized-pants-for-her-comfy",
+          "price": "100.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490819673",
+      "handle": "vintage-jacket",
+      "title": "Vintage Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514739339353",
+          "sku": "vintage-jacket",
+          "price": "267.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490885209",
+      "handle": "nfc-tag-30-piece-set-915-mhz-213-inlay",
+      "title": "NFC Tag 30-Piece Set 915 MHz 213 Inlay",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514739404889",
+          "sku": "nfc-tag-30-piece-set-915-mhz-213-inlay",
+          "price": "12.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490917977",
+      "handle": "generic-travel-bag",
+      "title": "Travel Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514739437657",
+          "sku": "generic-travel-bag",
+          "price": "529.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848490950745",
+      "handle": "checkered-cap-for-women",
+      "title": "Women's Checkered Cap",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514739470425",
+          "sku": "checkered-cap-for-women",
+          "price": "86.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491114585",
+      "handle": "arty-caps",
+      "title": "Arty Caps",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514740191321",
+          "sku": "arty-caps",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491212889",
+      "handle": "flight-shorts-100-cotton",
+      "title": "Flight Shorts 100% Cotton",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514740944985",
+          "sku": "flight-shorts-100-cotton",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491278425",
+      "handle": "sunshine-freedom-shirt",
+      "title": "Sunshine Freedom Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514741567577",
+          "sku": "sunshine-freedom-shirt",
+          "price": "193.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491311193",
+      "handle": "vangoh-shirt",
+      "title": "Van Gogh Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514741633113",
+          "sku": "vangoh-shirt",
+          "price": "193.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491343961",
+      "handle": "heart-pendant",
+      "title": "Heart Pendant",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514741665881",
+          "sku": "heart-pendant",
+          "price": "46.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491409497",
+      "handle": "generic-shorts-modern",
+      "title": "Modern Shorts",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514741731417",
+          "sku": "generic-shorts-modern",
+          "price": "140.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491507801",
+      "handle": "spacey-shirt",
+      "title": "Spacey Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514742386777",
+          "sku": "spacey-shirt",
+          "price": "240.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491540569",
+      "handle": "samurai-jacket-for-men",
+      "title": "Men's Samurai Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514742419545",
+          "sku": "samurai-jacket-for-men",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491671641",
+      "handle": "linen-shirt-and-pants",
+      "title": "Linen Shirt and Pants Set",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514743074905",
+          "sku": "linen-shirt-and-pants",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491737177",
+      "handle": "last-supper-tag-for-bags",
+      "title": "Last Supper Tag For Bags",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514744615001",
+          "sku": "last-supper-tag-for-bags",
+          "price": "39.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491769945",
+      "handle": "fruity-shirt-for-women",
+      "title": "Women's Fruity Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514744647769",
+          "sku": "fruity-shirt-for-women",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491835481",
+      "handle": "shinjian-tissue-dispenser",
+      "title": "Tissue Dispenser",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514744713305",
+          "sku": "shinjian-tissue-dispenser",
+          "price": "86.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491901017",
+      "handle": "bigass-side-table",
+      "title": "Large Side Table",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514744778841",
+          "sku": "bigass-side-table",
+          "price": "529.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491966553",
+      "handle": "shorts-generic-cotton-linen",
+      "title": "Cotton Linen Shorts",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514745401433",
+          "sku": "shorts-generic-cotton-linen",
+          "price": "86.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848491999321",
+      "handle": "oversized-summer-shirts-pants-set",
+      "title": "Oversized Summer Shirt and Pants Set",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514745434201",
+          "sku": "oversized-summer-shirts-pants-set",
+          "price": "240.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492064857",
+      "handle": "handyman-ring",
+      "title": "Handyman Ring",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514745630809",
+          "sku": "handyman-ring",
+          "price": "19.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492163161",
+      "handle": "retro-pendant",
+      "title": "Retro Pendant",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514746286169",
+          "sku": "retro-pendant",
+          "price": "39.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492261465",
+      "handle": "tool-keychain",
+      "title": "Tool Keychain",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514746351705",
+          "sku": "tool-keychain",
+          "price": "33.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492294233",
+      "handle": "caricature-shirt-unisex",
+      "title": "Caricature Shirt Unisex",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514746974297",
+          "sku": "caricature-shirt-unisex",
+          "price": "260.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492359769",
+      "handle": "white-oversize-shirt-cotton",
+      "title": "White Oversized Cotton Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514747039833",
+          "sku": "white-oversize-shirt-cotton",
+          "price": "193.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492392537",
+      "handle": "solo-sofa-generic",
+      "title": "Solo Sofa",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514747072601",
+          "sku": "solo-sofa-generic",
+          "price": "663.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492425305",
+      "handle": "camping-side-bag-for-men",
+      "title": "Men's Camping Side Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514747105369",
+          "sku": "camping-side-bag-for-men",
+          "price": "254.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492523609",
+      "handle": "screen-riser-with-shelf",
+      "title": "Screen Riser With Shelf",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514747760729",
+          "sku": "screen-riser-with-shelf",
+          "price": "395.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492556377",
+      "handle": "wifi-surv-camera-with-app-support",
+      "title": "WiFi Surveillance Camera with App",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514747924569",
+          "sku": "wifi-surv-camera-with-app-support",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492687449",
+      "handle": "sofa",
+      "title": "Comfy Lazy Sofa",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514748612697",
+          "sku": "sofa",
+          "price": "804.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492720217",
+      "handle": "side-bag-generic",
+      "title": "Side Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514748645465",
+          "sku": "side-bag-generic",
+          "price": "220.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492785753",
+      "handle": "airway-luggage",
+      "title": "Travel Luggage",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514748711001",
+          "sku": "airway-luggage",
+          "price": "529.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492851289",
+      "handle": "womens-leather-jacket-generic",
+      "title": "Women's Leather Jacket",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514749333593",
+          "sku": "womens-leather-jacket-generic",
+          "price": "462.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492884057",
+      "handle": "waterproof-bag-generic",
+      "title": "Waterproof Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514749366361",
+          "sku": "waterproof-bag-generic",
+          "price": "328.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492949593",
+      "handle": "contruction-mens-t-shirt-generic",
+      "title": "Construction Men's T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514749431897",
+          "sku": "contruction-mens-t-shirt-generic",
+          "price": "234.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848492982361",
+      "handle": "generic-shorts-good-quality",
+      "title": "Good Quality Shorts",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514749464665",
+          "sku": "generic-shorts-good-quality",
+          "price": "147.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848493080665",
+      "handle": "handy-socks-generic-set-of-5",
+      "title": "Socks Set of 5",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514750120025",
+          "sku": "handy-socks-generic-set-of-5",
+          "price": "46.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848493178969",
+      "handle": "nuclear-explosion-shirt-80-cotton",
+      "title": "Nuclear Explosion Shirt 80% Cotton",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514750873689",
+          "sku": "nuclear-explosion-shirt-80-cotton",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848493244505",
+      "handle": "retro-work-messenger-bag-cotton-durable",
+      "title": "Retro Work Messenger Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514750939225",
+          "sku": "retro-work-messenger-bag-cotton-durable",
+          "price": "267.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848493277273",
+      "handle": "generic-daily-use-bag-for-work",
+      "title": "Daily Work Bag",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514750971993",
+          "sku": "generic-daily-use-bag-for-work",
+          "price": "368.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848493342809",
+      "handle": "artists-sock-set-of-3",
+      "title": "Artist Socks Set of 3",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514751037529",
+          "sku": "artists-sock-set-of-3",
+          "price": "46.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848493408345",
+      "handle": "summer-t-shirt-for-women",
+      "title": "Women's Summer T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514751660121",
+          "sku": "summer-t-shirt-for-women",
+          "price": "93.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848493473881",
+      "handle": "sider-shorts-generic",
+      "title": "Sider Shorts",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48514751725657",
+          "sku": "sider-shorts-generic",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Title",
+              "value": "Default Title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848611504217",
+      "handle": "cat-knit-cardigan",
+      "title": "Cat Knit Cardigan",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48516177264729",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Red"
+            },
+            {
+              "name": "Size",
+              "value": "M"
+            }
+          ]
+        },
+        {
+          "id": "48516177297497",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Red"
+            },
+            {
+              "name": "Size",
+              "value": "L"
+            }
+          ]
+        },
+        {
+          "id": "48516177330265",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Red"
+            },
+            {
+              "name": "Size",
+              "value": "XL"
+            }
+          ]
+        },
+        {
+          "id": "48516177363033",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Brown"
+            },
+            {
+              "name": "Size",
+              "value": "M"
+            }
+          ]
+        },
+        {
+          "id": "48516177395801",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Brown"
+            },
+            {
+              "name": "Size",
+              "value": "L"
+            }
+          ]
+        },
+        {
+          "id": "48516177428569",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Brown"
+            },
+            {
+              "name": "Size",
+              "value": "XL"
+            }
+          ]
+        },
+        {
+          "id": "48516177461337",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Blue"
+            },
+            {
+              "name": "Size",
+              "value": "M"
+            }
+          ]
+        },
+        {
+          "id": "48516177494105",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Blue"
+            },
+            {
+              "name": "Size",
+              "value": "L"
+            }
+          ]
+        },
+        {
+          "id": "48516177526873",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Blue"
+            },
+            {
+              "name": "Size",
+              "value": "XL"
+            }
+          ]
+        },
+        {
+          "id": "48516177559641",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "M"
+            }
+          ]
+        },
+        {
+          "id": "48516177592409",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "L"
+            }
+          ]
+        },
+        {
+          "id": "48516177625177",
+          "sku": "cat-knit-cardigan",
+          "price": "133.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "XL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848611733593",
+      "handle": "new-orleans-graphic-t-shirt",
+      "title": "New Orleans Graphic T-Shirt",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48516182343769",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "S"
+            }
+          ]
+        },
+        {
+          "id": "48516182376537",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "M"
+            }
+          ]
+        },
+        {
+          "id": "48516182409305",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "L"
+            }
+          ]
+        },
+        {
+          "id": "48516182442073",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "XL"
+            }
+          ]
+        },
+        {
+          "id": "48516182474841",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "2XL"
+            }
+          ]
+        },
+        {
+          "id": "48516182507609",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "White"
+            },
+            {
+              "name": "Size",
+              "value": "3XL"
+            }
+          ]
+        },
+        {
+          "id": "48516182540377",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black"
+            },
+            {
+              "name": "Size",
+              "value": "S"
+            }
+          ]
+        },
+        {
+          "id": "48516182573145",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black"
+            },
+            {
+              "name": "Size",
+              "value": "M"
+            }
+          ]
+        },
+        {
+          "id": "48516182605913",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black"
+            },
+            {
+              "name": "Size",
+              "value": "L"
+            }
+          ]
+        },
+        {
+          "id": "48516182638681",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black"
+            },
+            {
+              "name": "Size",
+              "value": "XL"
+            }
+          ]
+        },
+        {
+          "id": "48516182671449",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black"
+            },
+            {
+              "name": "Size",
+              "value": "2XL"
+            }
+          ]
+        },
+        {
+          "id": "48516182704217",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black"
+            },
+            {
+              "name": "Size",
+              "value": "3XL"
+            }
+          ]
+        },
+        {
+          "id": "48516182736985",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Grey"
+            },
+            {
+              "name": "Size",
+              "value": "S"
+            }
+          ]
+        },
+        {
+          "id": "48516182769753",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Grey"
+            },
+            {
+              "name": "Size",
+              "value": "M"
+            }
+          ]
+        },
+        {
+          "id": "48516182802521",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Grey"
+            },
+            {
+              "name": "Size",
+              "value": "L"
+            }
+          ]
+        },
+        {
+          "id": "48516182835289",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Grey"
+            },
+            {
+              "name": "Size",
+              "value": "XL"
+            }
+          ]
+        },
+        {
+          "id": "48516182868057",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Grey"
+            },
+            {
+              "name": "Size",
+              "value": "2XL"
+            }
+          ]
+        },
+        {
+          "id": "48516182900825",
+          "sku": "new-orleans-graphic-t-shirt",
+          "price": "167.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Grey"
+            },
+            {
+              "name": "Size",
+              "value": "3XL"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848618647641",
+      "handle": "two-tone-knit-gloves",
+      "title": "Two-Tone Knit Gloves",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48516385538137",
+          "sku": "two-tone-knit-gloves",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Navy Mustard"
+            }
+          ]
+        },
+        {
+          "id": "48516385570905",
+          "sku": "two-tone-knit-gloves",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Brown"
+            }
+          ]
+        },
+        {
+          "id": "48516385603673",
+          "sku": "two-tone-knit-gloves",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Beige"
+            }
+          ]
+        },
+        {
+          "id": "48516385636441",
+          "sku": "two-tone-knit-gloves",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Pink Yellow"
+            }
+          ]
+        },
+        {
+          "id": "48516385669209",
+          "sku": "two-tone-knit-gloves",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black Red"
+            }
+          ]
+        },
+        {
+          "id": "48516385701977",
+          "sku": "two-tone-knit-gloves",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Purple Pink"
+            }
+          ]
+        },
+        {
+          "id": "48516385734745",
+          "sku": "two-tone-knit-gloves",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Grey Yellow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848618713177",
+      "handle": "airplane-rope-bracelet",
+      "title": "Airplane Rope Bracelet",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48516385800281",
+          "sku": "airplane-rope-bracelet",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black"
+            }
+          ]
+        },
+        {
+          "id": "48516385833049",
+          "sku": "airplane-rope-bracelet",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Camo Silver"
+            }
+          ]
+        },
+        {
+          "id": "48516385865817",
+          "sku": "airplane-rope-bracelet",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Black Silver"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9848618811481",
+      "handle": "teddy-bear-plaid-scrunchie",
+      "title": "Teddy Bear Plaid Scrunchie",
+      "status": "ACTIVE",
+      "variants": [
+        {
+          "id": "48516385964121",
+          "sku": "teddy-bear-plaid-scrunchie",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Blue Plaid"
+            }
+          ]
+        },
+        {
+          "id": "48516385996889",
+          "sku": "teddy-bear-plaid-scrunchie",
+          "price": "66.99",
+          "tracked": false,
+          "inventoryPolicy": "CONTINUE",
+          "options": [
+            {
+              "name": "Color",
+              "value": "Blue Gingham"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
