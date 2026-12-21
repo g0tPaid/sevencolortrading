@@ -51,6 +51,11 @@ function database(){
   eveningProducts.forEach((row)=>insert7.run(row.id,JSON.stringify({...emptyManagedProduct,...row})));
   d.prepare("INSERT INTO managed_meta(key,value) VALUES('seed-v7-evening-products',?)").run(String(eveningProducts.length));
  }
+ if(!d.prepare("SELECT value FROM managed_meta WHERE key='seed-v8-remove-ip-risk-2'").get()){
+  const remove8=d.prepare("DELETE FROM managed_products WHERE id=?");
+  ["cat-glitter-spray","cookie-brooch"].forEach((id)=>remove8.run(id));
+  d.prepare("INSERT INTO managed_meta(key,value) VALUES('seed-v8-remove-ip-risk-2',?)").run("2");
+ }
  });db=d;return d;}catch(e){d.close();throw e;}
 }
 function decode(v:unknown){return JSON.parse(String(v)) as ManagedShopProduct;}
