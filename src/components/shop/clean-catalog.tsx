@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- Catalog supports merchant-managed remote images. */
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Search, Heart, ShoppingBag, LayoutGrid, UserRound, House, X, Plus, Minus, SlidersHorizontal, ShieldCheck, Globe, PackageCheck, MessageCircle, ArrowUpRight, Share2, ChevronLeft, ChevronRight, ArrowRight, ShoppingCart, Truck } from "lucide-react";
+import { Search, Heart, ShoppingBag, LayoutGrid, UserRound, House, X, Plus, Minus, SlidersHorizontal, ShieldCheck, Globe, PackageCheck, ArrowUpRight, Share2, ChevronLeft, ChevronRight, ArrowRight, ShoppingCart, Truck } from "lucide-react";
 import {quoteUnit,available,type PublicShopProduct} from "@/lib/shop/managed-model";
 
 type P = PublicShopProduct;
@@ -12,7 +12,6 @@ const WA = "8618059262730";
 const money = (n:number) => "$" + n.toFixed(2).replace(/\.00$/, "");
 const url = (p:P) => "https://sourcing.center/shop#" + p.id;
 const wa = (message:string) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
-const support = wa("Hi Sourcing Center, I need support with your shop.");
 const labels:Record<string,string> = {"Women Shirts":"Women's tops","Men T-Shirts":"Men's tees","Men Shorts":"Men's shorts","General":"More finds"};
 const keyOf = (l:Line) => JSON.stringify([l.id,l.size,l.color]);
 const button = "inline-flex min-h-11 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -189,7 +188,6 @@ export function CleanCatalog({ sourcing, retail, products }: { sourcing?: ReactN
       </div>
       <div hidden={mode!=="source"}>{sourcing}</div>
       {status&&<button onClick={()=>setPanel("cart")} className="fixed bottom-24 left-1/2 z-[60] -translate-x-1/2 rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-paper shadow-xl md:bottom-8">{status} · View cart ({count})</button>}
-      <a href={support} target="_blank" rel="noreferrer" className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-3 z-[42] flex size-11 items-center justify-center rounded-full bg-[#167c42] text-white shadow-lg md:bottom-6 md:size-auto md:gap-2 md:px-4 md:py-3" aria-label="Contact support on WhatsApp"><MessageCircle size={22}/><span className="hidden text-sm font-semibold md:inline">Contact support</span></a>
       <nav aria-label="Shop navigation" className="fixed inset-x-0 bottom-0 z-[45] border-t border-line bg-paper/95 px-2 pt-2 pb-[calc(.5rem+env(safe-area-inset-bottom))] shadow-[0_-6px_30px_rgba(0,0,0,.08)] backdrop-blur-xl md:hidden">
         <div className="mx-auto flex max-w-lg">
           <button className={navClass+(mode==="shop"&&!onlySaved?" text-accent":" text-muted")} onClick={()=>{switchMode("shop");setCat("All");setQ("");window.scrollTo({top:0,behavior:"smooth"});}}><House size={21}/>Shop</button>
