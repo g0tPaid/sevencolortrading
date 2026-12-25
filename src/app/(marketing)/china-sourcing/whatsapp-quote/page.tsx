@@ -4,15 +4,15 @@ import { WhatsAppPrefill } from "@/components/layout/whatsapp-prefill";
 import { whatsappHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "1688 & Alibaba Sourcing Quote | Sourcing Center",
-  description: "Send a product link, quantity and destination for a China sourcing quote. Get supplier checks, warehouse QC and shipping support from Xiamen.",
+  title: { absolute: "1688, Pinduoduo & Alibaba Agent | Sourcing Center" },
+  description: "Buy from 1688, Pinduoduo or Alibaba through our Xiamen agent team. Send a product link for a WhatsApp quote, supplier checks, QC and shipping support.",
   alternates: { canonical: "https://sourcing.center/china-sourcing/whatsapp-quote" },
 };
 
 const quoteMessage = [
   "Hi Sourcing Center, I’d like a sourcing quote.",
   "",
-  "1688 or Alibaba product link:",
+  "1688, Pinduoduo or Alibaba product link:",
   "Quantity:",
   "Destination country:",
 ].join("\n");
@@ -23,10 +23,13 @@ export default function WhatsAppQuotePage() {
       <WhatsAppPrefill message={quoteMessage} />
       <section aria-labelledby="quote-heading" className="max-w-3xl">
         <h1 id="quote-heading" className="text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
-          Send your 1688 or Alibaba link. Get a sourcing quote on WhatsApp.
+          Send your 1688, Pinduoduo or Alibaba link. Get a sourcing quote on WhatsApp.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed">
-          Share the product link, quantity, and destination country. Our Xiamen team can help you check the supplier, buy the goods, and arrange shipping.
+          Share the product link, quantity, and destination country. Our Xiamen agent team can help you check the supplier, buy the goods, and arrange shipping.
+        </p>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed">
+          Found it on Pinduoduo (PDD)? Send us the link or a screenshot. You get a quote before you decide to order.
         </p>
         <a
           href={whatsappHref(quoteMessage)}
