@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { caseStudies } from "@/lib/case-studies";
 import { comparePages } from "@/lib/compare";
 import { knowledgeArticles } from "@/lib/content";
+import { caseStudyDates, compareDates, knowledgeDates } from "@/lib/content-dates";
 import { NEWS_PATH, newsPostPath } from "@/lib/news";
 import { listNews } from "@/lib/news-store";
 import {
@@ -57,11 +58,23 @@ const routes: Array<{ path: string; priority: number; changeFrequency: MetadataR
   { path: PRODUCT_OPPORTUNITIES_PATH, priority: 0.86, changeFrequency: "weekly" },
 ];
 
+function latest(dates: string[]): Date | undefined {
+  const times = dates.map((date) => new Date(date).getTime()).filter(Number.isFinite);
+  return times.length ? new Date(Math.max(...times)) : undefined;
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await listNews();
+  const products = listProductOpportunities();
+  // Only the two list pages have a date we can know. The rest leave it out
+  // rather than claim they changed just now.
+  const listDates: Record<string, Date | undefined> = {
+    [NEWS_PATH]: latest(posts.map((post) => post.updatedAt ?? post.date)),
+    [PRODUCT_OPPORTUNITIES_PATH]: latest(products.map((product) => product.updatedAt)),
+  };
   const staticRoutes = routes.map((route) => ({
     url: `${siteUrl}${route.path}`,
-    lastModified: new Date(),
+    lastModified: listDates[route.path],
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -83,21 +96,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const articles = knowledgeArticles.map((article) => ({
     url: `${siteUrl}/knowledge/${article.slug}`,
-    lastModified: new Date(),
+    lastModified: knowledgeDates(article.slug)?.modified,
     changeFrequency: "monthly" as const,
     priority: citeable.has(article.slug) ? 0.85 : 0.55,
   }));
 
   const studies = caseStudies.map((study) => ({
     url: `${siteUrl}/case-studies/${study.slug}`,
-    lastModified: new Date(),
+    lastModified: caseStudyDates(study.slug)?.modified,
     changeFrequency: "monthly" as const,
     priority: 0.65,
   }));
 
   const compares = comparePages.map((page) => ({
     url: `${siteUrl}/compare/${page.slug}`,
-    lastModified: new Date(),
+    lastModified: compareDates(page.slug)?.modified,
     changeFrequency: "monthly" as const,
     priority: page.slug === "sourcing-agent-vs-alibaba" ? 0.85 : 0.74,
   }));
@@ -109,7 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const opportunities = listProductOpportunities().map((product) => ({
+  const opportunities = products.map((product) => ({
     url: `${siteUrl}${productOpportunityPath(product.slug)}`,
     lastModified: new Date(product.updatedAt),
     changeFrequency: "monthly" as const,

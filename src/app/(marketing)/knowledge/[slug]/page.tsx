@@ -20,9 +20,10 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { PageHero, CtaBand } from "@/components/shared/page-shell";
 import { Container } from "@/components/ui/primitives";
 import { knowledgeArticles } from "@/lib/content";
+import { formatContentDate, knowledgeDates } from "@/lib/content-dates";
 import { knowledgeMeta } from "@/lib/route-seo";
 import { routeMetadata } from "@/lib/seo";
-import { breadcrumbGraph } from "@/lib/structured-data";
+import { articleNode, breadcrumbGraph } from "@/lib/structured-data";
 import {
   chinaVisitFaqs,
   dropshippingFaqs,
@@ -78,6 +79,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
   const article = knowledgeArticles.find((a) => a.slug === slug);
   if (!article) notFound();
   const excerpt = "excerpt" in article ? article.excerpt : undefined;
+  const dates = knowledgeDates(article.slug);
 
   const isThreePl = slug === "3pl-warehouses-xiamen-dubai";
   const isCompany = slug === "china-sourcing-company-xiamen-dubai-3pl";
@@ -111,10 +113,19 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
           { name: article.title, path: `/knowledge/${article.slug}` },
         ])}
       />
+      <JsonLd
+        data={articleNode({
+          path: `/knowledge/${article.slug}`,
+          title: article.title,
+          description: excerpt,
+          section: article.category,
+          dates,
+        })}
+      />
       <PageHero
         eyebrow={article.category}
         title={article.title}
-        description={`${article.readTime} read · Field notes from Seven Color’s China desk and Dubai hub.`}
+        description={`${article.readTime} read · ${dates ? `Updated ${formatContentDate(dates.modified)} · ` : ""}Field notes from Seven Color’s China desk and Dubai hub.`}
       />
       <Container className="prose-none max-w-3xl py-16 text-muted">
         <nav className="mb-8 text-xs text-muted" aria-label="Breadcrumb">
