@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createHmac } from "node:crypto";
 import { formatOfferPrice, parseOfferId } from "./model";
-import { extractOffers, normalizeOffer, normalizeJustOneOffer, safeImage, sign1688 } from "./provider";
+import { extractOffers, justOneError, normalizeOffer, normalizeJustOneOffer, safeImage, sign1688 } from "./provider";
 
 test("accepts only canonical 1688 offer links and IDs", () => {
   assert.equal(parseOfferId("https://detail.1688.com/offer/123456789.html?foo=1"), "123456789");
@@ -40,4 +40,14 @@ test("normalizes JustOneAPI search and detail without inventing availability or 
   assert.equal(normalizeJustOneOffer(row)?.monthlySold,undefined);
   assert.deepEqual(normalizeJustOneOffer({...row,currency:"CNY",price_info:{price_min:"7",price_max:"9"}},true)?.priceCny,{min:7,max:9});
   assert.equal(normalizeJustOneOffer({...row,currency:"USD",price_info:{price:"3"}},true)?.priceCny,undefined);
+});
+
+test("recognizes an empty provider balance and never keeps the token in the error", () => {
+  const empty = justOneError(200, 601, "INSUFFICIENT BALANCE", "secret-token");
+  assert.equal(empty.kind, "paused");
+  assert.match(empty.message, /601: INSUFFICIENT BALANCE/);
+  assert.equal(justOneError(401, 100, "TOKEN INVALID/UNACTIVATE", "secret-token").kind, "paused");
+  const other = justOneError(500, 500, "failed for secret-token", "secret-token");
+  assert.equal(other.kind, "provider");
+  assert.doesNotMatch(other.message, /secret-token/);
 });
