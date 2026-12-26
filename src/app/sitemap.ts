@@ -11,6 +11,9 @@ import {
   productOpportunityPath,
 } from "@/lib/product-opportunities";
 import { siteUrl } from "@/lib/seo";
+import { managedProducts } from "@/lib/shop/managed-store";
+import { searchable } from "@/lib/shop/product-seo";
+import { productUrl } from "@/lib/shop/storefront";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -61,6 +64,22 @@ const routes: Array<{ path: string; priority: number; changeFrequency: MetadataR
 function latest(dates: string[]): Date | undefined {
   const times = dates.map((date) => new Date(date).getTime()).filter(Number.isFinite);
   return times.length ? new Date(Math.max(...times)) : undefined;
+}
+
+function shopProducts(): MetadataRoute.Sitemap {
+  try {
+    return managedProducts()
+      .filter((product) => product.status === "published" && searchable(product))
+      .map((product) => ({
+        url: productUrl(product.id),
+        lastModified: latest([product.updatedAt]),
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+      }));
+  } catch {
+    // The rest of the sitemap must still work if the shop database is unavailable.
+    return [];
+  }
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -129,6 +148,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.68,
   }));
 
-  return [...staticRoutes, ...articles, ...studies, ...compares, ...news, ...opportunities];
+  return [...staticRoutes, ...articles, ...studies, ...compares, ...news, ...opportunities, ...shopProducts()];
 }
 
