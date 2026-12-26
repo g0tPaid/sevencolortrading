@@ -18,7 +18,7 @@ export function V2Trust() {
           </h2>
           <p className="mt-4 text-muted sm:text-lg">
             {company.legalNameFull}. On the ground in China, with our China hub
-            in Xiamen and a Dubai / Al Ain warehouse.
+            in China and a Dubai warehouse.
           </p>
         </div>
 
@@ -42,10 +42,10 @@ export function V2Trust() {
           {company.offices.map((o) => (
             <div key={o.city} className="glass-card rounded-[1.5rem] p-5 sm:p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                {o.role}
+                {o.country}
               </p>
               <p className="mt-2 font-display text-xl font-semibold text-ink">
-                {o.city}, {o.country}
+                {o.label}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted">{o.address}</p>
               <p className="mt-3 font-mono text-xs text-muted">License {formatOfficeLicense(o)}</p>
@@ -53,7 +53,7 @@ export function V2Trust() {
           ))}
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4">
           {company.locations.map((loc) => (
             <a
               key={loc.phone}

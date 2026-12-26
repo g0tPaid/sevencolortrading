@@ -48,7 +48,7 @@ export default function ContactPage() {
           </div>
           {company.offices.map((o) => (
             <div key={o.city} className="glass-card rounded-[1.5rem] p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{o.city}</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{o.label}</p>
               <p className="mt-3 text-sm leading-relaxed text-muted">{o.address}</p>
               <p className="mt-2 font-mono text-xs text-muted">License {formatOfficeLicense(o)}</p>
             </div>

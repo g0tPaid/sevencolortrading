@@ -28,7 +28,7 @@ export const caseStudiesIntro = {
   eyebrow: "Case studies",
   title: "How the desk actually runs",
   description:
-    "Three anonymized programs: factory sourcing across China, own-warehouse 3PL from our Xiamen warehouse and Dubai, and a hosted Visit China trip with QC. Figures are conservative ranges from example engagements, not published client KPIs.",
+    "Three anonymized programs: factory sourcing across China, own-warehouse 3PL from our China warehouse and Dubai, and a hosted Visit China trip with QC. Figures are conservative ranges from example engagements, not published client KPIs.",
   exampleNote:
     "Example engagements. Ranges are typical of how the desk operates. Swap in approved client facts when they are cleared to publish.",
 } as const;
@@ -69,15 +69,15 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Counts in one inbox, QC in another, Dubai inbound in a third. They needed receive, store, pick, pack, and ship next to the factory relationship.",
     whatWeDid: [
-      "Received lots into our China hub warehouse in Xiamen, counted and photographed.",
+      "Received lots into our China warehouse, counted and photographed.",
       "Photo QC on inbound before stock sat as sellable.",
-      "Staged replenishment in the Dubai / Al Ain warehouse.",
+      "Staged replenishment in the Dubai warehouse.",
       "Released pick waves from either hub on the same manager.",
     ],
     outcome:
       "Sourcing, warehouse, and freight stayed on one operator: Seven Color Trading Co Ltd. Hold in China, forward to the UAE, or mix lanes without re-onboarding a 3PL.",
     metrics: [
-      { label: "Hubs used", value: "Xiamen + Dubai" },
+      { label: "Hubs used", value: "China + Dubai" },
       { label: "China → UAE cycle", value: "10–16 days" },
       { label: "Pick cadence", value: "Weekly waves" },
     ],

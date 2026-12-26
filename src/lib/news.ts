@@ -55,7 +55,7 @@ export const newsCopy = {
     zh: "每日中国采购新闻",
   },
   indexLead: {
-    en: "Bilingual briefs from the Xiamen desk for importers and procurement: manufacturing, supply chain, tariffs, logistics, and factory or policy trends. We cite sources. We do not invent facts.",
+    en: "Bilingual briefs from the China desk for importers and procurement: manufacturing, supply chain, tariffs, logistics, and factory or policy trends. We cite sources. We do not invent facts.",
     zh: "厦门采购台面向进口商与采购团队的中英双语简报：制造、供应链、关税、物流，以及工厂与政策动向。每篇标注来源，不编造事实。",
   },
   emptyEn:
@@ -79,7 +79,7 @@ export const newsCopy = {
     zh: "需要结合工厂一线解读这条新闻？",
   },
   ctaBody: {
-    en: "The China desk can map a cited development to your SKU, QC, and lane, from Xiamen, with Dubai 3PL when the stock needs a hub.",
+    en: "The China desk can map a cited development to your SKU, QC, and lane, from China, with Dubai 3PL when the stock needs a hub.",
     zh: "厦门采购台可以把公开新闻对应到您的 SKU、质检与物流路径；需要中转时再用迪拜仓。",
   },
 } as const;
@@ -184,7 +184,7 @@ export const seedNewsPosts: NewsPost[] = [
     sourceUrl: "https://sourcing.center/news",
     tags: ["sourcing", "procurement", "desk-note"],
     bodyEn: [
-      "Sourcing Center (Xiamen Ajmal Seven Color Trading Co Ltd) runs a China desk from Xiamen with own warehouses in Xiamen and Dubai / Al Ain. Buyers already use Knowledge, Compare, and Updates. This News hub is the SEO and AI-readable place for dated, bilingual sourcing briefs.",
+      "Sourcing Center (Xiamen Ajmal Seven Color Trading Co Ltd) runs a China desk with own warehouses in China and Dubai. Buyers already use Knowledge, Compare, and Updates. This News hub is the SEO and AI-readable place for dated, bilingual sourcing briefs.",
       "Each brief should name a public source, stay in importer language (what changed for factories, freight, tariffs, or QC), and ship in English and 中文. The desk will not publish unsourced tariff numbers or invented policy claims.",
       "Daily posts can be written to the live store (Railway volume /data/news-posts.json) through POST /api/news. The index stays empty-capable: if only this explainer exists, that is intentional until a sourced brief is published.",
     ],
@@ -393,7 +393,7 @@ export function newsIndexMetadataTitle(): string {
 }
 
 export function newsIndexMetadataDescription(): string {
-  return "Bilingual China sourcing news for importers: factories, supply chain, tariffs, logistics, and policy. Cited briefs from the Xiamen desk. English and 中文.";
+  return "Bilingual China sourcing news for importers: factories, supply chain, tariffs, logistics, and policy. Cited briefs from the China desk. English and 中文.";
 }
 
 export function newsPostMetadataTitle(post: NewsPost): string {

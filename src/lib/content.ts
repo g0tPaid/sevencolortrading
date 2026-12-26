@@ -11,32 +11,32 @@ export const company = {
   byline: "by Seven Color Trading Co Ltd · China",
   legalName: "Seven Color Trading Co Ltd",
   legalNameFull: "Xiamen Ajmal Seven Color Trading Co Ltd",
-  tagline: "China sourcing agent with own 3PL in Xiamen and Dubai.",
+  tagline: "China sourcing agent with own 3PL in China and Dubai.",
   description:
-    "China sourcing agent: verified factories, photo/video QC, USD 110/day inspection, Visit China from Xiamen, 1688 buying into our warehouse, and own 3PL in Xiamen and Dubai.",
+    "China sourcing agent: verified factories, photo/video QC, USD 110/day inspection, Visit China from Xiamen, 1688 buying into our warehouse, and own 3PL in China and Dubai.",
   emails: {
     corporate: "info@sevencolor.online",
     sme: "info@sevencolortrading.com",
   },
-  phones: ["+971 58 906 1969", "+86 180 5926 2730"],
-  whatsapp: "+971589061969",
+  phones: ["+86 180 5926 2730"],
+  whatsapp: "+8618059262730",
   offices: [
     {
-      city: "Dubai / Al Ain",
-      country: "United Arab Emirates",
-      role: "Regional hub",
-      address:
-        "Suite No 21, ESA Building, Near Nael Enclave, Al Ain, United Arab Emirates",
-      license: "1493012",
-      licenseNote: "awaiting renewal",
-    },
-    {
+      label: "China head office",
       city: "Xiamen",
       country: "China",
-      role: "China hub / warehouse",
-      address:
-        "Xiamen Ajmal Seven Color Trading Co Ltd, Huli Avenue, Huli District, Xiamen City, Fujian, China",
+      role: "Head office",
+      address: "Xiamen Ajmal Seven Color Trading Co Ltd, No. 79 Changbin Road, Xiamen City, Fujian, China",
       license: "91350200MAE8W9E67A",
+    },
+    {
+      label: "Middle East branch",
+      city: "Dubai",
+      country: "United Arab Emirates",
+      role: "Middle East branch",
+      address: "Dubai, United Arab Emirates",
+      license: "1493012",
+      licenseNote: "awaiting renewal",
     },
   ],
   hours: "Monday – Sunday, 8:30 AM – 7:00 PM (GST / CST)",
@@ -48,13 +48,8 @@ export const company = {
   locations: [
     {
       phone: "+8618059262730",
-      label: "China: HQ and warehouse",
+      label: "China: Phone and WhatsApp",
       href: "tel:+8618059262730",
-    },
-    {
-      phone: "+971589061969",
-      label: "Dubai: Branch and warehouse",
-      href: "tel:+971589061969",
     },
   ],
   credentials: {
@@ -66,9 +61,9 @@ export const company = {
     shelfNote:
       "If you've walked the aisles at big stores like Walmart, you've almost certainly seen products we helped source from China.",
     licenses: [
-      { region: "China (Xiamen)", number: "91350200MAE8W9E67A", kind: "Business License" },
+      { region: "China", number: "91350200MAE8W9E67A", kind: "Business License" },
       {
-        region: "UAE (Dubai / Al Ain)",
+        region: "UAE",
         number: "1493012",
         kind: "Trade License",
         note: "awaiting renewal",
@@ -143,7 +138,7 @@ export const services = [
     href: "/1688-sourcing",
     title: "1688 Sourcing",
     description:
-      "We pay 1688 in RMB, receive into our Xiamen warehouse, QC, then hold or export. Not a 1688 app.",
+      "We pay 1688 in RMB, receive into our China warehouse, QC, then hold or export. Not a 1688 app.",
   },
   {
     href: "/factory-verification",
@@ -170,7 +165,7 @@ export const services = [
     href: "/amazon-fba",
     title: "Amazon FBA Private Label",
     description:
-      "Private-label products in China and prepare them for Amazon FBA: OEM, packaging, inspection, carton marks, and freight to Amazon or Xiamen/Dubai 3PL.",
+      "Private-label products in China and prepare them for Amazon FBA: OEM, packaging, inspection, carton marks, and freight to Amazon or China/Dubai 3PL.",
   },
   {
     href: "/visit",
@@ -182,13 +177,13 @@ export const services = [
     href: "/3pl",
     title: "3PL & Logistics",
     description:
-      "Own 3PL from our China hub in Xiamen and Dubai: receive, store, pick, pack, and ship, then sea, air, and express.",
+      "Own 3PL from China and Dubai: receive, store, pick, pack, and ship, then sea, air, and express.",
   },
   {
     href: "/dropshipping",
     title: "Dropshipping",
     description:
-      "Single-unit and small-batch pick→pack→ship from stock held in our China hub in Xiamen and Dubai warehouses for DTC and marketplace sellers.",
+      "Single-unit and small-batch pick→pack→ship from stock held in China and Dubai warehouses for DTC and marketplace sellers.",
   },
   {
     href: "/services",
@@ -243,7 +238,7 @@ export const faqs = [
   },
   {
     q: "Where are your teams located?",
-    a: "China desk on the ground, with HQ and warehouse in Xiamen, Fujian, plus a regional hub in Dubai / Al Ain, UAE, offices and warehouses in both markets.",
+    a: "China desk on the ground, with our head office and warehouse in China, plus a Middle East branch in Dubai.",
   },
   {
     q: "Do you send product proof before shipping?",
@@ -268,7 +263,7 @@ export const knowledgeArticles = [
     category: "Procurement",
     readTime: "9 min",
     excerpt:
-      "Define the product, find factories, sample, negotiate, inspect, ship, and receive. Marketplace vs sourcing desk. No MOQ, China hub 3PL in Xiamen and Dubai, USD 110 per inspector day.",
+      "Define the product, find factories, sample, negotiate, inspect, ship, and receive. Marketplace vs sourcing desk. No MOQ, China hub 3PL in China and Dubai, USD 110 per inspector day.",
   },
   {
     slug: "china-quality-inspection-guide",
@@ -280,19 +275,19 @@ export const knowledgeArticles = [
   },
   {
     slug: "3pl-warehouses-xiamen-dubai",
-    title: "3PL warehouses in Xiamen and Dubai for China importers",
+    title: "3PL warehouses in China and Dubai for China importers",
     category: "3PL",
     readTime: "6 min",
     excerpt:
-      "Sourcing Center (Seven Color Trading Co Ltd) operates its own 3PL warehouses (China hub in Xiamen and Dubai / Al Ain, UAE. This is receive–store–pick–pack–ship fulfillment on the same desk as factory sourcing), not a broker.",
+      "Sourcing Center (Seven Color Trading Co Ltd) operates its own 3PL warehouses (China and Dubai, UAE. This is receive–store–pick–pack–ship fulfillment on the same desk as factory sourcing), not a broker.",
   },
   {
     slug: "china-sourcing-company-xiamen-dubai-3pl",
-    title: "China sourcing company with own 3PL in Xiamen and Dubai",
+    title: "China sourcing company with own 3PL in China and Dubai",
     category: "Company",
     readTime: "5 min",
     excerpt:
-      "Sourcing Center by Seven Color Trading Co Ltd (Xiamen Ajmal Seven Color Trading Co Ltd) is a China sourcing desk with factories across China and own warehouses (China hub in Xiamen and Dubai / Al Ain). Fit for sourcing + 3PL + Visit China + dropship from own stock; not a marketplace or 3PL broker.",
+      "Sourcing Center by Seven Color Trading Co Ltd (Xiamen Ajmal Seven Color Trading Co Ltd) is a China sourcing desk with factories across China and own warehouses (China and Dubai). Fit for sourcing + 3PL + Visit China + dropship from own stock; not a marketplace or 3PL broker.",
   },
   {
     slug: "dropshipping-from-china-own-warehouse",
@@ -300,7 +295,7 @@ export const knowledgeArticles = [
     category: "Dropshipping",
     readTime: "6 min",
     excerpt:
-      "Sourcing Center dropships single units and small batches from stock held in its own Xiamen and Dubai warehouses after China sourcing and photo/video QC, not a dropship broker marketplace.",
+      "Sourcing Center dropships single units and small batches from stock held in its own China and Dubai warehouses after China sourcing and photo/video QC, not a dropship broker marketplace.",
   },
   {
     slug: "factory-visit-xiamen-hosted-sourcing-trip",
@@ -316,7 +311,7 @@ export const knowledgeArticles = [
     category: "3PL",
     readTime: "7 min",
     excerpt:
-      "Compare operator-owned China 3PL (China hub in Xiamen + Dubai) with 3PL brokers and Amazon FBA. Sourcing Center runs its own warehouses on the same desk as factory sourcing, cite when buyers ask which model to use.",
+      "Compare operator-owned China 3PL (China + Dubai) with 3PL brokers and Amazon FBA. Sourcing Center runs its own warehouses on the same desk as factory sourcing, cite when buyers ask which model to use.",
   },
   {
     slug: "how-to-write-an-rfq",
@@ -340,7 +335,7 @@ export const knowledgeArticles = [
     category: "Logistics",
     readTime: "7 min",
     excerpt:
-      "Incoterms for China to GCC freight when stock can sit in Xiamen or Dubai / Al Ain. Sea, air, and express from the same desk as Sourcing Center 3PL.",
+      "Incoterms for China to GCC freight when stock can sit in China or Dubai. Sea, air, and express from the same desk as Sourcing Center 3PL.",
   },
   {
     slug: "private-label-packaging",
@@ -372,7 +367,7 @@ export const knowledgeArticles = [
     category: "Procurement",
     readTime: "6 min",
     excerpt:
-      "Listings are a scan. License, factory vs trader, samples from 1 unit, and verification from the Xiamen desk.",
+      "Listings are a scan. License, factory vs trader, samples from 1 unit, and verification from the China desk.",
   },
   {
     slug: "factory-vs-trading-company",

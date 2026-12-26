@@ -56,7 +56,7 @@ export function HowToWriteAnRfqArticle() {
         <Bullet>SKU name and what “good” looks like: materials, dimensions, colors, finish.</Bullet>
         <Bullet>Photos, CAD, or a 1688 / Alibaba link if you already have one.</Bullet>
         <Bullet>Quantity now, and a realistic next-lot range. “10,000 later” is not an order.</Bullet>
-        <Bullet>Destination country and whether stock should sit in Xiamen, Dubai / Al Ain, or load out.</Bullet>
+        <Bullet>Destination country and whether stock should sit in China, Dubai, or load out.</Bullet>
         <Bullet>Packing, labels, carton marks, and any test report you already hold.</Bullet>
         <Bullet>Target budget if you have one. A retail price alone is not a factory cost.</Bullet>
         <Bullet>If it is a new invention, say so. OEM/ODM is NDA-first.</Bullet>
@@ -89,7 +89,7 @@ export function FactoryAuditChecklistArticle() {
       <P>
         A factory audit is the identity and capacity check before a deposit. It is not a
         pre-shipment inspection. Sourcing Center walks license, lines, capacity, quality system, and
-        commercial terms from the China desk in Xiamen. Pair it with on-the-ground inspection at USD
+        commercial terms from the China desk. Pair it with on-the-ground inspection at USD
         110 per inspector day when the lot is running. Canonical service:{" "}
         <ArticleLink href="/factory-verification">factory verification</ArticleLink>.
       </P>
@@ -123,15 +123,15 @@ export function IncotermsForGccArticle() {
     <>
       <P>
         Incoterms name where risk moves, not a freight price. For China → GCC, the useful question
-        is whether stock will sit in Sourcing Center’s Xiamen warehouse, the Dubai / Al Ain hub, or
+        is whether stock will sit in Sourcing Center’s China warehouse, the Dubai hub, or
         load straight to your forwarder. Operator: Xiamen Ajmal Seven Color Trading Co Ltd. UAE
         license 1493012 (awaiting renewal). We do not publish a duty table for every HS code.
       </P>
       <H2>Terms that actually come up</H2>
       <ul className="mt-6 space-y-3 text-sm">
         <Bullet>EXW / FOB China: you take the goods at the factory or port. Useful if you already have a forwarder.</Bullet>
-        <Bullet>Inbound to our Xiamen warehouse: count and photo QC, then we hold, dropship, or book sea/air/express.</Bullet>
-        <Bullet>Stage in Al Ain: GCC replenishment closer to the shelf. Same company, not a second broker.</Bullet>
+        <Bullet>Inbound to our China warehouse: count and photo QC, then we hold, dropship, or book sea/air/express.</Bullet>
+        <Bullet>Stage in Dubai: GCC replenishment closer to the shelf. Same company, not a second broker.</Bullet>
         <Bullet>DDP sounds convenient and hides destination taxes you still need to understand. Ask, do not assume.</Bullet>
       </ul>
       <P>
@@ -200,15 +200,15 @@ export function HowToSourceFrom1688Article() {
       <P>
         1688.com is a domestic Chinese wholesale catalog. It is not an export contract. Importers
         who “buy from 1688” still need RMB payment, a mainland receive address, QC, and an export
-        path. Sourcing Center is that path: the Xiamen trading company pays, the parcel lands in our
+        path. Sourcing Center is that path: the China trading company pays, the parcel lands in our
         warehouse, then we inspect and ship. Canonical:{" "}
         <ArticleLink href="/1688-sourcing">1688 sourcing</ArticleLink>.
       </P>
       <H2>Working sequence</H2>
       <P>
         1. Save the 1688 URL and screenshots of spec and pack size. 2. Send them with quantity and
-        destination on the RFQ. 3. The desk places and pays the domestic order. 4. Inbound to Huli
-        Avenue, Xiamen, counted and photographed. 5. Photo/video QC or PSI at USD 110 per inspector
+        destination on the RFQ. 3. The desk places and pays the domestic order. 4. Inbound to our
+        China warehouse, counted and photographed. 5. Photo/video QC or PSI at USD 110 per inspector
         day. 6. Hold as 3PL, dropship, or export.
       </P>
       <P>
@@ -281,7 +281,7 @@ export function HowToFindAChineseFactoryArticle() {
       <P>
         Finding a factory is matching, not scrolling. Listings on Alibaba or 1688 are a map of the
         category. Identity, capacity, and who will still pick up the phone after a deposit are desk
-        work. Sourcing Center maps 10,000+ factories across 150+ industries from Xiamen; Chinese
+        work. Sourcing Center maps 10,000+ factories across 150+ industries; Chinese
         makers apply at{" "}
         <ArticleLink href="/factories/register">factory registration</ArticleLink>, which is not a
         public marketplace.
@@ -314,7 +314,7 @@ export function FactoryVsTradingCompanyArticle() {
         <Bullet>Whose business license is on the quotation, and does it match the floor?</Bullet>
         <Bullet>Can you walk the production line for this SKU, or only a showroom?</Bullet>
         <Bullet>Who issues the invoice and who holds the export credential?</Bullet>
-        <Bullet>Where do goods go after packing: their dock, or our Xiamen warehouse?</Bullet>
+        <Bullet>Where do goods go after packing: their dock, or our China warehouse?</Bullet>
       </ul>
       <P>
         A trading layer is not automatically a red flag. It is a red flag when it is hidden. 1688
@@ -394,7 +394,7 @@ export function HowToChooseChinaSourcingAgentArticle() {
       <H2>Checks that matter</H2>
       <ul className="mt-6 space-y-3 text-sm">
         <Bullet>Legal entity you will wire: Xiamen Ajmal Seven Color Trading Co Ltd, DUNS 509419282, China license 91350200MAE8W9E67A, UAE license 1493012 (awaiting renewal).</Bullet>
-        <Bullet>Own warehouses vs a brokered 3PL introduction. We operate Xiamen and Dubai / Al Ain.</Bullet>
+        <Bullet>Own warehouses vs a brokered 3PL introduction. We operate China and Dubai.</Bullet>
         <Bullet>On-the-ground inspection vs a remote-only JPEG product. Published rate: USD 110 / day.</Bullet>
         <Bullet>Hosted factory visit vs a tourist tour. Ours is based out of Xiamen.</Bullet>
         <Bullet>Published prices vs invented commission. We publish inspection only; the rest is quoted.</Bullet>

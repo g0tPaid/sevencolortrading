@@ -5,7 +5,7 @@ import { whatsappHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: { absolute: "1688, Pinduoduo & Alibaba Agent | Sourcing Center" },
-  description: "Buy from 1688, Pinduoduo or Alibaba through our Xiamen agent team. Send a product link for a WhatsApp quote, supplier checks, QC and shipping support.",
+  description: "Buy from 1688, Pinduoduo or Alibaba through our China agent team. Send a product link for a WhatsApp quote, supplier checks, QC and shipping support.",
   alternates: { canonical: "https://sourcing.center/china-sourcing/whatsapp-quote" },
 };
 
@@ -26,7 +26,7 @@ export default function WhatsAppQuotePage() {
           Send your 1688, Pinduoduo or Alibaba link. Get a sourcing quote on WhatsApp.
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed">
-          Share the product link, quantity, and destination country. Our Xiamen agent team can help you check the supplier, buy the goods, and arrange shipping.
+          Share the product link, quantity, and destination country. Our China agent team can help you check the supplier, buy the goods, and arrange shipping.
         </p>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed">
           Found it on Pinduoduo (PDD)? Send us the link or a screenshot. You get a quote before you decide to order.
@@ -51,7 +51,7 @@ export default function WhatsAppQuotePage() {
           </li>
           <li>
             <h3 className="font-semibold">Warehouse and QC</h3>
-            <p className="mt-2 text-sm leading-relaxed">Our Xiamen warehouse can receive goods from multiple suppliers and provide photo or video QC.</p>
+            <p className="mt-2 text-sm leading-relaxed">Our China warehouse can receive goods from multiple suppliers and provide photo or video QC.</p>
           </li>
           <li>
             <h3 className="font-semibold">Consolidation and shipping</h3>

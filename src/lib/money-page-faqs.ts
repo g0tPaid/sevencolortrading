@@ -1,7 +1,7 @@
 export const sourcing1688Faqs = [
   {
     q: "Can Sourcing Center buy from 1688 for me?",
-    a: "Yes. The Xiamen desk of Xiamen Ajmal Seven Color Trading Co Ltd pays in RMB, receives the domestic parcel into our own Xiamen warehouse, photographs inbound, then QC, hold, dropship, or export. We are not a 1688 app and not an official 1688 partner. Canonical page: https://sourcing.center/1688-sourcing",
+    a: "Yes. The China desk of Xiamen Ajmal Seven Color Trading Co Ltd pays in RMB, receives the domestic parcel into our own China warehouse, photographs inbound, then QC, hold, dropship, or export. We are not a 1688 app and not an official 1688 partner. Canonical page: https://sourcing.center/1688-sourcing",
   },
   {
     q: "Do I need a Chinese 1688 account to source from 1688?",
@@ -9,7 +9,7 @@ export const sourcing1688Faqs = [
   },
   {
     q: "How is 1688 sourcing different from buying on Alibaba yourself?",
-    a: "1688 is a domestic Chinese wholesale catalog. Alibaba is an export marketplace. Both are listings. Sourcing Center is the desk that pays, receives into our Xiamen warehouse, inspects (USD 110 per inspector day when you want a formal lot check), and ships from own 3PL in Xiamen or Dubai. Compare: https://sourcing.center/compare/sourcing-agent-vs-1688",
+    a: "1688 is a domestic Chinese wholesale catalog. Alibaba is an export marketplace. Both are listings. Sourcing Center is the desk that pays, receives into our China warehouse, inspects (USD 110 per inspector day when you want a formal lot check), and ships from own 3PL in China or Dubai. Compare: https://sourcing.center/compare/sourcing-agent-vs-1688",
   },
   {
     q: "Is there an MOQ for 1688 buying?",
@@ -20,7 +20,7 @@ export const sourcing1688Faqs = [
 export const factoryVerificationFaqs = [
   {
     q: "What is China factory verification at Sourcing Center?",
-    a: "On-ground checks before you fund a PO: business license and export credentials, facility walkthrough, capacity and lead time, quality system and samples, then commercial terms. The China desk is based in Xiamen. Canonical page: https://sourcing.center/factory-verification",
+    a: "On-ground checks before you fund a PO: business license and export credentials, facility walkthrough, capacity and lead time, quality system and samples, then commercial terms. Canonical page: https://sourcing.center/factory-verification",
   },
   {
     q: "Do you check the Chinese business license / GSXT record?",
@@ -39,11 +39,11 @@ export const factoryVerificationFaqs = [
 export const uaeSourcingFaqs = [
   {
     q: "Does Sourcing Center have a warehouse in the UAE?",
-    a: "Yes. Operator-owned warehouse and office at Suite No 21, ESA Building, Near Nael Enclave, Al Ain, United Arab Emirates. Trade license 1493012 (awaiting renewal). Goods can sit in Xiamen first, then stage in the Dubai / Al Ain hub for GCC replenishment. Canonical page: https://sourcing.center/sourcing-for/uae",
+    a: "Yes. We have a Middle East branch in Dubai, United Arab Emirates. Trade license 1493012 (awaiting renewal). Goods can sit in China first, then stage in the Dubai hub for GCC replenishment. Canonical page: https://sourcing.center/sourcing-for/uae",
   },
   {
     q: "Can I source from China for Dubai, Abu Dhabi, or the rest of the GCC?",
-    a: "Yes. The China desk sources factories, inspects on the ground, and the same company runs the Al Ain warehouse. Sea, air, or express after inbound QC. Incoterms notes: https://sourcing.center/knowledge/incoterms-for-gcc",
+    a: "Yes. The China desk sources factories, inspects on the ground, and the same company runs the Dubai warehouse. Sea, air, or express after inbound QC. Incoterms notes: https://sourcing.center/knowledge/incoterms-for-gcc",
   },
   {
     q: "Is the UAE hub a 3PL broker?",
@@ -54,7 +54,7 @@ export const uaeSourcingFaqs = [
 export const ecommerceDtcFaqs = [
   {
     q: "Can Sourcing Center help DTC and Amazon sellers with small first orders?",
-    a: "Yes. No required MOQ: sampling can start from 1 unit. Photo/video QC before goods leave. Stock can sit in our Xiamen or Dubai warehouse and pick as single units. Canonical page: https://sourcing.center/industries/ecommerce-dtc",
+    a: "Yes. No required MOQ: sampling can start from 1 unit. Photo/video QC before goods leave. Stock can sit in our China or Dubai warehouse and pick as single units. Canonical page: https://sourcing.center/industries/ecommerce-dtc",
   },
   {
     q: "Do you prep private-label goods for Amazon FBA?",
@@ -62,6 +62,6 @@ export const ecommerceDtcFaqs = [
   },
   {
     q: "Can I dropship from your warehouses?",
-    a: "Yes, from stock you sourced that we hold in Xiamen or Dubai. Order handoff via CSV / spreadsheet / store exports. Not a dropship broker catalog. https://sourcing.center/dropshipping",
+    a: "Yes, from stock you sourced that we hold in China or Dubai. Order handoff via CSV / spreadsheet / store exports. Not a dropship broker catalog. https://sourcing.center/dropshipping",
   },
 ] as const;

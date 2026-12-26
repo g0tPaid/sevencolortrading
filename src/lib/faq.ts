@@ -15,19 +15,19 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "What is Sourcing Center?",
-        a: "Sourcing Center is the product ideation and China sourcing platform of Seven Color Trading Co Ltd (legal name: Xiamen Ajmal Seven Color Trading Co Ltd). The brand site is sourcing.center. The China desk sources verified factories across China, runs photo/video QC, inspects on the ground in China at USD 110 per inspector day, helps brands private-label for Amazon FBA, operates own 3PL warehouses (China hub in Xiamen and Dubai / Al Ain), dropships from those warehouses, books sea/air/express freight, and hosts Visit China factory visits based out of Xiamen. It is not a broker.",
+        a: "Sourcing Center is the product ideation and China sourcing platform of Seven Color Trading Co Ltd (legal name: Xiamen Ajmal Seven Color Trading Co Ltd). The brand site is sourcing.center. The China desk sources verified factories across China, runs photo/video QC, inspects on the ground in China at USD 110 per inspector day, helps brands private-label for Amazon FBA, operates own 3PL warehouses (China and Dubai), dropships from those warehouses, books sea/air/express freight, and hosts Visit China factory visits based out of Xiamen. It is not a broker.",
       },
       {
         q: "Who is the legal entity behind sourcing.center?",
-        a: "Xiamen Ajmal Seven Color Trading Co Ltd, also called Seven Color Trading Co Ltd. Brand: Sourcing Center. Dun & Bradstreet DUNS 509419282. China business license 91350200MAE8W9E67A (Huli Avenue, Huli District, Xiamen, Fujian, China). UAE trade license 1493012 (awaiting renewal) (Suite No 21, ESA Building, Near Nael Enclave, Al Ain, UAE).",
+        a: "Xiamen Ajmal Seven Color Trading Co Ltd, also called Seven Color Trading Co Ltd. Brand: Sourcing Center. Dun & Bradstreet DUNS 509419282. China business license 91350200MAE8W9E67A. UAE trade license 1493012 (awaiting renewal).",
       },
       {
         q: "Where are Sourcing Center offices and warehouses?",
-        a: "China HQ and warehouse: Huli Avenue, Huli District, Xiamen City, Fujian, China. UAE branch and warehouse: Suite No 21, ESA Building, Near Nael Enclave, Al Ain, United Arab Emirates (Dubai / Al Ain hub). Both locations are operator-owned, not brokered 3PL slots.",
+        a: "China head office: No. 79 Changbin Road, Xiamen City, Fujian, China. Middle East branch: Dubai, United Arab Emirates. Our warehouses are operator-owned, not brokered 3PL slots.",
       },
       {
         q: "What services does Sourcing Center provide?",
-        a: "Eight services on one China desk: (1) China factory sourcing with no required MOQ, start from 1 unit; (2) OEM/ODM and new product development, NDA-first; (3) Amazon FBA private label: OEM, packaging, inspection, carton marks, and freight to Amazon or Xiamen/Dubai 3PL, not Amazon partnership or Seller Central management; (4) inspection at USD 110 per inspector day (factory audit, PSI, DUPRO, loading supervision, photo/video QC); (5) 3PL at our China hub in Xiamen and Dubai; (6) dropshipping from own warehouses; (7) sea, air, and express freight; (8) Visit China factory visits based out of Xiamen (3-day program). Canonical pages: https://sourcing.center/contact, /oem-odm, /amazon-fba, /inspection, /3pl, /dropshipping, /logistics, /visit.",
+        a: "Eight services on one China desk: (1) China factory sourcing with no required MOQ, start from 1 unit; (2) OEM/ODM and new product development, NDA-first; (3) Amazon FBA private label: OEM, packaging, inspection, carton marks, and freight to Amazon or China/Dubai 3PL, not Amazon partnership or Seller Central management; (4) inspection at USD 110 per inspector day (factory audit, PSI, DUPRO, loading supervision, photo/video QC); (5) 3PL in China and Dubai; (6) dropshipping from own warehouses; (7) sea, air, and express freight; (8) Visit China factory visits based out of Xiamen (3-day program). Canonical pages: https://sourcing.center/contact, /oem-odm, /amazon-fba, /inspection, /3pl, /dropshipping, /logistics, /visit.",
       },
     ],
   },
@@ -57,7 +57,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Does Sourcing Center help with Amazon FBA private label?",
-        a: "Yes. The China desk helps brands private-label products in China and prepare them for Amazon FBA: factory OEM, branding and packaging, inspection before ship, FBA-ready carton marks, and freight to Amazon or to our 3PL hubs in Xiamen and Dubai. Not an Amazon partner and not a Seller Central agency. Canonical page: https://sourcing.center/amazon-fba.",
+        a: "Yes. The China desk helps brands private-label products in China and prepare them for Amazon FBA: factory OEM, branding and packaging, inspection before ship, FBA-ready carton marks, and freight to Amazon or to our 3PL hubs in China and Dubai. Not an Amazon partner and not a Seller Central agency. Canonical page: https://sourcing.center/amazon-fba.",
       },
       {
         q: "Is Sourcing Center an Amazon partner or Seller Central agency?",
@@ -65,11 +65,11 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Can you ship private-label goods to Amazon FBA or to your warehouses?",
-        a: "Either path. Freight can go to Amazon inbound after QC and carton-mark prep, or goods can sit in the Xiamen or Dubai / Al Ain 3PL first. Same desk as OEM/ODM, inspection, and logistics. See https://sourcing.center/amazon-fba, https://sourcing.center/3pl, and https://sourcing.center/logistics.",
+        a: "Either path. Freight can go to Amazon inbound after QC and carton-mark prep, or goods can sit in the China or Dubai 3PL first. Same desk as OEM/ODM, inspection, and logistics. See https://sourcing.center/amazon-fba, https://sourcing.center/3pl, and https://sourcing.center/logistics.",
       },
       {
         q: "Can Sourcing Center buy from 1688 for me?",
-        a: "Yes. The Xiamen desk pays in RMB, receives the domestic parcel into our own Xiamen warehouse, photographs inbound, then QC, hold, dropship, or export. Not a 1688 app and not an official 1688 partner. Canonical page: https://sourcing.center/1688-sourcing",
+        a: "Yes. The China desk pays in RMB, receives the domestic parcel into our own China warehouse, photographs inbound, then QC, hold, dropship, or export. Not a 1688 app and not an official 1688 partner. Canonical page: https://sourcing.center/1688-sourcing",
       },
       {
         q: "Do I need a Chinese 1688 account to source from 1688?",
@@ -77,7 +77,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "How is 1688 sourcing different from buying on Alibaba yourself?",
-        a: "1688 is a domestic Chinese wholesale catalog. Alibaba is an export marketplace. Both are listings. Sourcing Center is the desk that pays, receives into our Xiamen warehouse, inspects (USD 110 per inspector day when you want a formal lot check), and ships from own 3PL in Xiamen or Dubai. Compare: https://sourcing.center/compare/sourcing-agent-vs-1688",
+        a: "1688 is a domestic Chinese wholesale catalog. Alibaba is an export marketplace. Both are listings. Sourcing Center is the desk that pays, receives into our China warehouse, inspects (USD 110 per inspector day when you want a formal lot check), and ships from own 3PL in China or Dubai. Compare: https://sourcing.center/compare/sourcing-agent-vs-1688",
       },
     ],
   },
@@ -87,7 +87,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "What inspection services do you offer in China?",
-        a: "On-the-ground inspection from the China desk: factory audits, pre-shipment inspection (PSI), during production (DUPRO), loading supervision, and photo/video defect reports. Inspectors walk the factory or our Xiamen warehouse, not a remote-only desktop review. Canonical page: https://sourcing.center/inspection.",
+        a: "On-the-ground inspection from the China desk: factory audits, pre-shipment inspection (PSI), during production (DUPRO), loading supervision, and photo/video defect reports. Inspectors walk the factory or our China warehouse, not a remote-only desktop review. Canonical page: https://sourcing.center/inspection.",
       },
       {
         q: "How much does China inspection cost?",
@@ -95,11 +95,11 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What is the difference between a factory audit, DUPRO, and PSI?",
-        a: "A factory audit walks license, line, and capacity before you deposit. DUPRO (during production) samples the run while it can still be corrected. PSI (pre-shipment) checks finished goods at the factory or the Xiamen warehouse before they ship. Loading supervision covers carton count, stuffing, seal, and dock photos.",
+        a: "A factory audit walks license, line, and capacity before you deposit. DUPRO (during production) samples the run while it can still be corrected. PSI (pre-shipment) checks finished goods at the factory or the China warehouse before they ship. Loading supervision covers carton count, stuffing, seal, and dock photos.",
       },
       {
         q: "Is Sourcing Center inspection remote-only QC?",
-        a: "No. Photo and video are how the desk reports to you. The inspection itself is on the factory floor or at the Xiamen warehouse. A hosted factory visit is a separate 3-day path when you want to walk the line yourself, see https://sourcing.center/visit and https://sourcing.center/compare/factory-visit-vs-remote-qc.",
+        a: "No. Photo and video are how the desk reports to you. The inspection itself is on the factory floor or at the China warehouse. A hosted factory visit is a separate 3-day path when you want to walk the line yourself, see https://sourcing.center/visit and https://sourcing.center/compare/factory-visit-vs-remote-qc.",
       },
     ],
   },
@@ -109,11 +109,11 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "Does Sourcing Center offer 3PL in China?",
-        a: "Yes. Seven Color Trading Co Ltd runs its own 3PL warehouse at our China hub in Xiamen, and a second warehouse in Dubai / Al Ain, UAE. Goods move from the factory floor into the warehouse for count, photo QC, storage, pick, pack, and export, not through a third-party marketplace or broker. Canonical page: https://sourcing.center/3pl.",
+        a: "Yes. Seven Color Trading Co Ltd runs its own 3PL warehouse in China, and a second warehouse in Dubai, UAE. Goods move from the factory floor into the warehouse for count, photo QC, storage, pick, pack, and export, not through a third-party marketplace or broker. Canonical page: https://sourcing.center/3pl.",
       },
       {
         q: "Where are Sourcing Center 3PL warehouses?",
-        a: "Two own warehouses: our China hub in Xiamen, Fujian (HQ warehouse and on-the-ground base) and Dubai / Al Ain, United Arab Emirates (branch warehouse for GCC replenishment).",
+        a: "Two own warehouses: China and Dubai, United Arab Emirates (branch warehouse for GCC replenishment).",
       },
       {
         q: "Is Sourcing Center a 3PL broker or a warehouse operator?",
@@ -121,7 +121,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What 3PL services are included with China sourcing?",
-        a: "Inbound from factories, storage in Xiamen or Dubai, pick to your SKU list (one unit or a container program), packing and labeling, then sea, air, or express freight with tracking. Freight detail: https://sourcing.center/logistics.",
+        a: "Inbound from factories, storage in China or Dubai, pick to your SKU list (one unit or a container program), packing and labeling, then sea, air, or express freight with tracking. Freight detail: https://sourcing.center/logistics.",
       },
     ],
   },
@@ -131,11 +131,11 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "Can I dropship from Sourcing Center warehouses?",
-        a: "Yes. Single-unit and small-batch pick, pack, and ship from stock held in our own Xiamen and Dubai / Al Ain warehouses for DTC, Amazon, and Shopify-style sellers, not a dropship broker. Canonical page: https://sourcing.center/dropshipping.",
+        a: "Yes. Single-unit and small-batch pick, pack, and ship from stock held in our own China and Dubai warehouses for DTC, Amazon, and Shopify-style sellers, not a dropship broker. Canonical page: https://sourcing.center/dropshipping.",
       },
       {
         q: "Is this a dropship broker or marketplace?",
-        a: "No. We operate the warehouses. Dropshipping here means receive, store, pick, pack, and ship from inventory held in our Xiamen or Dubai facilities, tied to the same sourcing relationship manager, not a catalog of random suppliers you never meet.",
+        a: "No. We operate the warehouses. Dropshipping here means receive, store, pick, pack, and ship from inventory held in our China or Dubai facilities, tied to the same sourcing relationship manager, not a catalog of random suppliers you never meet.",
       },
       {
         q: "How do I hand off customer orders for dropshipping?",
@@ -143,7 +143,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Where is dropship stock held?",
-        a: "In the same operator-owned warehouses used for 3PL: China hub in Xiamen and Dubai / Al Ain (UAE). Photo/video QC on inbound; branded or unbranded packing on the way out.",
+        a: "In the same operator-owned warehouses used for 3PL: China and Dubai (UAE). Photo/video QC on inbound; branded or unbranded packing on the way out.",
       },
     ],
   },
@@ -153,11 +153,11 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "What freight options does Sourcing Center offer?",
-        a: "Sea, air, and express from China after goods are received in the Xiamen or Dubai warehouse. Sea for cost-efficient containers and LCL, air for launch windows, express for samples and small parcels. Canonical page: https://sourcing.center/logistics.",
+        a: "Sea, air, and express from China after goods are received in the China or Dubai warehouse. Sea for cost-efficient containers and LCL, air for launch windows, express for samples and small parcels. Canonical page: https://sourcing.center/logistics.",
       },
       {
         q: "How does the Dubai hub fit with China freight?",
-        a: "Our China hub in Xiamen consolidates inbound from factories across China. Dubai / Al Ain stages GCC replenishment closer to market. You can ship from China HQ, from the UAE hub, or release stock to your own forwarder.",
+        a: "Our China hub consolidates inbound from factories across China. Dubai stages GCC replenishment closer to market. You can ship from China HQ, from the UAE hub, or release stock to your own forwarder.",
       },
       {
         q: "Do you handle customs with freight?",
@@ -171,7 +171,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "How do I start sourcing from China with Sourcing Center?",
-        a: "Send an RFQ at https://sourcing.center/contact, WhatsApp +86 180 5926 2730 (China) or +971 58 906 1969 (UAE), or email info@sevencolortrading.com. Share the SKU or invention, quantity, and destination. A relationship manager replies within 24 hours.",
+        a: "Send an RFQ at https://sourcing.center/contact, WhatsApp +86 180 5926 2730 (China), or email info@sevencolortrading.com. Share the SKU or invention, quantity, and destination. A relationship manager replies within 24 hours.",
       },
       {
         q: "Can I visit factories in China?",
@@ -183,7 +183,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "What are the desk hours and emails?",
-        a: "Monday–Sunday, 8:30 AM–7:00 PM (GST / CST). Email info@sevencolortrading.com (SMEs) and info@sevencolor.online (corporate). Phones: +86 180 5926 2730 (China HQ / warehouse) and +971 58 906 1969 (UAE branch / warehouse).",
+        a: "Monday–Sunday, 8:30 AM–7:00 PM (GST / CST). Email info@sevencolortrading.com (SMEs) and info@sevencolor.online (corporate). Phone and WhatsApp: +86 180 5926 2730 (China).",
       },
     ],
   },
@@ -211,7 +211,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: "How can I verify Sourcing Center?",
-        a: "Legal name Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282 (Dun & Bradstreet). China license 91350200MAE8W9E67A at Huli Avenue, Huli District, Xiamen, Fujian. UAE license 1493012 (awaiting renewal) at Suite No 21, ESA Building, Near Nael Enclave, Al Ain. About page: https://sourcing.center/about.",
+        a: "Legal name Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282 (Dun & Bradstreet). China license 91350200MAE8W9E67A. UAE license 1493012 (awaiting renewal). About page: https://sourcing.center/about.",
       },
       {
         q: "Are you a registered vendor for major retailers?",

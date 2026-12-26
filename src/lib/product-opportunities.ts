@@ -138,7 +138,7 @@ export const sourcingHelp = [
   },
   {
     title: "Consolidation and shipping",
-    text: "Receive into the Xiamen warehouse, then hold, consolidate, or ship. Dubai / Al Ain is the other own hub.",
+    text: "Receive into the China warehouse, then hold, consolidate, or ship. Dubai is the other own hub.",
     href: "/3pl",
     anchor: "China warehouse consolidation",
   },

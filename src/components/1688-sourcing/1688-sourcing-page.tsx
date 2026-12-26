@@ -20,12 +20,12 @@ const steps = [
     text: "Xiamen Ajmal Seven Color Trading Co Ltd places and pays the domestic order. Mainland payment, address, and language sit with the trading company, not with you.",
   },
   {
-    title: "Parcel into our Xiamen warehouse",
-    text: "The factory or 1688 seller ships domestically to our own warehouse on Huli Avenue, Huli District, Xiamen. We count and photograph inbound. This is not a brokered slot.",
+    title: "Parcel into our China warehouse",
+    text: "The factory or 1688 seller ships domestically to our own warehouse in China. We count and photograph inbound. This is not a brokered slot.",
   },
   {
     title: "QC, then hold or export",
-    text: "Photo/video QC on inbound. Formal PSI, DUPRO, or loading at USD 110 per inspector day when you want a lot check. Then 3PL hold, dropship, or sea/air/express from Xiamen or Dubai.",
+    text: "Photo/video QC on inbound. Formal PSI, DUPRO, or loading at USD 110 per inspector day when you want a lot check. Then 3PL hold, dropship, or sea/air/express from China or Dubai.",
   },
 ];
 
@@ -41,9 +41,9 @@ const vsSelf = [
   {
     title: "Sourcing Center desk",
     points: [
-      "China trading company pays RMB and receives into our Xiamen warehouse.",
+      "China trading company pays RMB and receives into our China warehouse.",
       "License and factory vs trader checks before a deposit when the SKU is new.",
-      "Same desk for inspection, own 3PL in Xiamen and Dubai / Al Ain, and Visit China.",
+      "Same desk for inspection, own 3PL in China and Dubai, and Visit China.",
     ],
   },
 ];
@@ -61,14 +61,14 @@ export function Sourcing1688Page() {
       <WhatsAppPrefill message={whatsappPresets.sourcing1688} />
       <PageHero
         eyebrow="1688 sourcing agent"
-        title="We buy from 1688 in China, QC in Xiamen, then export"
-        description="1688 is a domestic wholesale catalog. Sourcing Center is the on-ground desk: RMB payment, inbound to our own Xiamen warehouse, photo/video QC, then 3PL or freight. Not a 1688 app and not an official 1688 partner."
+        title="We buy from 1688 in China, QC in China, then export"
+        description="1688 is a domestic wholesale catalog. Sourcing Center is the on-ground desk: RMB payment, inbound to our own China warehouse, photo/video QC, then 3PL or freight. Not a 1688 app and not an official 1688 partner."
       />
       <Container className="py-16">
         <ProofChips className="justify-start" />
         <Link href="/1688" className="mt-6 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">Explore the 1688 marketplace →</Link>
         <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted" data-seo-answer>
-          Send a 1688 link, a Taobao-style wholesale SKU, or a photo. The Xiamen desk of Xiamen Ajmal
+          Send a 1688 link, a Taobao-style wholesale SKU, or a photo. The China desk of Xiamen Ajmal
           Seven Color Trading Co Ltd (DUNS 509419282) pays in RMB, takes the domestic
           parcel into our warehouse, and only then talks export. That is how importers use 1688
           without a Chinese account. It is not a public storefront of every 1688 listing.

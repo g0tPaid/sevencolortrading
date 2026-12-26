@@ -36,7 +36,7 @@ export default function InspectionPage() {
         <p className="mt-4 max-w-2xl text-ink-soft sm:text-lg" data-seo-answer>
           {inspection.description} AQL sampling is used when you specify a plan in the brief; this
           page does not invent a default AQL. Photo/video is the report; the inspector is on the
-          factory floor or at the Xiamen warehouse.
+          factory floor or at the China warehouse.
         </p>
         <aside className="glass-panel mt-8 max-w-xl rounded-[1.75rem] px-6 py-6 text-ink sm:px-8 sm:py-7">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Price</p>
@@ -49,7 +49,7 @@ export default function InspectionPage() {
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">{inspectionPrice.note}</p>
         </aside>
         <p className="mt-6 max-w-2xl text-sm text-ink-soft">
-          Legal entity {company.legalNameFull}. Inspectors work from the China desk, based in Xiamen, complementary
+          Legal entity {company.legalNameFull}. Inspectors work from the China desk, complementary
           to hosted factory visits, sourcing, and own-warehouse 3PL. We do not claim a third-party
           inspection accreditation on this page.
         </p>

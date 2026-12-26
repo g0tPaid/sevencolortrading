@@ -51,7 +51,7 @@ export const siteUpdates: SiteUpdate[] = [
   {
     date: "14 Aug 2026",
     iso: "2026-08-14",
-    title: "Example engagement: China hub and Dubai 3PL on one desk",
+    title: "Example engagement: China and Dubai 3PL on one desk",
     href: "/case-studies/xiamen-dubai-3pl",
   },
   {

@@ -17,8 +17,8 @@ const websiteId = `${siteUrl}/#website`;
 const xiamenId = `${siteUrl}/#localbusiness-xiamen`;
 const alAinId = `${siteUrl}/#localbusiness-al-ain`;
 
-const xiamenOffice = company.offices[1];
-const alAinOffice = company.offices[0];
+const xiamenOffice = company.offices[0];
+const alAinOffice = company.offices[1];
 
 export const serviceCopy = {
   sourcing: {
@@ -26,7 +26,7 @@ export const serviceCopy = {
     name: "China factory sourcing (no MOQ)",
     serviceType: "Product sourcing",
     description:
-      "China factory sourcing with no required MOQ, start from 1 unit. Photo and video QC before goods ship. China desk of Xiamen Ajmal Seven Color Trading Co Ltd, with own warehouses: China hub in Xiamen and Dubai / Al Ain.",
+      "China factory sourcing with no required MOQ, start from 1 unit. Photo and video QC before goods ship. China desk of Xiamen Ajmal Seven Color Trading Co Ltd, with own warehouses: China and Dubai.",
   },
   "oem-odm": {
     path: "/oem-odm",
@@ -49,7 +49,7 @@ export const serviceCopy = {
   },
   "3pl": {
     path: "/3pl",
-    name: "China 3PL warehouse fulfillment (Xiamen and Dubai hubs)",
+    name: "China 3PL warehouse fulfillment (China and Dubai hubs)",
     serviceType: "Third-party logistics",
     description: fulfillment.description,
   },
@@ -64,7 +64,7 @@ export const serviceCopy = {
     name: "Sea, air, and express freight from China",
     serviceType: "Freight forwarding",
     description:
-      "Sea, air, and express freight from China with Dubai hub support, after goods are received in our China hub in Xiamen or Dubai / Al Ain warehouses. Consolidate in China, stage through Dubai when needed, and deliver with tracking.",
+      "Sea, air, and express freight from China with Dubai hub support, after goods are received in China or Dubai warehouses. Consolidate in China, stage through Dubai when needed, and deliver with tracking.",
   },
   visit: {
     path: "/visit",
@@ -126,9 +126,9 @@ export function organizationNode(): JsonLdNode {
     url: siteUrl,
     duns: company.credentials.dunsNumber,
     email: [company.emails.sme, company.emails.corporate],
-    telephone: ["+86 180 5926 2730", "+971 58 906 1969"],
+    telephone: ["+86 180 5926 2730"],
     description:
-      "China sourcing desk of Xiamen Ajmal Seven Color Trading Co Ltd. Source from factories across China. Own 3PL warehouses: China hub in Xiamen and Dubai / Al Ain.",
+      "China sourcing desk of Xiamen Ajmal Seven Color Trading Co Ltd. Source from factories across China. Own 3PL warehouses: China and Dubai.",
     brand: { "@type": "Brand", name: company.brand },
     identifier: [
       {
@@ -149,22 +149,15 @@ export function organizationNode(): JsonLdNode {
     ],
     address: [
       postalAddress(xiamenOffice, "Fujian", "CN"),
-      postalAddress(alAinOffice, "Abu Dhabi", "AE"),
+      postalAddress(alAinOffice, "Dubai", "AE"),
     ],
     contactPoint: [
       {
         "@type": "ContactPoint",
         telephone: "+86-180-5926-2730",
         contactType: "sales",
-        areaServed: "CN",
+        areaServed: ["CN", "AE", "US", "EU", "GCC"],
         availableLanguage: ["English", "Chinese"],
-      },
-      {
-        "@type": "ContactPoint",
-        telephone: "+971-58-906-1969",
-        contactType: "sales",
-        areaServed: "AE",
-        availableLanguage: ["English"],
       },
     ],
     knowsAbout: [
@@ -188,7 +181,7 @@ export function xiamenLocalBusinessNode(): JsonLdNode {
   return {
     "@type": ["LocalBusiness", "Warehouse"],
     "@id": xiamenId,
-    name: "Sourcing Center: China hub and warehouse in Xiamen",
+    name: "Sourcing Center: China head office",
     legalName: company.legalNameFull,
     url: siteUrl,
     parentOrganization: { "@id": orgId },
@@ -198,7 +191,7 @@ export function xiamenLocalBusinessNode(): JsonLdNode {
     address: postalAddress(xiamenOffice, "Fujian", "CN"),
     openingHoursSpecification: openingHours(),
     description:
-      "China hub and warehouse of Xiamen Ajmal Seven Color Trading Co Ltd, on-the-ground base for factory sourcing across China. Business license 91350200MAE8W9E67A. Huli Avenue, Huli District, Xiamen, Fujian, China.",
+      "China hub and warehouse of Xiamen Ajmal Seven Color Trading Co Ltd, on-the-ground base for factory sourcing across China. Business license 91350200MAE8W9E67A. No. 79 Changbin Road, Xiamen City, Fujian, China.",
   };
 }
 
@@ -206,16 +199,16 @@ export function alAinLocalBusinessNode(): JsonLdNode {
   return {
     "@type": ["LocalBusiness", "Warehouse"],
     "@id": alAinId,
-    name: "Sourcing Center: Dubai / Al Ain warehouse",
+    name: "Sourcing Center: Middle East branch, Dubai",
     legalName: company.legalNameFull,
     url: siteUrl,
     parentOrganization: { "@id": orgId },
-    telephone: "+971 58 906 1969",
+    telephone: "+86 180 5926 2730",
     email: company.emails.sme,
-    address: postalAddress(alAinOffice, "Abu Dhabi", "AE"),
+    address: postalAddress(alAinOffice, "Dubai", "AE"),
     openingHoursSpecification: openingHours(),
     description:
-      "UAE branch and warehouse of Xiamen Ajmal Seven Color Trading Co Ltd. Trade license 1493012 (awaiting renewal). Suite No 21, ESA Building, Near Nael Enclave, Al Ain, United Arab Emirates. GCC 3PL and dropship hub.",
+      "Middle East branch of Xiamen Ajmal Seven Color Trading Co Ltd in Dubai, United Arab Emirates. Trade license 1493012 (awaiting renewal). GCC 3PL and dropship hub.",
   };
 }
 

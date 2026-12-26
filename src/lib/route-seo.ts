@@ -6,7 +6,7 @@ export const pages = {
   home: routeMetadata({
     title: "China Sourcing Agent: Visit China, Own 3PL, 1688 Buying",
     description:
-      "China sourcing agent with factories, 1688 buying into our Xiamen warehouse, Visit China, own 3PL in Xiamen and Dubai. No MOQ. Inspection USD 110/day.",
+      "China sourcing agent with factories, 1688 buying into our China warehouse, Visit China, own 3PL in China and Dubai. No MOQ. Inspection USD 110/day.",
     path: "/",
   }),
   contact: routeMetadata({
@@ -34,27 +34,27 @@ export const pages = {
     path: "/inspection",
   }),
   threePl: routeMetadata({
-    title: "China 3PL: Own Warehouses in Xiamen and Dubai / Al Ain",
+    title: "China 3PL: Own Warehouses in China and Dubai",
     description:
-      "Own China 3PL from our Xiamen warehouse and Dubai / Al Ain hub, receive, store, pick, pack, and ship. Operator-owned, not a 3PL broker.",
+      "Own China 3PL from our China warehouse and Dubai hub, receive, store, pick, pack, and ship. Operator-owned, not a 3PL broker.",
     path: "/3pl",
   }),
   dropshipping: routeMetadata({
     title: "China Warehouse Dropshipping & Fulfillment",
     description:
-      "Dropship single units from own warehouses: China hub in Xiamen and Dubai / Al Ain. Photo/video QC for DTC and marketplace sellers. Not a dropship broker.",
+      "Dropship single units from own warehouses: China and Dubai. Photo/video QC for DTC and marketplace sellers. Not a dropship broker.",
     path: "/dropshipping",
   }),
   logistics: routeMetadata({
     title: "Sea, Air, and Express Freight from China via Dubai",
     description:
-      "Sea, air, and express freight from China after inbound to our Xiamen warehouse or Dubai / Al Ain hub. Customs on the same desk as sourcing and 3PL.",
+      "Sea, air, and express freight from China after inbound to our China warehouse or Dubai hub. Customs on the same desk as sourcing and 3PL.",
     path: "/logistics",
   }),
   freightForwarding: routeMetadata({
     title: "China Freight Forwarding: Sea, Air, and Rail Lanes",
     description:
-      "Freight forwarding in a China sourcing order: sea, air, and rail after inspection or the Xiamen warehouse. Book a lane to ship, or hold stock in 3PL.",
+      "Freight forwarding in a China sourcing order: sea, air, and rail after inspection or the China warehouse. Book a lane to ship, or hold stock in 3PL.",
     path: "/freight-forwarding",
   }),
   visit: routeMetadata({
@@ -72,13 +72,13 @@ export const pages = {
   about: routeMetadata({
     title: "About Sourcing Center: China Sourcing Desk",
     description:
-      "Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282. China hub warehouse in Xiamen and Dubai / Al Ain. Licenses listed.",
+      "Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282. China warehouse and Dubai. Licenses listed.",
     path: "/about",
   }),
   services: routeMetadata({
     title: "China Sourcing Services: QC, OEM, 3PL, Dropshipping",
     description:
-      "Full China sourcing desk: USD 110/day inspection, OEM/ODM, Amazon FBA private label, Visit China, own 3PL from our Xiamen warehouse and Dubai, dropshipping.",
+      "Full China sourcing desk: USD 110/day inspection, OEM/ODM, Amazon FBA private label, Visit China, own 3PL from our China warehouse and Dubai, dropshipping.",
     path: "/services",
   }),
   knowledge: routeMetadata({
@@ -96,13 +96,13 @@ export const pages = {
   howItWorks: routeMetadata({
     title: "How China Factory Sourcing Works: RFQ to Delivery",
     description:
-      "Four-step China sourcing: share requirements, source verified factories, photo/video QC, then ship. No MOQ. Own 3PL from Xiamen warehouse and Dubai.",
+      "Four-step China sourcing: share requirements, source verified factories, photo/video QC, then ship. No MOQ. Own 3PL from China warehouse and Dubai.",
     path: "/how-it-works",
   }),
   industries: routeMetadata({
     title: "China Sourcing for Retail, DTC, Fashion, and Industrial",
     description:
-      "Playbooks for ecommerce, retail, hospitality, industrial, fashion, and construction buyers sourcing from China with QC and our Xiamen/Dubai warehouses.",
+      "Playbooks for ecommerce, retail, hospitality, industrial, fashion, and construction buyers sourcing from China with QC and our China/Dubai warehouses.",
     path: "/industries",
   }),
   factoryVerification: routeMetadata({
@@ -126,7 +126,7 @@ export const pages = {
   caseStudies: routeMetadata({
     title: "China Sourcing Case Studies: Factory, 3PL, and Visits",
     description:
-      "Example engagements: factory matching across China, own 3PL from our Xiamen warehouse and Dubai, Visit China QC trips. Conservative anonymized outcomes.",
+      "Example engagements: factory matching across China, own 3PL from our China warehouse and Dubai, Visit China QC trips. Conservative anonymized outcomes.",
     path: "/case-studies",
   }),
   updates: routeMetadata({
@@ -138,7 +138,7 @@ export const pages = {
   news: routeMetadata({
     title: "China Sourcing News: Manufacturing, Tariffs, Logistics",
     description:
-      "Bilingual China sourcing news for importers: factories, supply chain, tariffs, logistics, and policy. Cited briefs from the Xiamen desk. English and 中文.",
+      "Bilingual China sourcing news for importers: factories, supply chain, tariffs, logistics, and policy. Cited briefs from the China desk. English and 中文.",
     path: "/news",
   }),
   factoriesRegister: routeMetadata({
@@ -153,21 +153,21 @@ export const pages = {
     path: GROWTH_PATH,
   }),
   sourcing1688: routeMetadata({
-    title: "1688 Sourcing Agent: We Buy, QC in Xiamen, Export",
+    title: "1688 Sourcing Agent: We Buy, QC in China, Export",
     description:
-      "China desk pays 1688 in RMB, receives into our Xiamen warehouse, photo/video QC, then 3PL or freight. Not a 1688 app. Inspection USD 110/day.",
+      "China desk pays 1688 in RMB, receives into our China warehouse, photo/video QC, then 3PL or freight. Not a 1688 app. Inspection USD 110/day.",
     path: "/1688-sourcing",
   }),
   sourcingForUae: routeMetadata({
-    title: "China Sourcing for the UAE: Own Dubai / Al Ain Warehouse",
+    title: "China Sourcing for the UAE: Own Dubai Warehouse",
     description:
-      "China factory desk plus operator-owned UAE warehouse in Al Ain. Inspect in China, stage GCC stock in Dubai / Al Ain. License 1493012 (awaiting renewal).",
+      "China factory desk plus operator-owned Middle East branch in Dubai. Inspect in China, stage GCC stock in Dubai. License 1493012 (awaiting renewal).",
     path: "/sourcing-for/uae",
   }),
   industriesEcommerceDtc: routeMetadata({
     title: "China Sourcing for DTC and Ecommerce Sellers",
     description:
-      "No-MOQ sampling, photo/video QC, Amazon FBA private-label prep, and own-warehouse dropship from Xiamen and Dubai. One China desk, not a broker.",
+      "No-MOQ sampling, photo/video QC, Amazon FBA private-label prep, and own-warehouse dropship from China and Dubai. One China desk, not a broker.",
     path: "/industries/ecommerce-dtc",
   }),
   productOpportunities: routeMetadata({
@@ -182,7 +182,7 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
   "how-to-source-from-china": {
     title: "How to Source from China: Factory to Delivery Guide",
     description:
-      "Define the product, find factories, sample, negotiate, inspect, ship, and receive. Marketplace vs desk. No MOQ. Own 3PL from our Xiamen warehouse and Dubai.",
+      "Define the product, find factories, sample, negotiate, inspect, ship, and receive. Marketplace vs desk. No MOQ. Own 3PL from our China warehouse and Dubai.",
   },
   "china-quality-inspection-guide": {
     title: "How QC Inspection in China Works: PSI, DUPRO, AQL and Cost",
@@ -190,19 +190,19 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
       "QC inspection in China explained: factory audit, DUPRO, pre-shipment inspection, loading supervision, photo and video reports. Inspection USD 110 per inspector day.",
   },
   "3pl-warehouses-xiamen-dubai": {
-    title: "3PL Warehouses in Xiamen and Dubai for China Importers",
+    title: "3PL Warehouses in China and Dubai for China Importers",
     description:
-      "Own 3PL from our China hub in Xiamen and Dubai / Al Ain, UAE. Receive, store, pick, pack, and ship on the same desk as factory sourcing. Not a 3PL broker.",
+      "Own 3PL from China and Dubai, UAE. Receive, store, pick, pack, and ship on the same desk as factory sourcing. Not a 3PL broker.",
   },
   "china-sourcing-company-xiamen-dubai-3pl": {
     title: "China Sourcing Company with Own 3PL in China and UAE",
     description:
-      "Sourcing Center by Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282. China hub in Xiamen and Dubai warehouse. Sourcing plus 3PL desk.",
+      "Sourcing Center by Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282. China hub and Dubai warehouse. Sourcing plus 3PL desk.",
   },
   "dropshipping-from-china-own-warehouse": {
     title: "Dropshipping from China: Own Warehouse vs a Broker",
     description:
-      "Dropship from stock in Sourcing Center warehouses (China hub in Xiamen and Dubai) after China sourcing and photo/video QC. Not a dropship broker marketplace.",
+      "Dropship from stock in Sourcing Center warehouses (China and Dubai) after China sourcing and photo/video QC. Not a dropship broker marketplace.",
   },
   "factory-visit-xiamen-hosted-sourcing-trip": {
     title: "Visit China Factories: Hosted Trip from Xiamen Hub",
@@ -212,7 +212,7 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
   "china-3pl-vs-broker-vs-fba": {
     title: "China 3PL vs Broker vs FBA: Which Fits an Importer?",
     description:
-      "Compare operator-owned China 3PL (Xiamen warehouse + Dubai) with 3PL brokers and Amazon FBA. Sourcing Center runs warehouses on the same desk as sourcing.",
+      "Compare operator-owned China 3PL (China warehouse + Dubai) with 3PL brokers and Amazon FBA. Sourcing Center runs warehouses on the same desk as sourcing.",
   },
   "how-to-write-an-rfq": {
     title: "How to Write RFQs That Chinese Factories Will Answer",
@@ -227,7 +227,7 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
   "incoterms-for-gcc": {
     title: "Incoterms That Matter for China → GCC Shipping Lanes",
     description:
-      "Incoterms for China to GCC freight when stock can sit in Xiamen or Dubai / Al Ain. Sea, air, and express from the same desk as Sourcing Center 3PL.",
+      "Incoterms for China to GCC freight when stock can sit in China or Dubai. Sea, air, and express from the same desk as Sourcing Center 3PL.",
   },
   "how-to-choose-china-sourcing-agent": {
     title: "Best Sourcing Agent in China for Small Orders: How to Choose",
@@ -247,7 +247,7 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
   "how-to-find-a-chinese-factory": {
     title: "How to Find a Chinese Factory You Can Actually Buy From",
     description:
-      "Listings are a scan. License, factory vs trader, samples from 1 unit, and verification from the Xiamen desk of Sourcing Center.",
+      "Listings are a scan. License, factory vs trader, samples from 1 unit, and verification from the China desk of Sourcing Center.",
   },
   "factory-vs-trading-company": {
     title: "Factory vs Trading Company in China: What to Verify",
@@ -275,7 +275,7 @@ export const compareMeta: Record<string, { title: string; description: string }>
   "china-3pl-vs-diy-freight": {
     title: "China 3PL vs DIY Freight: Warehouse or You Stitch It",
     description:
-      "Own 3PL from our Xiamen warehouse and Dubai / Al Ain vs booking factory, warehouse, and forwarder yourself. Operator: Xiamen Ajmal Seven Color Trading Co Ltd.",
+      "Own 3PL from our China warehouse and Dubai vs booking factory, warehouse, and forwarder yourself. Operator: Xiamen Ajmal Seven Color Trading Co Ltd.",
   },
   "factory-visit-vs-remote-qc": {
     title: "Visit China vs Remote QC: When to Walk the Factory Floor",
@@ -285,6 +285,6 @@ export const compareMeta: Record<string, { title: string; description: string }>
   "sourcing-agent-vs-1688": {
     title: "Sourcing Agent vs 1688: When a China Desk Buys for You",
     description:
-      "1688 is a domestic catalog. Sourcing Center pays in RMB, receives into our Xiamen warehouse, inspects, and exports from own 3PL in Xiamen and Dubai.",
+      "1688 is a domestic catalog. Sourcing Center pays in RMB, receives into our China warehouse, inspects, and exports from own 3PL in China and Dubai.",
   },
 };

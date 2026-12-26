@@ -27,7 +27,7 @@ export const whatsappPresets = {
   factoryGrowth:
     "Hi Seven Color, I'm a factory inquiring about international presence services on sourcing.center/factory-growth.",
   dropshipping:
-    "Hi Seven Color, I want to dropship from your China (Xiamen) or Dubai warehouse stock.",
+    "Hi Seven Color, I want to dropship from your China or Dubai warehouse stock.",
   compareAgent:
     "Hi Seven Color, I read sourcing agent vs Alibaba on sourcing.center and want a sourcing desk, not a marketplace.",
   compareFreight:
@@ -38,9 +38,9 @@ export const whatsappPresets = {
     "Hi Seven Color, I saw an update on sourcing.center and want to start a sourcing conversation.",
   news: "Hi Seven Color, I read China sourcing news on sourcing.center/news and want the factory-floor read for my SKU.",
   sourcing1688:
-    "Hi Seven Color, I have a 1688 link / domestic SKU and want the Xiamen desk to buy, QC, and export via sourcing.center/1688-sourcing.",
+    "Hi Seven Color, I have a 1688 link / domestic SKU and want the China desk to buy, QC, and export via sourcing.center/1688-sourcing.",
   uae:
-    "Hi Seven Color, I want China sourcing with stock staged in the Dubai / Al Ain warehouse for the UAE / GCC.",
+    "Hi Seven Color, I want China sourcing with stock staged in the Dubai warehouse for the UAE / GCC.",
   freightForwarding:
     "Hi Seven Color, I'm on the freight forwarding page at sourcing.center and want help moving goods by sea, air, or rail.",
 } as const;
