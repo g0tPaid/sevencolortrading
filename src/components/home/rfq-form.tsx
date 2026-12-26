@@ -18,7 +18,7 @@ const nextSteps = [
   {
     step: "01",
     title: "Desk reads your brief",
-    text: "A relationship manager in China or the UAE opens the RFQ the same business day.",
+    text: "Our team in China or the UAE opens your request the same business day.",
   },
   {
     step: "02",
@@ -64,7 +64,7 @@ export function RfqForm({ compact = false, sourcePath = "/contact", defaultDescr
         | { ok?: boolean; id?: string; error?: string }
         | null;
       if (!response.ok || !payload?.ok || !payload.id) {
-        setError(payload?.error || "Could not send the RFQ. Try again or use WhatsApp.");
+        setError(payload?.error || "Could not send your request. Try again or use WhatsApp.");
         return;
       }
       trackGaEvent("generate_lead", { method: "rfq", source_path: sourcePath });
@@ -114,10 +114,10 @@ export function RfqForm({ compact = false, sourcePath = "/contact", defaultDescr
       <div className="mb-5 flex items-center justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
-            Idea or RFQ
+            Quote request
           </p>
           <h3 className="mt-1 font-display text-xl font-semibold text-ink sm:text-2xl">
-            Tell us what to build or source
+            Tell us what you need
           </h3>
         </div>
         <div className="hidden items-center gap-2 sm:flex">
@@ -141,11 +141,11 @@ export function RfqForm({ compact = false, sourcePath = "/contact", defaultDescr
             defaultValue={defaultDescription}
             rows={compact ? 3 : 4}
             minLength={8}
-            placeholder="Product idea, specs, quantity if you know it, target market, 1688 or Alibaba link…"
+            placeholder="What is the product? Paste a 1688 or Alibaba link if you have one."
             className="glass-input w-full resize-y rounded-2xl px-4 py-3 text-ink outline-none placeholder:text-muted/70"
           />
         </label>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block text-sm">
             <span className="mb-1.5 block text-muted">Name *</span>
             <input
@@ -162,7 +162,26 @@ export function RfqForm({ compact = false, sourcePath = "/contact", defaultDescr
               name="whatsapp"
               inputMode="tel"
               autoComplete="tel"
-              placeholder="+86 / +971 / +1…"
+              placeholder="+1 / +44 / +971…"
+              className="glass-input w-full rounded-2xl px-4 py-3 text-ink outline-none placeholder:text-muted/70"
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1.5 block text-muted">Quantity</span>
+            <input
+              name="quantity"
+              maxLength={80}
+              placeholder="e.g. 500 pcs"
+              className="glass-input w-full rounded-2xl px-4 py-3 text-ink outline-none placeholder:text-muted/70"
+            />
+          </label>
+          <label className="block text-sm">
+            <span className="mb-1.5 block text-muted">Ship to (country)</span>
+            <input
+              name="country"
+              autoComplete="country-name"
+              maxLength={80}
+              placeholder="e.g. United States"
               className="glass-input w-full rounded-2xl px-4 py-3 text-ink outline-none placeholder:text-muted/70"
             />
           </label>
@@ -185,7 +204,7 @@ export function RfqForm({ compact = false, sourcePath = "/contact", defaultDescr
         aria-expanded={more}
       >
         <ChevronDown className={cn("h-3.5 w-3.5 transition", more && "rotate-180")} />
-        {more ? "Hide extra fields" : "Add email, quantity, budget, or files"}
+        {more ? "Hide extra fields" : "Add email, budget or files"}
       </button>
 
       {more ? (
@@ -199,25 +218,17 @@ export function RfqForm({ compact = false, sourcePath = "/contact", defaultDescr
               className="glass-input w-full rounded-2xl px-4 py-3 text-ink outline-none"
             />
           </label>
-          <label className="block text-sm">
-            <span className="mb-1.5 block text-muted">Quantity</span>
-            <input
-              name="quantity"
-              placeholder="e.g. 500 pcs"
-              className="glass-input w-full rounded-2xl px-4 py-3 text-ink outline-none placeholder:text-muted/70"
-            />
-          </label>
-          <label className="block text-sm">
-            <span className="mb-1.5 block text-muted">Target budget</span>
+          <label className="block text-sm sm:col-span-2">
+            <span className="mb-1.5 block text-muted">Target price</span>
             <input
               name="budget"
-              placeholder="e.g. AED 35 / unit"
+              placeholder="e.g. USD 8 each"
               className="glass-input w-full rounded-2xl px-4 py-3 text-ink outline-none placeholder:text-muted/70"
             />
           </label>
           <label className="glass-chip flex cursor-pointer flex-col items-center justify-center rounded-2xl border-dashed px-4 py-6 text-center transition hover:border-accent/50 sm:col-span-2">
             <Upload className="mb-2 h-5 w-5 text-accent" />
-            <span className="text-sm font-medium text-ink">Upload RFQ files</span>
+            <span className="text-sm font-medium text-ink">Upload files</span>
             <span className="mt-1 text-xs text-muted">Images, PDF, or Excel (optional, max 4 files / 6MB each)</span>
             <input
               type="file"
@@ -255,7 +266,7 @@ export function RfqForm({ compact = false, sourcePath = "/contact", defaultDescr
         {submitting ? "Sending…" : "Get my quote"}
       </button>
       <p className="mt-3 text-center text-[11px] text-muted">
-        Three fields to start · Reply in 24h · China HQ & Middle East branch
+        Reply in 24h · China HQ & Middle East branch
       </p>
     </form>
   );

@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { FileLock2, Lightbulb, Loader2, Sparkles } from "lucide-react";
 import { Container } from "@/components/ui/primitives";
 import {
-  ideaPathSteps,
   ideationDemo,
   mapCatalogPlan,
   mapDevelopmentPath,
@@ -227,50 +226,6 @@ export function V2Ideation() {
             </p>
           )}
         </div>
-
-        {mode === "new" ? (
-          <div className="mx-auto mt-10 max-w-5xl sm:mt-14">
-            <h3 className="text-center font-display text-2xl font-semibold text-ink sm:text-3xl">
-              Do you have a product idea? Let&apos;s bring it to life.
-            </h3>
-            <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {ideaPathSteps.map((step, i) => (
-                <motion.li
-                  key={step.n}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ delay: i * 0.06 }}
-                  className="glass-card rounded-[1.35rem] p-5"
-                >
-                  <p className="font-mono text-xs text-accent">{step.n}</p>
-                  <h4 className="mt-3 font-display text-lg font-semibold text-ink">{step.title}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-                </motion.li>
-              ))}
-            </ol>
-            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link
-                href="/contact"
-                className="inline-flex rounded-full bg-ink px-6 py-3 text-sm font-semibold text-paper"
-              >
-                Bring my idea to life
-              </Link>
-              <Link
-                href="/oem-odm"
-                className="glass-chip inline-flex rounded-full px-6 py-3 text-sm font-semibold text-ink"
-              >
-                OEM / ODM path
-              </Link>
-              <Link
-                href="/amazon-fba"
-                className="glass-chip inline-flex rounded-full px-6 py-3 text-sm font-semibold text-ink"
-              >
-                Amazon FBA private label
-              </Link>
-            </div>
-          </div>
-        ) : null}
       </Container>
     </section>
   );

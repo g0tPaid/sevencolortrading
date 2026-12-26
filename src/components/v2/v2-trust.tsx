@@ -89,18 +89,6 @@ export function V2Trust() {
                 Registered Vendor Pathways for{" "}
                 {company.credentials.retailVendors.slice(0, 3).join(", ")} and more.
               </p>
-              <ul className="mt-4 space-y-1.5 text-xs text-muted">
-                {company.credentials.licenses.map((lic) => (
-                  <li key={`${lic.region}-${lic.number}`}>
-                    <span className="font-medium text-ink">{lic.region}</span>
-                    {" · "}
-                    <span className="font-mono">
-                      {lic.kind} {lic.number}
-                      {lic.note ? ` (${lic.note})` : ""}
-                    </span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>

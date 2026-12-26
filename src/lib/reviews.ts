@@ -24,10 +24,10 @@ export type Review = {
 };
 
 export const reviewsIntro = {
-  eyebrow: "References",
-  title: "Real orders from our desk in China",
+  eyebrow: "Reviews",
+  title: "Reviews and real orders from China",
   description:
-    "See photos of our work and check our licenses on the about page. We only publish reviews from real customers, with their permission.",
+    "Read what customers say on our Google page, and see photos of orders we packed and shipped.",
   moreLine:
     "Want to talk to a customer? Tell us your market and product. We will share an approved reference when we have one that matches.",
 } as const;

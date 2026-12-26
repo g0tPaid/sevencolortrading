@@ -18,7 +18,7 @@ export function TrustCta({
           <h2 className="font-display text-3xl font-semibold tracking-tight text-ink">{title}</h2>
           <p className="mt-3 max-w-xl text-muted">{description}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <ButtonLink href="/#rfq">Start sourcing</ButtonLink>
+            <ButtonLink href="/contact">Start sourcing</ButtonLink>
             <ButtonLink href={whatsappHref(whatsappMessage)} variant="secondary">
               WhatsApp
             </ButtonLink>

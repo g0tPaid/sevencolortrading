@@ -61,7 +61,7 @@ export function CtaBand({
             <ButtonLink href={whatsappHref(whatsappMessage)} variant="secondary">
               WhatsApp
             </ButtonLink>
-            <ButtonLink href="/#new-idea" variant="ghost">
+            <ButtonLink href="/oem-odm#new-idea" variant="ghost">
               I have a new product idea
             </ButtonLink>
           </div>

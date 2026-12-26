@@ -25,7 +25,7 @@ export function SourcingLogo({
 }: SourcingLogoProps) {
   const word =
     size === "hero"
-      ? "text-[2.75rem] leading-none sm:text-6xl md:text-7xl lg:text-[5.25rem]"
+      ? "text-[min(2.75rem,10.5vw)] leading-none sm:text-6xl md:text-7xl lg:text-[5.25rem]"
       : size === "footer"
         ? "text-3xl leading-none"
         : "text-[1.2rem] leading-none sm:text-[1.35rem]";
@@ -35,8 +35,11 @@ export function SourcingLogo({
 
   return (
     <span className={cn("inline-flex flex-col leading-none", className)}>
-      <span className="inline-flex items-center gap-3 sm:gap-4">
-        <SevenColorMark size={sideMark} />
+      <span className="inline-flex items-center gap-2.5 sm:gap-4">
+        <SevenColorMark
+          size={sideMark}
+          className={size === "hero" ? "max-sm:!h-11 max-sm:!w-11" : undefined}
+        />
         <span
           className={cn(
             "font-logo inline-flex items-baseline font-bold tracking-[-0.03em]",
