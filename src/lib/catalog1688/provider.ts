@@ -231,6 +231,18 @@ export async function lookup1688(request: Search): Promise<CatalogResult> {
 }
 
 
+/** Why the catalog provider refused a request. "paused" needs the account owner: credit, token or daily limit. */
+export class CatalogError extends Error {
+  constructor(readonly kind: "paused" | "provider", message: string) { super(message); this.name = "CatalogError"; }
+}
+
+/** Maps a JustOneAPI reply to an error. The provider message is for server logs only, with the token removed. */
+export function justOneError(status: number, code: unknown, message: unknown, token: string): CatalogError {
+  const text = (typeof message === "string" ? message : "").replaceAll(token, "[token]").slice(0, 200);
+  const paused = String(code) === "601" || String(code) === "100" || /insufficient balance|token invalid/i.test(text);
+  return new CatalogError(paused ? "paused" : "provider", `JustOneAPI http ${status}, code ${String(code ?? "none").slice(0, 20)}: ${text || "no message"}`);
+}
+
 /** JustOneAPI's documented V2 search and detail envelopes. */
 export function normalizeJustOneOffer(value: unknown, detail = false): CatalogOffer | null {
   const row = object(value);
@@ -260,14 +272,13 @@ async function justOneCall(token: string, path: string, params: Record<string,st
   if (trialDay !== today) { trialDay = today; trialCalls = 0; }
   const configured = Number(process.env.JUSTONEAPI_DAILY_CALL_LIMIT ?? "20");
   const max = Number.isSafeInteger(configured) && configured >= 0 ? Math.min(configured, 1000) : 20;
-  if (trialCalls >= max) throw new Error("Catalog daily allowance reached");
+  if (trialCalls >= max) throw new CatalogError("paused", `Daily limit of ${max} catalog calls reached (JUSTONEAPI_DAILY_CALL_LIMIT)`);
   trialCalls++;
   const url = new URL("https://api.justoneapi.com/api/1688/" + path);
   url.search = new URLSearchParams({ ...params, token }).toString();
   const res = await fetch(url, { cache:"no-store", redirect:"error", signal:AbortSignal.timeout(60_000), ...(body ? {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)} : {}) });
-  if (!res.ok) throw new Error("Catalog provider unavailable");
-  const payload = object(await res.json());
-  if (!payload || (payload.code !== 0 && payload.code !== "0")) throw new Error("Catalog provider unavailable");
+  const payload = object(await res.json().catch(() => undefined));
+  if (!res.ok || !payload || (payload.code !== 0 && payload.code !== "0")) throw justOneError(res.status, payload?.code, payload?.message, token);
   return payload.data;
 }
 async function lookupJustOne(token: string, request: Search, page: number) {

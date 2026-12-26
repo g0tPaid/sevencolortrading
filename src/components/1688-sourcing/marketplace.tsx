@@ -102,6 +102,7 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
   const [resultQuery, setResultQuery] = useState("");
   const [resultMode, setResultMode] = useState<Mode>("keyword");
   const [status, setStatus] = useState("");
+  const [missed, setMissed] = useState("");
   const [detail, setDetail] = useState<CatalogOffer | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
   const [detailNotice, setDetailNotice] = useState("");
@@ -142,7 +143,7 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
   function resetMode(next: Mode) {
     requestRef.current?.abort();
     setLoading(false);
-    setMode(next); setQuery(""); setResult(null); setStatus(""); setImage(null); setConsent(false);
+    setMode(next); setQuery(""); setResult(null); setStatus(""); setMissed(""); setImage(null); setConsent(false);
   }
 
   async function search(nextQuery = query, page = 1, nextSort = sort) {
@@ -150,7 +151,7 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
     detailRequest.current?.abort(); setDetail(null);
     const controller = new AbortController();
     requestRef.current = controller;
-    setStatus(""); setResult(null);
+    setStatus(""); setMissed(""); setResult(null);
     const text = nextQuery.trim();
     const actualMode = mode === "keyword" && parseOfferId(text) ? "offer" : mode;
     if (actualMode === "offer" && !parseOfferId(text)) { setStatus("Paste a complete detail.1688.com product link or numeric offer ID. Short links can be sent through the sourcing request instead."); setLoading(false); return; }
@@ -158,16 +159,17 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
     if (mode === "image" && (!image || !consent)) { setStatus("Choose a product image and confirm that you want to send it to 1688."); setLoading(false); return; }
     if (!connected) { setStatus("Direct 1688 catalog access is pending. Our sourcing team can still find this product and verify its current price for you."); setLoading(false); return; }
     setLoading(true);
+    const wanted = mode === "image" ? "a product from a photo" : text;
     try {
       const url = new URLSearchParams({ mode: actualMode, q: text, page: String(page), sort: nextSort });
       const response = mode === "image" && image ? await fetch("/api/1688/catalog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: await compressPhoto(image), consent }), signal: controller.signal }) : await fetch(`/api/1688/catalog?${url}`, { signal: controller.signal });
       const body = await response.json();
       if (controller.signal.aborted) return;
-      if (!response.ok || body.ok !== true) { setStatus(body.message || "Unable to reach the 1688 catalog. Request a quote instead."); return; }
+      if (!response.ok || body.ok !== true) { setStatus(body.message || "We could not load products right now. Tell us what you are looking for and our China team will find it for you."); setMissed(wanted); return; }
       setResult(body as CatalogResult); setResultMode(actualMode); setResultQuery(mode === "image" ? image?.name || "Product photo" : text);
-      if (!body.offers?.length) setStatus("No matching offers returned. Try a different keyword or send your brief to the sourcing desk.");
+      if (!body.offers?.length) { setStatus("No matching products found. Try another word, or tell us what you are looking for and our China team will find it for you."); setMissed(wanted); }
     } catch (error) {
-      if (!controller.signal.aborted) setStatus(error instanceof Error && mode === "image" ? error.message : "The catalog is temporarily unavailable. Please try again or request a quote.");
+      if (!controller.signal.aborted) { setStatus(error instanceof Error && mode === "image" ? error.message : "We could not load products right now. Try again, or tell us what you are looking for and our China team will find it for you."); setMissed(wanted); }
     } finally { if (!controller.signal.aborted) setLoading(false); }
   }
 
@@ -252,7 +254,7 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
         <div aria-live="polite" className="mt-4">
           {loading && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="h-64 animate-pulse rounded-2xl border border-line bg-paper" />)}</div>}
           {!loading && result && result.offers.length > 0 && <><div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">{result.offers.map(offer => <OfferCard key={offer.id} offer={offer} currency={currency} result={result} inCart={cart.some(row => row.offer.id === offer.id)} onAdd={() => addOffer(offer)} onView={() => void viewOffer(offer)} />)}</div><p className="mt-4 text-xs leading-relaxed text-muted">Supplier prices retrieved {new Date(result.fetchedAt).toLocaleString()}. {currency !== "CNY" ? (result.rates[currency] ? `Converted with an indicative ${currency} reference rate dated ${result.rates[currency]?.date}. ` : "Conversion unavailable; showing CNY. ") : ""} Price excludes shipping, sourcing fees, duties and inspection. We confirm SKU, quantity-tier pricing and availability before any purchase.</p>{resultMode === "keyword" && <div className="mt-5 flex items-center justify-center gap-3"><button type="button" disabled={result.page <= 1} onClick={() => void search(resultQuery, result.page - 1)} className="rounded-full border border-line bg-paper p-2 disabled:opacity-30" aria-label="Previous page"><ChevronLeft size={20} /></button><span className="text-sm text-muted">Page {result.page}</span><button type="button" disabled={!result.hasMore} onClick={() => void search(resultQuery, result.page + 1)} className="rounded-full border border-line bg-paper p-2 disabled:opacity-30" aria-label="Next page"><ChevronRight size={20} /></button></div>}</>}
-          {!loading && (!result || result.offers.length === 0) && <div className="rounded-2xl border border-line bg-paper p-7 text-center shadow-sm sm:p-10"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent"><Package size={27} /></div><h3 className="mt-4 font-display text-xl font-semibold text-ink">{status ? "Let's find your product" : connected ? "Start with a search" : "Find your product with our China desk"}</h3><p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted">{status || (connected ? "Search using a keyword, full product link or photo to see matching 1688 offers." : "Live supplier listings will appear when approved API access is connected. For now, send any 1688 link, product idea or photo and we'll verify supplier options, availability and pricing.")}</p><div className="mt-5 flex flex-wrap justify-center gap-2"><button type="button" onClick={openQuote} className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white">Request a sourcing quote</button><a href="https://www.1688.com/" rel="noopener noreferrer" target="_blank" className="inline-flex items-center gap-1 rounded-full border border-line px-5 py-2.5 text-sm text-ink hover:text-accent">Browse 1688 <ArrowUpRight size={14} /></a></div></div>}
+          {!loading && (!result || result.offers.length === 0) && <div className="rounded-2xl border border-line bg-paper p-7 text-center shadow-sm sm:p-10"><div className="mx-auto grid size-14 place-items-center rounded-2xl bg-accent-soft text-accent"><Package size={27} /></div><h3 className="mt-4 font-display text-xl font-semibold text-ink">{status ? "Let's find your product" : connected ? "Start with a search" : "Find your product with our China desk"}</h3><p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted">{status || (connected ? "Search using a keyword, full product link or photo to see matching 1688 offers." : "Live supplier listings will appear when approved API access is connected. For now, send any 1688 link, product idea or photo and we'll verify supplier options, availability and pricing.")}</p><div className="mt-5 flex flex-wrap justify-center gap-2">{missed && <a href={whatsappHref(`Hi Sourcing Center, I searched for this on your 1688 page and would like a quote.\n\nProduct: ${missed}\nQuantity:\nCountry:`)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white">Ask for this on WhatsApp <ArrowUpRight size={14} /></a>}<button type="button" onClick={openQuote} className={missed ? "rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink hover:text-accent" : "rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white"}>Request a sourcing quote</button><a href="https://www.1688.com/" rel="noopener noreferrer" target="_blank" className="inline-flex items-center gap-1 rounded-full border border-line px-5 py-2.5 text-sm text-ink hover:text-accent">Browse 1688 <ArrowUpRight size={14} /></a></div></div>}
         </div>
       </div>
       <aside id="shopping-cart" className="scroll-mt-28 rounded-2xl border border-line bg-paper p-5 shadow-sm lg:sticky lg:top-24"><div className="flex items-center justify-between"><div className="flex items-center gap-2"><ShoppingCart className="text-accent" size={21} /><h2 className="font-display text-xl font-semibold text-ink">Shopping cart</h2></div><span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent">{count}</span></div><p className="mt-2 text-xs leading-relaxed text-muted">Save products and quantities to one request. No payment is taken here.</p>{notice && <p role="status" className="mt-2 text-xs text-accent">{notice}</p>}

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { catalogEnabled, lookup1688, type Search } from "@/lib/catalog1688/provider";
+import { CatalogError, catalogEnabled, lookup1688, type Search } from "@/lib/catalog1688/provider";
 import { parseOfferId } from "@/lib/catalog1688/model";
 
 export const runtime = "nodejs";
@@ -36,9 +36,11 @@ async function run(request: Request, search: Search) {
   try {
     const result = await lookup1688(search);
     return json({ ok: true, ...result });
-  } catch {
-    // No raw provider errors, API keys, or authorization details are returned to browsers.
-    return json({ ok: false, code: "CATALOG_UNAVAILABLE", message: "The catalog could not return verified results. Try again or request a quote from the sourcing desk." }, 502);
+  } catch (error) {
+    // Logged on the server only. No raw provider errors, API keys, or authorization details are returned to browsers.
+    console.error("[1688 catalog]", search.mode, error instanceof CatalogError ? `${error.kind}: ${error.message}` : error instanceof Error ? error.name : "unknown error");
+    if (error instanceof CatalogError && error.kind === "paused") return json({ ok: false, code: "CATALOG_PAUSED", message: "Live product search is paused right now. Tell us what you are looking for and our China team will find it and send you a quote." }, 503);
+    return json({ ok: false, code: "CATALOG_UNAVAILABLE", message: "We could not load products right now. Try again, or tell us what you are looking for and our China team will find it for you." }, 502);
   }
 }
 
