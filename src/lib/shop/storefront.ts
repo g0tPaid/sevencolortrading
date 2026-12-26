@@ -2,6 +2,8 @@
 export const shopOrigin = "https://sourcing.center";
 export const SHOP_WHATSAPP = "8618059262730";
 export const SHOP_CART_KEY = "sc-shop-quote-v2";
+/** Set to true once the Shopify store can take payments. Until then buyers use WhatsApp. */
+export const SHOPIFY_CHECKOUT_OPEN: boolean = false;
 export type ShopCartLine = { id: string; size: string; color: string; qty: number };
 
 export const shopMoney = (n: number) => "$" + n.toFixed(2).replace(/\.00$/, "");
