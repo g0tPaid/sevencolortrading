@@ -16,6 +16,7 @@ import { V2Trust } from "@/components/v2/v2-trust";
 import { V2Why } from "@/components/v2/v2-why";
 import { V2Workflow } from "@/components/v2/v2-workflow";
 import { CommonQuestions } from "@/components/seo/common-questions";
+import { RealProof } from "@/components/trust/real-proof";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/primitives";
 import { pages } from "@/lib/route-seo";
@@ -33,6 +34,7 @@ export default function HomePage() {
       <V2Hero />
       <UpdatesStrip />
       <V2Workflow />
+      <RealProof />
       <V2Ideation />
       <V2Network />
       <V2ThreePl />
