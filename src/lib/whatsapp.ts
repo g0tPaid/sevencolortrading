@@ -37,6 +37,8 @@ export const whatsappPresets = {
   updates:
     "Hi Seven Color, I saw an update on sourcing.center and want to start a sourcing conversation.",
   news: "Hi Seven Color, I read China sourcing news on sourcing.center/news and want the factory-floor read for my SKU.",
+  alibabaAgent:
+    "Hi Sourcing Center, I have an Alibaba link and I'd like a quote. Product link: / Quantity: / Country:",
   sourcing1688:
     "Hi Seven Color, I have a 1688 link / domestic SKU and want the China desk to buy, QC, and export via sourcing.center/1688-sourcing.",
   uae:

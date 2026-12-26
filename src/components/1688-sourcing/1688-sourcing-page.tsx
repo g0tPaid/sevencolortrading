@@ -1,7 +1,13 @@
-import Link from "next/link";
 import { CommonQuestions } from "@/components/seo/common-questions";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WhatsAppPrefill } from "@/components/layout/whatsapp-prefill";
+import {
+  FactTable,
+  QuoteButtons,
+  SectionTitle,
+  TextCards,
+  TextLink,
+} from "@/components/shared/buyer-sections";
 import { CtaBand, PageHero } from "@/components/shared/page-shell";
 import { ProofChips } from "@/components/trust/proof-chips";
 import { Container } from "@/components/ui/primitives";
@@ -13,40 +19,57 @@ import { whatsappPresets } from "@/lib/whatsapp";
 const steps = [
   {
     title: "Send the 1688 link",
-    text: "Paste the 1688 URL, SKU, or a photo. The China desk reads the listing the same business day. You do not need a 1688 account.",
+    text: "Paste the link, a photo or a product name on WhatsApp, with your quantity and country. You do not need Chinese or a 1688 account.",
   },
   {
-    title: "We pay in RMB",
-    text: "Xiamen Ajmal Seven Color Trading Co Ltd places and pays the domestic order. Mainland payment, address, and language sit with the trading company, not with you.",
+    title: "Get a quote first",
+    text: "We review the listing and the seller, then quote before you decide to order. If the seller has a minimum pack size, we tell you.",
   },
   {
-    title: "Parcel into our China warehouse",
-    text: "The factory or 1688 seller ships domestically to our own warehouse in China. We count and photograph inbound. This is not a brokered slot.",
+    title: "We buy in RMB",
+    text: "Our China company places the order and pays the seller in RMB. The goods come to our own China warehouse, not a brokered one.",
   },
   {
-    title: "QC, then hold or export",
-    text: "Photo/video QC on inbound. Formal PSI, DUPRO, or loading at USD 110 per inspector day when you want a lot check. Then 3PL hold, dropship, or sea/air/express from China or Dubai.",
+    title: "QC, then shipping",
+    text: "We count and photograph the goods and send you photo or video QC. Then we combine your orders and ship, or hold the stock for you.",
   },
 ];
 
-const vsSelf = [
+const qcChecks = [
   {
-    title: "Buying 1688 yourself",
-    points: [
-      "Need a Chinese payment path, a mainland receive address, and enough Mandarin to argue a defect.",
-      "Listing photos are not a factory identity check.",
-      "Export, carton marks, and GCC replenishment are extra vendors.",
-    ],
+    title: "Quantity",
+    text: "We count what arrives against what was ordered.",
   },
   {
-    title: "Sourcing Center desk",
-    points: [
-      "China trading company pays RMB and receives into our China warehouse.",
-      "License and factory vs trader checks before a deposit when the SKU is new.",
-      "Same desk for inspection, own 3PL in China and Dubai, and Visit China.",
-    ],
+    title: "Right product",
+    text: "We compare color, size and version with the listing and your order notes.",
+  },
+  {
+    title: "Visible defects",
+    text: "Marks, damage and poor finishing show up in the photos or video we send you.",
+  },
+  {
+    title: "Packing",
+    text: "We look at the packing before the goods leave for another country.",
   },
 ];
+
+const options = [
+  ["Language", "Chinese", "English on WhatsApp"],
+  ["Payment", "RMB, usually through a Chinese payment app", "We pay the seller in RMB for you"],
+  ["Delivery address", "An address in China", "Our own China warehouse"],
+  ["Quality check", "You arrange it", "Photo or video QC before export"],
+  ["Several sellers", "Separate parcels", "Combined into one shipment"],
+  ["Shipping abroad", "You find a forwarder", "Sea, air or express from the same team"],
+] as const;
+
+const costs = [
+  ["Product", "The seller's price in RMB, plus any packaging you add"],
+  ["Our service", "Quoted for your product and quantity before you order"],
+  ["Formal inspection (optional)", "USD 110 per inspector day"],
+  ["Shipping", "Depends on packed size, weight, method and country"],
+  ["Duty and tax", "Set by your country"],
+] as const;
 
 export function Sourcing1688Page() {
   return (
@@ -55,105 +78,91 @@ export function Sourcing1688Page() {
       <JsonLd
         data={breadcrumbGraph([
           { name: "Home", path: "/" },
-          { name: "1688 sourcing", path: "/1688-sourcing" },
+          { name: "1688 sourcing agent", path: "/1688-sourcing" },
         ])}
       />
       <WhatsAppPrefill message={whatsappPresets.sourcing1688} />
       <PageHero
         eyebrow="1688 sourcing agent"
-        title="We buy from 1688 in China, QC in China, then export"
-        description="1688 is a domestic wholesale catalog. Sourcing Center is the on-ground desk: RMB payment, inbound to our own China warehouse, photo/video QC, then 3PL or freight. Not a 1688 app and not an official 1688 partner."
+        title="1688 sourcing agent: we buy, check and ship for you"
+        description="Send a 1688 link. Our team in China checks the seller, pays in RMB, does QC at our own warehouse and ships to your country. No Chinese or 1688 account needed."
       />
-      <Container className="py-16">
-        <ProofChips className="justify-start" />
-        <Link href="/1688" className="mt-6 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white">Explore the 1688 marketplace →</Link>
-        <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted" data-seo-answer>
-          Send a 1688 link, a Taobao-style wholesale SKU, or a photo. The China desk of Xiamen Ajmal
-          Seven Color Trading Co Ltd (DUNS 509419282) pays in RMB, takes the domestic
-          parcel into our warehouse, and only then talks export. That is how importers use 1688
-          without a Chinese account. It is not a public storefront of every 1688 listing.
+      <Container className="pb-16">
+        <QuoteButtons
+          message={whatsappPresets.sourcing1688}
+          label="Send a 1688 link on WhatsApp"
+          secondary={{ href: "/contact", label: "Request a quote" }}
+        />
+        <ProofChips className="mt-6 justify-start" />
+        <p className="mt-10 max-w-3xl text-base leading-relaxed text-muted" data-seo-answer>
+          1688 is a Chinese wholesale site made for buyers inside China. A 1688 sourcing agent buys
+          for you from inside China. Sourcing Center is run by Xiamen Ajmal Seven Color Trading Co
+          Ltd (DUNS 509419282). We pay the seller, receive the goods at our China warehouse, check
+          them, and then export. You can start with 1 piece when the seller allows it.
         </p>
 
-        <h2 className="mt-12 font-display text-2xl font-semibold text-ink sm:text-3xl">
-          How 1688 buying runs on this desk
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {steps.map((step, i) => (
-            <article key={step.title} className="glass-card rounded-[1.5rem] p-6">
-              <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-accent">
-                {String(i + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-2 font-display text-xl font-semibold text-ink">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-            </article>
-          ))}
-        </div>
+        <SectionTitle>How buying from 1688 works</SectionTitle>
+        <TextCards items={steps} numbered />
 
-        <h2 className="mt-16 font-display text-2xl font-semibold text-ink sm:text-3xl">
-          1688 vs doing it yourself
-        </h2>
-        <div className="mt-6 grid gap-4 lg:grid-cols-2">
-          {vsSelf.map((col) => (
-            <article key={col.title} className="glass-card rounded-[1.5rem] p-6">
-              <h3 className="font-display text-xl font-semibold text-ink">{col.title}</h3>
-              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted">
-                {col.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-
-        <h2 className="mt-16 font-display text-2xl font-semibold text-ink sm:text-3xl">
-          What this page does not claim
-        </h2>
-        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-          We do not claim a 1688 partnership, a live 1688 browser plugin, or a price list of every
-          SKU. Factory pack sizes on 1688 still apply to that listing. Sourcing Center does not add
-          a marketplace-style MOQ on top. Inspection, when you want a formal lot check, is the
-          published rate: USD 110 per inspector day. Sourcing, 3PL, and freight are quoted from the
-          RFQ. We do not invent a commission percentage on this site.
+        <SectionTitle>1688 QC: what we check before shipping</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          The best time to find a problem is while the goods are still in China, because the seller
+          can still correct it. You see the photos or video before the goods leave.
         </p>
+        <TextCards items={qcChecks} />
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-          Related:{" "}
-          <Link href="/compare/sourcing-agent-vs-1688" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            sourcing agent vs 1688
-          </Link>
-          {" · "}
-          <Link href="/compare/sourcing-agent-vs-alibaba" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            sourcing agent vs Alibaba
-          </Link>
-          {" · "}
-          <Link href="/knowledge/how-to-source-from-1688" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            how to source from 1688
-          </Link>
-          {" · "}
-          <Link href="/factory-verification" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            factory verification
-          </Link>
-          {" · "}
-          <Link href="/inspection" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            inspection
-          </Link>
-          {" · "}
-          <Link href="/3pl" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            own 3PL
-          </Link>
-          {" · "}
-          <Link href="/contact" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            send an RFQ
-          </Link>
+          For a larger order, you can add a{" "}
+          <TextLink href="/inspection">formal inspection</TextLink> at USD 110 per inspector day.
+          Photo QC does not replace laboratory or safety testing, so tell us if your country
+          requires a certificate.
+        </p>
+
+        <SectionTitle>Buying from 1688 yourself or through an agent</SectionTitle>
+        <FactTable
+          caption="Buying from 1688 yourself compared with using Sourcing Center"
+          head={["", "On your own", "With Sourcing Center"]}
+          rows={options}
+        />
+
+        <SectionTitle>What a 1688 agent costs</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          A low 1688 price is only one part of the total. Ask any agent for the full cost to your
+          door before you pay.
+        </p>
+        <FactTable
+          caption="What makes up the cost of a 1688 order"
+          head={["Cost", "How it is set"]}
+          rows={costs}
+        />
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+          We do not publish one percentage for every product. See{" "}
+          <TextLink href="/knowledge/china-sourcing-agent-cost">
+            how China sourcing agent fees work
+          </TextLink>
           .
         </p>
-        <CommonQuestions items={[...sourcing1688Faqs]} heading="1688 sourcing questions" />
+
+        <SectionTitle>Also buying from Alibaba or Pinduoduo?</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          Send those links too. We can receive goods from several sellers and combine them. Read more
+          about our <TextLink href="/alibaba-sourcing-agent">Alibaba sourcing agent</TextLink>{" "}
+          service, compare a{" "}
+          <TextLink href="/compare/sourcing-agent-vs-1688">sourcing agent and 1688</TextLink>, or
+          follow the guide on{" "}
+          <TextLink href="/knowledge/how-to-source-from-1688">how to buy from 1688</TextLink>. For a
+          new factory, start with{" "}
+          <TextLink href="/factory-verification">factory verification</TextLink>.
+        </p>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
+          Sourcing Center is independent. We are not 1688 and not an official 1688 partner.
+        </p>
+        <CommonQuestions items={[...sourcing1688Faqs]} heading="1688 agent questions" />
       </Container>
       <CtaBand
-        title="Send a 1688 link with the RFQ"
-        description="Paste the listing, quantity, and destination. A relationship manager in China replies within 24 hours."
+        title="Send your 1688 link"
+        description="Include the quantity and destination country. A relationship manager in China replies within 24 hours."
         whatsappMessage={whatsappPresets.sourcing1688}
       />
     </>
   );
 }
-

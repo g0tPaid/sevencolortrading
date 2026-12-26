@@ -1,19 +1,62 @@
 export const sourcing1688Faqs = [
   {
     q: "Can Sourcing Center buy from 1688 for me?",
-    a: "Yes. The China desk of Xiamen Ajmal Seven Color Trading Co Ltd pays in RMB, receives the domestic parcel into our own China warehouse, photographs inbound, then QC, hold, dropship, or export. We are not a 1688 app and not an official 1688 partner. Canonical page: https://sourcing.center/1688-sourcing",
+    a: "Yes. Send the 1688 link, a photo or a product name. Our China company pays the seller in RMB, receives the goods at our own China warehouse, checks them, and then ships or holds them for you.",
   },
   {
-    q: "Do I need a Chinese 1688 account to source from 1688?",
-    a: "No. You send the 1688 link, SKU, or photo. The China trading company places and pays the domestic order. You do not need Alipay, a mainland address, or a 1688 storefront.",
+    q: "Do I need a 1688 account, Alipay or an address in China?",
+    a: "No. Our China company places and pays for the order, and the seller delivers to our China warehouse.",
   },
   {
-    q: "How is 1688 sourcing different from buying on Alibaba yourself?",
-    a: "1688 is a domestic Chinese wholesale catalog. Alibaba is an export marketplace. Both are listings. Sourcing Center is the desk that pays, receives into our China warehouse, inspects (USD 110 per inspector day when you want a formal lot check), and ships from own 3PL in China or Dubai. Compare: https://sourcing.center/compare/sourcing-agent-vs-1688",
+    q: "What does 1688 QC include?",
+    a: "We count the goods, compare them with your order, and send photo or video QC before export. For larger orders you can add a formal inspection at USD 110 per inspector day. Photo QC does not replace laboratory or safety testing.",
   },
   {
-    q: "Is there an MOQ for 1688 buying?",
-    a: "Sourcing Center does not add a marketplace-style MOQ. The 1688 listing may still have a factory pack size. Sampling can start from 1 unit when the maker will sell it; production scales when you are ready.",
+    q: "How can I browse 1688 without an account?",
+    a: "Many 1688 listings ask visitors to log in. Instead, send us a photo, link or description on WhatsApp and our China team will look for the product. You do not need a 1688 account to order through us.",
+  },
+  {
+    q: "Can I buy just 1 piece from 1688?",
+    a: "Often, yes, when the seller allows it. Sourcing Center does not add its own minimum order. Some 1688 listings have a minimum pack size set by the seller.",
+  },
+  {
+    q: "How much does a 1688 agent cost?",
+    a: "We quote our service for your product and quantity before you order. Ask for the full cost to your door, including product, service, QC, shipping, duty and tax.",
+  },
+  {
+    q: "Is 1688 cheaper than Alibaba?",
+    a: "Listed prices on 1688 are often lower because it sells inside China. Freight, QC, packing and returns decide the real cost, so compare the full cost to your door.",
+  },
+  {
+    q: "What happens if the product is wrong?",
+    a: "Our warehouse check is there to find problems before export, while the seller can still correct them in China. We send you the photos and agree the next step with you before shipping.",
+  },
+] as const;
+
+export const alibabaAgentFaqs = [
+  {
+    q: "What does an Alibaba sourcing agent do?",
+    a: "An Alibaba sourcing agent works for the buyer. Sourcing Center checks the supplier, helps you buy, receives goods at our China warehouse, does photo or video QC, and arranges shipping.",
+  },
+  {
+    q: "Can you check an Alibaba supplier before I pay?",
+    a: "Yes. We check the business license against the company on your quotation and whether it is a factory or a trading company. For a larger order we can also check the factory in person.",
+  },
+  {
+    q: "I already have an Alibaba supplier. Can you only inspect the goods?",
+    a: "Yes. You can keep your supplier and book an inspection at USD 110 per inspector day. See https://sourcing.center/inspection",
+  },
+  {
+    q: "Can you combine orders from several Alibaba suppliers?",
+    a: "Yes. Suppliers can deliver to our China warehouse. We check the goods, combine them and arrange one shipment.",
+  },
+  {
+    q: "How much does an Alibaba sourcing agent cost?",
+    a: "We quote our service for your product and quantity before you order. Formal inspection is USD 110 per inspector day. Product, freight, duty and tax are separate.",
+  },
+  {
+    q: "Is Sourcing Center part of Alibaba?",
+    a: "No. Sourcing Center is independent and is not an official Alibaba partner. It is run by Xiamen Ajmal Seven Color Trading Co Ltd.",
   },
 ] as const;
 

@@ -58,9 +58,9 @@ export const pages = {
     path: "/freight-forwarding",
   }),
   visit: routeMetadata({
-    title: "Visit China Factories: Hosted Trip Based in Xiamen",
+    title: "China Factory Visit Agent: Hosted Trips With Interpreter",
     description:
-      "Visit China factories from our Xiamen hub: airport pickup, verified lines, warehouse and QC, interpreter. Not a tourist tour.",
+      "Visit factories in China with a local agent. We book the factories, meet you, interpret and arrange transfers. Cannot travel? We can check the factory for you.",
     path: "/visit",
   }),
   faq: routeMetadata({
@@ -153,10 +153,16 @@ export const pages = {
     path: GROWTH_PATH,
   }),
   sourcing1688: routeMetadata({
-    title: "1688 Sourcing Agent: We Buy, QC in China, Export",
+    title: "1688 Sourcing Agent: We Buy, QC and Ship for You",
     description:
-      "China desk pays 1688 in RMB, receives into our China warehouse, photo/video QC, then 3PL or freight. Not a 1688 app. Inspection USD 110/day.",
+      "Buy from 1688 without Chinese or an account. We check the seller, pay in RMB, do photo or video QC at our China warehouse, and ship. Get a quote first.",
     path: "/1688-sourcing",
+  }),
+  alibabaSourcingAgent: routeMetadata({
+    title: "Alibaba Sourcing Agent in China: Check Before You Pay",
+    description:
+      "Send an Alibaba link. Our China team checks the supplier, helps you buy, inspects the goods at our own warehouse and ships to you. Start with 1 piece.",
+    path: "/alibaba-sourcing-agent",
   }),
   sourcingForUae: routeMetadata({
     title: "China Sourcing for the UAE: Own Dubai Warehouse",
