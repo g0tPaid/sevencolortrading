@@ -7,7 +7,7 @@
  * and optionally `permalink` + `sourceLabel`.
  */
 
-export type ReviewSource = "Client" | "Reddit" | "LinkedIn" | "Email";
+export type ReviewSource = "Client" | "Google" | "Trustpilot" | "WhatsApp" | "Reddit" | "LinkedIn" | "Email";
 
 export type Review = {
   id: string;
@@ -25,11 +25,11 @@ export type Review = {
 
 export const reviewsIntro = {
   eyebrow: "References",
-  title: "Ask for a live reference, not a review farm",
+  title: "Real orders from our desk in China",
   description:
-    "This page does not publish star ratings, Trustpilot widgets, or anonymous quotes. Licenses and DUNS are on the about and FAQ pages. For a named client intro, WhatsApp the desk.",
+    "See photos of our work and check our licenses on the about page. We only publish reviews from real customers, with their permission.",
   moreLine:
-    "We will share an approved reference on WhatsApp when we have one that matches your market. Until then, verify the China and UAE licenses yourself.",
+    "Want to talk to a customer? Tell us your market and product. We will share an approved reference when we have one that matches.",
 } as const;
 
 /** Only approved rows are rendered. Keep this empty rather than shipping placeholders. */

@@ -4,8 +4,10 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { WhatsAppPrefill } from "@/components/layout/whatsapp-prefill";
 import { CtaBand, ServiceBadgeHero } from "@/components/shared/page-shell";
 import { ProofChips } from "@/components/trust/proof-chips";
+import { ProofPhotoGrid } from "@/components/trust/real-proof";
 import { Container } from "@/components/ui/primitives";
 import { company } from "@/lib/content";
+import { packingPhotos } from "@/lib/proof-photos";
 import { threePlFaqJsonLd, threePlPageJsonLd } from "@/lib/seo";
 import { pages } from "@/lib/route-seo";
 import { offerNode } from "@/lib/structured-data";
@@ -52,6 +54,15 @@ export default function ThreePlPage() {
             </article>
           ))}
         </div>
+
+        <section className="mt-16" aria-labelledby="three-pl-photos">
+          <h2 id="three-pl-photos" className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            Packing and dispatch, from our own desk
+          </h2>
+          <div className="mt-8">
+            <ProofPhotoGrid photos={packingPhotos} className="lg:grid-cols-4" />
+          </div>
+        </section>
 
         <section className="mt-16" aria-labelledby="three-pl-faq">
           <h2 id="three-pl-faq" className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">

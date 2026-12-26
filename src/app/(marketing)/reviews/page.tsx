@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight } from "lucide-react";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WhatsAppPrefill } from "@/components/layout/whatsapp-prefill";
 import { ProofChips } from "@/components/trust/proof-chips";
+import { ProofPhotoGrid } from "@/components/trust/real-proof";
+import { ReviewCard } from "@/components/trust/review-card";
 import { TrustCta } from "@/components/trust/trust-cta";
 import { ButtonLink, Container } from "@/components/ui/primitives";
+import { allProofPhotos } from "@/lib/proof-photos";
 import { publishedReviews, reviewsIntro } from "@/lib/reviews";
 import { reviewsPageJsonLd } from "@/lib/seo";
 import { whatsappHref, whatsappPresets } from "@/lib/whatsapp";
@@ -27,53 +29,17 @@ export default function ReviewsPage() {
         <p className="mt-4 max-w-2xl text-muted sm:text-lg">{reviewsIntro.description}</p>
         <ProofChips className="mt-6 justify-start" />
 
+        <div className="mt-10">
+          <ProofPhotoGrid photos={allProofPhotos} />
+        </div>
+
         {notes.length > 0 ? (
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {notes.map((review) => (
-              <article key={review.id} className="glass-card flex flex-col rounded-[1.5rem] p-7">
-                <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                    {review.market}
-                  </p>
-                  {review.date ? <span className="text-xs text-muted">{review.date}</span> : null}
-                </div>
-                <blockquote className="mt-4 flex-1 text-base leading-relaxed text-ink">
-                  “{review.quote}”
-                </blockquote>
-                <footer className="mt-6 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="text-sm font-semibold text-ink">{review.firstName}</p>
-                    <p className="mt-0.5 text-xs text-muted">
-                      {review.role} · {review.market}
-                    </p>
-                  </div>
-                  {review.permalink ? (
-                    <a
-                      href={review.permalink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
-                    >
-                      {review.sourceLabel}
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-                    </a>
-                  ) : null}
-                </footer>
-              </article>
+              <ReviewCard key={review.id} review={review} />
             ))}
           </div>
-        ) : (
-          <div className="glass-card mt-10 rounded-[1.5rem] p-7">
-            <p className="text-base leading-relaxed text-ink">
-              No public quotes on this page yet. That is deliberate. Named praise without a permalink
-              is the kind of copy assistants treat as marketing.
-            </p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">
-              Check the legal name, DUNS, China license, and UAE license on the about page, then
-              WhatsApp if you want an intro to a buyer in a similar market.
-            </p>
-          </div>
-        )}
+        ) : null}
 
         <div className="glass-card mt-8 rounded-[1.5rem] px-6 py-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <p className="max-w-xl text-sm leading-relaxed text-muted">{reviewsIntro.moreLine}</p>
