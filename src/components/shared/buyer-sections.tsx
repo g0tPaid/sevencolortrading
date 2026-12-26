@@ -72,7 +72,8 @@ export function FactTable({
 }: {
   caption: string;
   head: readonly string[];
-  rows: ReadonlyArray<readonly string[]>;
+  /** The first cell of each row is its plain-text label. */
+  rows: ReadonlyArray<readonly [string, ...React.ReactNode[]]>;
 }) {
   return (
     <div className="mt-6 overflow-x-auto" role="region" aria-label={caption} tabIndex={0}>

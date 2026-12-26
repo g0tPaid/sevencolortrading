@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CommonQuestions } from "@/components/seo/common-questions";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WhatsAppPrefill } from "@/components/layout/whatsapp-prefill";
+import { FactTable, QuoteButtons, SectionTitle } from "@/components/shared/buyer-sections";
 import { CtaBand, PageHero } from "@/components/shared/page-shell";
 import { ProofChips } from "@/components/trust/proof-chips";
 import { Container } from "@/components/ui/primitives";
@@ -34,6 +35,20 @@ const checks = [
   },
 ];
 
+const warnings = [
+  ["The bank account is in a person's name", "You may have little protection if the goods never arrive"],
+  ["The company on the invoice is not the one on the quotation", "You may be paying a different business"],
+  ["The supplier will not show the factory on video", "It may not be a factory at all"],
+  ["The price is far below every other quotation", "The material or the quantity may not be what you expect"],
+] as const;
+
+const compared = [
+  ["Question it answers", "Who am I buying from?", "Are these goods correct?"],
+  ["When", "Before you pay a deposit", "During production or before shipping"],
+  ["What we check", "License, production lines, capacity", "Your product against your specification"],
+  ["Use it for", "A new supplier", "Every important order"],
+] as const;
+
 export default function FactoryVerificationPage() {
   return (
     <>
@@ -47,11 +62,16 @@ export default function FactoryVerificationPage() {
       <WhatsAppPrefill message={whatsappPresets.rfq} />
       <PageHero
         eyebrow="China factory verification"
-        title="China factory verification: license, lines, and capacity"
-        description="China team validates credentials, capacity, and quality systems before you commit a purchase order. License checks, line walkthrough, then commercial terms. Not a tourist factory tour."
+        title="Factory verification in China: check before you pay"
+        description="Not sure if a supplier is real? Our team checks the business license, visits the factory and looks at its production lines before you send a deposit."
       />
       <Container className="py-16">
-        <ProofChips className="justify-start" />
+        <QuoteButtons
+          message={whatsappPresets.rfq}
+          label="Send the supplier on WhatsApp"
+          secondary={{ href: "/contact", label: "Request a quote" }}
+        />
+        <ProofChips className="mt-6 justify-start" />
         <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted" data-seo-answer>
           Factory verification is the identity and capacity check. Pre-shipment inspection is the
           lot check. Sourcing Center runs both from the China desk of Xiamen Ajmal Seven Color
@@ -89,6 +109,30 @@ export default function FactoryVerificationPage() {
             </article>
           ))}
         </div>
+
+        <SectionTitle>Warning signs before you pay</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          Ask for a check when you see one of these.
+        </p>
+        <FactTable
+          caption="Warning signs when paying a Chinese supplier"
+          head={["What you see", "Why it matters"]}
+          rows={warnings}
+        />
+
+        <SectionTitle>What to send us</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
+          Send the supplier&apos;s company name, preferably in Chinese, with the quotation, a link to
+          the listing and the factory address if you have it. Tell us what you want to buy and how
+          many, so we can check that the factory can make it.
+        </p>
+
+        <SectionTitle>Factory verification or inspection?</SectionTitle>
+        <FactTable
+          caption="Factory verification compared with product inspection"
+          head={["", "Factory verification", "Inspection"]}
+          rows={compared}
+        />
 
         <p className="mt-10 max-w-3xl text-sm leading-relaxed text-muted">
           After verification, lock the lot with{" "}

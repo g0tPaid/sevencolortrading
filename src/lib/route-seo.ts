@@ -10,15 +10,15 @@ export const pages = {
     path: "/",
   }),
   contact: routeMetadata({
-    title: "China Factory Sourcing: No MOQ and Photo/Video QC",
+    title: "Contact Sourcing Center: Get a China Sourcing Quote",
     description:
-      "China factory sourcing with no MOQ, start from 1 unit. Photo/video QC. Legal entity Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282.",
+      "Send your product, quantity and country. Our team in China replies within 24 hours with the next step. WhatsApp, email or form. No minimum order from our side.",
     path: "/contact",
   }),
   oemOdm: routeMetadata({
-    title: "China OEM/ODM and New Product Development (NDA-First)",
+    title: "OEM and ODM Sourcing Company in China: NDA First",
     description:
-      "OEM/ODM and new product development under NDA first. Concept, tooling, sampling, and mass production from the China desk. DUNS 509419282.",
+      "Make your own product in China. We match the factory, manage samples and tooling, check quality and ship. OEM or ODM, with an NDA before you share details.",
     path: "/oem-odm",
   }),
   amazonFba: routeMetadata({
@@ -28,15 +28,15 @@ export const pages = {
     path: "/amazon-fba",
   }),
   inspection: routeMetadata({
-    title: "China Inspection Service: USD 110/Day, PSI & DUPRO",
+    title: "China Inspection Service: USD 110/Day, On-Site QC",
     description:
-      "On-the-ground China inspection at USD 110 per inspector day: factory audit, PSI, DUPRO, loading supervision, photo/video QC. Not a remote-only review.",
+      "Inspectors in China check your goods at the factory or our warehouse: pre-shipment, during production, container loading and Amazon FBA orders. USD 110 per day.",
     path: "/inspection",
   }),
   threePl: routeMetadata({
-    title: "China 3PL: Own Warehouses in China and the UAE",
+    title: "China 3PL Warehouse: Storage, Pick and Pack, Shipping",
     description:
-      "Own China 3PL from our China warehouse and UAE hub, receive, store, pick, pack, and ship. Operator-owned, not a 3PL broker.",
+      "Our own 3PL warehouses in China and the UAE receive, check, store, pick, pack and ship your orders. You deal with the operator, not a broker. Ask for a quote.",
     path: "/3pl",
   }),
   dropshipping: routeMetadata({
@@ -70,15 +70,15 @@ export const pages = {
     path: "/faq",
   }),
   about: routeMetadata({
-    title: "About Sourcing Center: China Sourcing Desk",
+    title: "About Sourcing Center: Our Company, Licenses and Offices",
     description:
-      "Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282. China warehouse and the UAE. Licenses listed.",
+      "Sourcing Center is run by Xiamen Ajmal Seven Color Trading Co Ltd in China, with a branch in the UAE. See our licenses, addresses and DUNS 509419282.",
     path: "/about",
   }),
   services: routeMetadata({
-    title: "China Sourcing Services: QC, OEM, 3PL, Dropshipping",
+    title: "China Sourcing Services for Importers and Online Sellers",
     description:
-      "Full China sourcing desk: USD 110/day inspection, OEM/ODM, Amazon FBA private label, Visit China, own 3PL from our China warehouse and the UAE, dropshipping.",
+      "We find suppliers in China, check the factory, inspect your goods and ship from our own warehouse. Start with 1 piece where the supplier allows it. Get a quote.",
     path: "/services",
   }),
   knowledge: routeMetadata({
@@ -94,9 +94,9 @@ export const pages = {
     path: "/compare",
   }),
   howItWorks: routeMetadata({
-    title: "How China Factory Sourcing Works: RFQ to Delivery",
+    title: "China Factory Sourcing: How We Find and Check a Factory",
     description:
-      "Four-step China sourcing: share requirements, source verified factories, photo/video QC, then ship. No MOQ. Own 3PL from China warehouse and the UAE.",
+      "See how factory sourcing in China works: send your product, compare suppliers, approve a sample, check quality, then ship. No minimum order from our side.",
     path: "/how-it-works",
   }),
   industries: routeMetadata({
@@ -106,9 +106,9 @@ export const pages = {
     path: "/industries",
   }),
   factoryVerification: routeMetadata({
-    title: "China Factory Verification: License and Capacity Audits",
+    title: "Factory Verification in China: Check Before You Pay",
     description:
-      "On-ground factory audits in China: license, production lines, capacity, and quality systems before you fund a PO.",
+      "Is your Chinese supplier real? We check the business license, visit the factory, and look at production lines and capacity before you send a deposit.",
     path: "/factory-verification",
   }),
   privateLabel: routeMetadata({

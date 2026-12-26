@@ -193,8 +193,8 @@ export const services = [
   },
   {
     href: "/services",
-    title: "Full Sourcing Desk",
-    description: "Dedicated relationship managers in China and the UAE.",
+    title: "China sourcing services",
+    description: "See everything we do, from supplier search to delivery.",
   },
 ];
 

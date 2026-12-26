@@ -4,6 +4,7 @@ import { ArrowRight, BadgeCheck, ClipboardList, Factory, FileCheck2, Layers3, Pa
 import { NdaDownloadForm } from "@/components/nda/nda-download-form";
 import { CommonQuestions } from "@/components/seo/common-questions";
 import { JsonLd } from "@/components/seo/json-ld";
+import { FactTable, SectionTitle } from "@/components/shared/buyer-sections";
 import { CtaBand } from "@/components/shared/page-shell";
 import { Container } from "@/components/ui/primitives";
 import { company } from "@/lib/content";
@@ -12,6 +13,14 @@ import { pages } from "@/lib/route-seo";
 import { offerNode, serviceCopy } from "@/lib/structured-data";
 
 export const metadata: Metadata = pages.oemOdm;
+
+const models = [
+  ["Who has the design?", "You do", "The factory does"],
+  ["What you change", "Everything: size, material, parts, packaging", "Usually color, logo and packaging"],
+  ["Tooling", "Often needed, and agreed before production", "Usually exists already"],
+  ["Time to first sample", "Longer", "Shorter"],
+  ["Good for", "A new or unusual product", "Testing a market with less risk"],
+] as const;
 
 export default function OemOdmPage() {
   return (
@@ -27,7 +36,7 @@ export default function OemOdmPage() {
           <div className="min-w-0">
             <p className="inline-flex items-center gap-2 rounded-full border border-white bg-white/75 px-3 py-2 text-xs font-bold uppercase tracking-[0.11em] text-red-800 shadow-sm backdrop-blur-md sm:px-4">
               <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-              OEM / ODM Manufacturing in China
+              OEM and ODM sourcing company in China
             </p>
             <h1 className="mt-6 max-w-4xl text-balance font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
               Your product idea. <span className="text-red-800">Made real.</span>
@@ -83,6 +92,11 @@ export default function OemOdmPage() {
           ].map(item=><article key={item.number} className="rounded-3xl border border-ink/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span className="font-mono text-sm font-bold text-accent">{item.number}</span><h3 className="mt-5 font-display text-xl font-bold text-ink">{item.title}</h3><p className="mt-3 text-sm leading-7 text-muted">{item.body}</p></article>)}</div>
         </div>
         <div className="mt-12 rounded-3xl border border-ink/10 bg-background/60 p-6 sm:p-8"><h2 className="font-display text-xl font-bold text-ink">Support beyond manufacturing</h2><p className="mt-3 text-sm leading-7 text-muted">Coordinate <Link href="/inspection" className="font-semibold text-accent underline underline-offset-4">on-the-ground inspection</Link>, <Link href="/amazon-fba" className="font-semibold text-accent underline underline-offset-4">Amazon FBA preparation</Link>, or a <Link href="/visit" className="font-semibold text-accent underline underline-offset-4">hosted factory visit</Link>. Ready to start? <Link href="/contact" className="font-semibold text-accent underline underline-offset-4">Send your project brief</Link>.</p></div>
+        <SectionTitle>OEM or ODM: which one do you need?</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">With OEM, a factory makes your design. With ODM, you start from a product the factory already has and put your brand on it. As your sourcing agent, we help you choose, then compare factories that can really do it.</p>
+        <FactTable caption="OEM and ODM manufacturing compared" head={["", "OEM", "ODM"]} rows={models} />
+        <SectionTitle>What a sourcing company does that a factory does not</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">A factory sells its own production. We work for you: we compare more than one factory, check <Link href="/factory-verification" className="font-semibold text-accent underline underline-offset-4">who you are paying</Link>, follow samples and tooling, and check the goods before they leave. Only need your logo on an existing product? See <Link href="/private-label" className="font-semibold text-accent underline underline-offset-4">private label</Link>.</p>
         <NdaDownloadForm />
         <CommonQuestions items={serviceCommonQuestions["oem-odm"]} />
       </Container>
