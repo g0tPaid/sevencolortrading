@@ -1,4 +1,5 @@
 import type {ManagedShopProduct} from "./managed-model";
+import {skuBelongsTo} from "./shopify-checkout";
 
 export type ShopifySnapshot = {
   checkedOn:string; currency:string; storeHost:string; presentmentCurrencies:string[]; googleChannelPublished:number;
@@ -10,7 +11,7 @@ const key=(size:string,color:string)=>JSON.stringify([norm(size),norm(color)]);
 export function reconcileShopify(local:LocalProduct[], snapshot:ShopifySnapshot) {
   const bySku=new Map<string, ShopifySnapshot["products"]>();
   for(const p of snapshot.products){
-    const skus=new Set(p.variants.map(v=>v.sku).filter(Boolean));
+    const skus=new Set(p.variants.map(v=>skuBelongsTo(v.sku,p.handle)?p.handle:v.sku).filter(Boolean));
     for(const sku of skus){const existing=bySku.get(sku)??[];existing.push(p);bySku.set(sku,existing);}
   }
   const linked=new Set<string>();
