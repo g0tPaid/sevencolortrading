@@ -191,7 +191,7 @@ export function xiamenLocalBusinessNode(): JsonLdNode {
     address: postalAddress(xiamenOffice, "Fujian", "CN"),
     openingHoursSpecification: openingHours(),
     description:
-      "China hub and warehouse of Xiamen Ajmal Seven Color Trading Co Ltd, on-the-ground base for factory sourcing across China. Business license 91350200MAE8W9E67A. No. 79 Changbin Road, Xiamen City, Fujian, China.",
+      "China hub and warehouse of Xiamen Ajmal Seven Color Trading Co Ltd, on-the-ground base for factory sourcing across China. Business license 91350200MAE8W9E67A. Huli Avenue, Huli District, Xiamen City, Fujian, China.",
   };
 }
 

@@ -40,7 +40,7 @@ export function V2Trust() {
 
         <div className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2">
           {company.offices.map((o) => (
-            <div key={o.city} className="glass-card rounded-[1.5rem] p-5 sm:p-6">
+            <div key={o.city} className={`glass-card rounded-[1.5rem] p-5 sm:p-6 ${o.country === "China" ? "outline-2 -outline-offset-2 outline-accent" : ""}`}>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                 {o.country}
               </p>

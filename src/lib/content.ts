@@ -26,7 +26,7 @@ export const company = {
       city: "Xiamen",
       country: "China",
       role: "Head office",
-      address: "Xiamen Ajmal Seven Color Trading Co Ltd, No. 79 Changbin Road, Xiamen City, Fujian, China",
+      address: "Xiamen Ajmal Seven Color Trading Co Ltd, Huli Avenue, Huli District, Xiamen City, Fujian, China",
       license: "91350200MAE8W9E67A",
     },
     {

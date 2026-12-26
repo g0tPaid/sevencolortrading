@@ -56,7 +56,7 @@ export function HowToSourceFromChinaArticle() {
       <P>
         Listings are a scan, not a factory. A sourcing desk shortlists verified manufacturers:
         license, export path, capacity, and whether they actually make the goods or trade someone
-        else’s line. Sourcing Center does that from our China head office (No. 79 Changbin Road, Xiamen City, Fujian, China;
+        else’s line. Sourcing Center does that from our China head office (Huli Avenue, Huli District, Xiamen City, Fujian, China;
         China license 91350200MAE8W9E67A). Chinese factories that want to join the
         vendor shortlist apply at the{" "}
         <ArticleLink href="/factories/register">factory registration page</ArticleLink>

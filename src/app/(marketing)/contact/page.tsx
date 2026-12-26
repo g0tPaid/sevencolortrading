@@ -30,6 +30,21 @@ export default function ContactPage() {
           <p className="text-sm leading-relaxed text-muted" data-seo-answer>
             {serviceCopy.sourcing.description}
           </p>
+          {company.offices.map((o) => {
+            const isChina = o.country === "China";
+            return (
+              <div
+                key={o.city}
+                className={`glass-card rounded-[1.5rem] p-6 ${isChina ? "outline-2 -outline-offset-2 outline-accent" : ""}`}
+              >
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{o.label}</p>
+                <p className={isChina ? "mt-3 text-lg font-semibold leading-relaxed text-ink" : "mt-3 text-base font-medium text-ink"}>
+                  {o.address}
+                </p>
+                <p className="mt-2 font-mono text-xs text-muted">License {formatOfficeLicense(o)}</p>
+              </div>
+            );
+          })}
           <div className="glass-card rounded-[1.5rem] p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Email</p>
             <p className="mt-3 text-ink">{company.emails.corporate} (Corporate)</p>
@@ -46,13 +61,6 @@ export default function ContactPage() {
               Prefill WhatsApp
             </ButtonLink>
           </div>
-          {company.offices.map((o) => (
-            <div key={o.city} className="glass-card rounded-[1.5rem] p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">{o.label}</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{o.address}</p>
-              <p className="mt-2 font-mono text-xs text-muted">License {formatOfficeLicense(o)}</p>
-            </div>
-          ))}
           <div className="glass-card rounded-[1.5rem] p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">Credentials</p>
             <p className="mt-3 text-sm font-medium text-ink">{company.credentials.dunBradstreet}</p>

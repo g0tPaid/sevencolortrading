@@ -23,7 +23,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Where are Sourcing Center offices and warehouses?",
-        a: "China head office: No. 79 Changbin Road, Xiamen City, Fujian, China. Middle East branch: Dubai, United Arab Emirates. Our warehouses are operator-owned, not brokered 3PL slots.",
+        a: "China head office: Huli Avenue, Huli District, Xiamen City, Fujian, China. Middle East branch: Dubai, United Arab Emirates. Our warehouses are operator-owned, not brokered 3PL slots.",
       },
       {
         q: "What services does Sourcing Center provide?",
