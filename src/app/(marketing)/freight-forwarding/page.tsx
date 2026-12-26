@@ -33,11 +33,11 @@ const help = [
   },
   {
     title: "After the goods are counted",
-    text: "Freight starts once inspection is done, or once the lot is inbound at our Xiamen warehouse.",
+    text: "Freight starts once inspection is done, or once the lot is inbound at our China warehouse.",
   },
   {
     title: "Tracking stays here",
-    text: "Customs questions and tracking stay on this desk, including stock that also sits in Dubai / Al Ain.",
+    text: "Customs questions and tracking stay on this desk, including stock that also sits in Dubai.",
   },
 ] as const;
 
@@ -94,7 +94,7 @@ export default function FreightForwardingPage() {
             {[
               ["Source", "Factory, sample, and purchase order. Freight is not the first conversation."],
               ["Check", "Inspection on the ground, or photo and video QC, before the booking is final."],
-              ["Forward", "Sea, air, or rail from the factory or the Xiamen warehouse."],
+              ["Forward", "Sea, air, or rail from the factory or the China warehouse."],
             ].map(([title, text], i) => (
               <article key={title} className="glass-card rounded-[1.5rem] p-6">
                 <p className="font-mono text-[11px] font-semibold tracking-[0.18em] text-accent">
@@ -163,7 +163,7 @@ export default function FreightForwardingPage() {
               <h3 className="font-display text-xl font-semibold text-ink">Hold the stock</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 Use 3PL when the job is to receive, store, then pick and pack later, including
-                single units, in Xiamen or Dubai / Al Ain. Many orders do both: stage, then release
+                single units, in China or Dubai. Many orders do both: stage, then release
                 a lane when you are ready to sell.
               </p>
             </article>
@@ -177,7 +177,7 @@ export default function FreightForwardingPage() {
           </Link>
           . Warehouses:{" "}
           <Link href="/3pl" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            own 3PL in Xiamen and Dubai
+            own 3PL in China and Dubai
           </Link>
           . Before the box leaves:{" "}
           <Link href="/inspection" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
@@ -194,7 +194,7 @@ export default function FreightForwardingPage() {
               Talk to us on WhatsApp
             </h2>
             <p className="mt-3 max-w-xl text-muted">
-              Send the cargo, the destination, and whether it should move now or sit in Xiamen or
+              Send the cargo, the destination, and whether it should move now or sit in China or
               Dubai first. A relationship manager replies within 24 hours.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">

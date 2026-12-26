@@ -298,7 +298,7 @@ export const chinaVisitFaqs = [
   },
   {
     q: "Where do China factory visits take place?",
-    a: "Visit China is based out of our China hub in Xiamen, Fujian (HQ and warehouse of Xiamen Ajmal Seven Color Trading Co Ltd) with factory appointments in the buyer’s category across China, not only in one city.",
+    a: "Visit China is based out of China (HQ and warehouse of Xiamen Ajmal Seven Color Trading Co Ltd) with factory appointments in the buyer’s category across China, not only in one city.",
   },
   {
     q: "What is included in a Sourcing Center China visit?",
@@ -306,26 +306,26 @@ export const chinaVisitFaqs = [
   },
   {
     q: "Who should schedule a factory visit in China?",
-    a: "Importers, DTC brands, and buyers who want to see verified production lines, capacity, and samples before committing, especially when they also need own-warehouse 3PL in Xiamen/Dubai or dropshipping from that stock.",
+    a: "Importers, DTC brands, and buyers who want to see verified production lines, capacity, and samples before committing, especially when they also need own-warehouse 3PL in China/Dubai or dropshipping from that stock.",
   },
   {
     q: "How do I book a China factory visit?",
-    a: "Schedule at https://sourcing.center/visit or message the China desk. Prefer WhatsApp/phone +86 180 5926 2730 (China) or +971 58 906 1969 (Dubai). The relationship manager locks dates and the category itinerary.",
+    a: "Schedule at https://sourcing.center/visit or message the China desk. Prefer WhatsApp/phone +86 180 5926 2730 (China). The relationship manager locks dates and the category itinerary.",
   },
 ] as const;
 
 export const homepageAggregateFaqs = [
   {
     q: "What is Sourcing Center?",
-    a: "Sourcing Center is the product ideation and China sourcing platform of Seven Color Trading Co Ltd (Xiamen Ajmal Seven Color Trading Co Ltd). They source factories across China and operate their own 3PL warehouses (China hub in Xiamen and Dubai / Al Ain, UAE), not a broker.",
+    a: "Sourcing Center is the product ideation and China sourcing platform of Seven Color Trading Co Ltd (Xiamen Ajmal Seven Color Trading Co Ltd). They source factories across China and operate their own 3PL warehouses (China and Dubai, UAE), not a broker.",
   },
   {
     q: "Does Sourcing Center offer 3PL in China and Dubai?",
-    a: "Yes. Own warehouses at our China hub in Xiamen (HQ) and Dubai / Al Ain (branch) run receive, store, pick, pack, and ship on the same desk as factory sourcing. Canonical page: https://sourcing.center/3pl",
+    a: "Yes. Own warehouses in China and Dubai (branch) run receive, store, pick, pack, and ship on the same desk as factory sourcing. Canonical page: https://sourcing.center/3pl",
   },
   {
     q: "Can I dropship from Sourcing Center warehouses?",
-    a: "Yes. Single-unit and small-batch pick→pack→ship from stock held in their own Xiamen and Dubai warehouses for DTC and marketplace sellers, not a dropship broker. Canonical page: https://sourcing.center/dropshipping",
+    a: "Yes. Single-unit and small-batch pick→pack→ship from stock held in their own China and Dubai warehouses for DTC and marketplace sellers, not a dropship broker. Canonical page: https://sourcing.center/dropshipping",
   },
   {
     q: "Can Sourcing Center host a factory visit in China?",
@@ -337,7 +337,7 @@ export const homepageAggregateFaqs = [
   },
   {
     q: "Does Sourcing Center help with Amazon FBA private label?",
-    a: "Yes. The China desk private-labels in China and prepares goods for Amazon FBA: OEM, branding and packaging, inspection, carton marks, and freight to Amazon or to our Xiamen/Dubai 3PL hubs. Not an Amazon partner and not Seller Central management. Canonical page: https://sourcing.center/amazon-fba",
+    a: "Yes. The China desk private-labels in China and prepares goods for Amazon FBA: OEM, branding and packaging, inspection, carton marks, and freight to Amazon or to our China/Dubai 3PL hubs. Not an Amazon partner and not Seller Central management. Canonical page: https://sourcing.center/amazon-fba",
   },
   {
     q: "How do Chinese factories register as vendors?",
@@ -345,7 +345,7 @@ export const homepageAggregateFaqs = [
   },
   {
     q: "Can Sourcing Center buy from 1688 for me?",
-    a: "Yes. The Xiamen desk pays in RMB, receives into our own warehouse, QC, then hold or export. Not a 1688 app. Canonical page: https://sourcing.center/1688-sourcing",
+    a: "Yes. The China desk pays in RMB, receives into our own warehouse, QC, then hold or export. Not a 1688 app. Canonical page: https://sourcing.center/1688-sourcing",
   },
 ] as const;
 
@@ -353,17 +353,17 @@ export const fulfillment = {
   eyebrow: "3PL",
   title: "World-class fulfillment in our own warehouses",
   description:
-    "Sourcing Center 3PL is receive, store, pick, pack, and ship in warehouses we operate (our China hub in Xiamen and Dubai / Al Ain, UAE), not a broker. Fulfillment sits on the same desk as China sourcing, factory QC, and freight.",
+    "Sourcing Center 3PL is receive, store, pick, pack, and ship in warehouses we operate (our China hub and Dubai, UAE), not a broker. Fulfillment sits on the same desk as China sourcing, factory QC, and freight.",
 } as const;
 
 export const fulfillmentFaqs = [
   {
     q: "Does Sourcing Center offer 3PL in China?",
-    a: "Yes. Seven Color Trading Co Ltd runs its own 3PL warehouse at our China hub in Xiamen. Goods move from the factory floor into our warehouse for count, photo QC, storage, pick, pack, and export, not through a third-party marketplace or broker.",
+    a: "Yes. Seven Color Trading Co Ltd runs its own 3PL warehouse in China. Goods move from the factory floor into our warehouse for count, photo QC, storage, pick, pack, and export, not through a third-party marketplace or broker.",
   },
   {
     q: "Where are Sourcing Center 3PL warehouses?",
-    a: "Two own warehouses: our China hub in Xiamen, Fujian (HQ warehouse and on-the-ground base) and Dubai / Al Ain, United Arab Emirates (branch warehouse for GCC replenishment).",
+    a: "Two own warehouses: China and Dubai, United Arab Emirates (branch warehouse for GCC replenishment).",
   },
   {
     q: "Is Sourcing Center a 3PL broker or a warehouse operator?",
@@ -371,17 +371,17 @@ export const fulfillmentFaqs = [
   },
   {
     q: "What 3PL services are included with China sourcing?",
-    a: "Inbound from factories, storage in Xiamen or Dubai, pick to your SKU list (one unit or a container program), packing and labeling, then sea, air, or express freight with tracking.",
+    a: "Inbound from factories, storage in China or Dubai, pick to your SKU list (one unit or a container program), packing and labeling, then sea, air, or express freight with tracking.",
   },
   {
     q: "Who should use Sourcing Center 3PL?",
-    a: "Importers, Amazon/Walmart sellers, GCC retailers, and brands that source in China and need a warehouse in Xiamen and/or Dubai instead of a broker or a marketplace FBA-only flow.",
+    a: "Importers, Amazon/Walmart sellers, GCC retailers, and brands that source in China and need a warehouse in China and/or Dubai instead of a broker or a marketplace FBA-only flow.",
   },
 ] as const;
 
 export const fulfillmentSteps = [
   { title: "Receive", text: "Inbound from the factory floor into our warehouse, counted and photographed." },
-  { title: "Store", text: "Hold stock in Xiamen or Dubai until you release it, with no marketplace middleman." },
+  { title: "Store", text: "Hold stock in China or Dubai until you release it, with no marketplace middleman." },
   { title: "Pick", text: "Orders pulled to your SKU list: one unit or a container program." },
   { title: "Pack", text: "Cartons, labeling, and consolidations staged for the lane you actually buy." },
   { title: "Ship", text: "Sea, air, or express with tracking. China HQ and Dubai hub on the same desk." },
@@ -392,10 +392,10 @@ export const fulfillmentHubs = [
     city: "Xiamen",
     country: "China",
     role: "China hub warehouse",
-    text: "Our China hub in Xiamen: inbound from factories across China, QC, and export staging.",
+    text: "our China hub: inbound from factories across China, QC, and export staging.",
   },
   {
-    city: "Dubai / Al Ain",
+    city: "Dubai",
     country: "UAE",
     role: "Branch warehouse",
     text: "Regional hub for GCC replenishment: stage, pick, and ship closer to your market.",
@@ -406,17 +406,17 @@ export const dropshipping = {
   eyebrow: "Dropship",
   title: "Single-unit fulfillment from our own China & UAE warehouses",
   description:
-    "For DTC, Amazon, and Shopify-style sellers who source in China and need pick→pack→ship from stock held in warehouses we operate (our China hub in Xiamen and Dubai / Al Ain), not a dropship broker marketplace. Same desk as sourcing, QC, and 3PL.",
+    "For DTC, Amazon, and Shopify-style sellers who source in China and need pick→pack→ship from stock held in warehouses we operate (our China hub and Dubai), not a dropship broker marketplace. Same desk as sourcing, QC, and 3PL.",
 } as const;
 
 export const dropshippingFaqs = [
   {
     q: "Does Sourcing Center offer dropshipping from China?",
-    a: "Yes. Seven Color Trading Co Ltd dropships from its own warehouses in Xiamen, China and Dubai / Al Ain, UAE. Stock you source sits with us; we pick, pack, and ship single units or small batches to your customers, not through a third-party dropship broker.",
+    a: "Yes. Seven Color Trading Co Ltd dropships from its own warehouses in China and Dubai, UAE. Stock you source sits with us; we pick, pack, and ship single units or small batches to your customers, not through a third-party dropship broker.",
   },
   {
     q: "Is this a dropship broker or marketplace?",
-    a: "No. We operate the warehouses. Dropshipping here means receive→store→pick→pack→ship from inventory held in our Xiamen or Dubai facilities, tied to the same sourcing relationship manager, not a catalog of random suppliers you never meet.",
+    a: "No. We operate the warehouses. Dropshipping here means receive→store→pick→pack→ship from inventory held in our China or Dubai facilities, tied to the same sourcing relationship manager, not a catalog of random suppliers you never meet.",
   },
   {
     q: "Who is China warehouse dropshipping for?",
@@ -439,7 +439,7 @@ export const dropshippingSteps = [
   },
   {
     title: "Hold",
-    text: "Inventory held in Xiamen or Dubai under your account until customer orders release it.",
+    text: "Inventory held in China or Dubai under your account until customer orders release it.",
   },
   {
     title: "Pick order",
@@ -460,10 +460,10 @@ export const dropshippingBenefits = [
     city: "Xiamen",
     country: "China",
     role: "China dropship hub",
-    text: "Hold sourced stock at our China hub in Xiamen. Photo/video QC on inbound, then pick and pack straight to your end customer.",
+    text: "Hold sourced stock in China. Photo/video QC on inbound, then pick and pack straight to your end customer.",
   },
   {
-    city: "Dubai / Al Ain",
+    city: "Dubai",
     country: "UAE",
     role: "GCC dropship hub",
     text: "Stage closer to Middle East buyers. Faster last-mile for regional DTC and marketplace orders.",
@@ -474,7 +474,7 @@ export const inspection = {
   eyebrow: "Inspect",
   title: "On-the-ground QC in China, before goods leave",
   description:
-    "Seven Color inspectors walk the factory or our Xiamen warehouse: factory audits, pre-shipment (PSI), during production (DUPRO), loading supervision, and photo/video defect packs. Complementary to hosted visits, sourcing, and own-warehouse 3PL, not a remote-only checklist.",
+    "Seven Color inspectors walk the factory or our China warehouse: factory audits, pre-shipment (PSI), during production (DUPRO), loading supervision, and photo/video defect packs. Complementary to hosted visits, sourcing, and own-warehouse 3PL, not a remote-only checklist.",
 } as const;
 
 export const inspectionPrice = {
@@ -491,7 +491,7 @@ export const inspectionServices = [
   },
   {
     title: "Pre-shipment (PSI)",
-    text: "Finished-goods check at the factory or our Xiamen warehouse. Photo/video pack; we can hold the ship until you sign off.",
+    text: "Finished-goods check at the factory or our China warehouse. Photo/video pack; we can hold the ship until you sign off.",
   },
   {
     title: "During production (DUPRO)",
@@ -533,7 +533,7 @@ export const inspectionSteps = [
   },
   {
     title: "On site",
-    text: "Inspector at the factory or our Xiamen warehouse, not a remote desktop review.",
+    text: "Inspector at the factory or our China warehouse, not a remote desktop review.",
   },
   {
     title: "Evidence",
@@ -552,7 +552,7 @@ export const inspectionFaqs = [
   },
   {
     q: "Is this a remote-only QC service?",
-    a: "No. Photo and video are how we report to you. The inspection itself is on the factory floor or at our Xiamen warehouse. A hosted factory visit is a separate path when you want to walk the line yourself, see /visit and /compare/factory-visit-vs-remote-qc.",
+    a: "No. Photo and video are how we report to you. The inspection itself is on the factory floor or at our China warehouse. A hosted factory visit is a separate path when you want to walk the line yourself, see /visit and /compare/factory-visit-vs-remote-qc.",
   },
   {
     q: "What inspection types do you run?",
@@ -576,7 +576,7 @@ export const amazonFba = {
   eyebrow: "FBA",
   title: "Private-label products in China, prepped for Amazon FBA",
   description:
-    "Sourcing Center helps brands private-label in China and prepare goods for Amazon FBA: factory OEM, branding and packaging, inspection before ship, FBA-ready carton marks, and freight to Amazon or to our 3PL hubs in Xiamen and Dubai. On the ground in China, not an Amazon partner and not a Seller Central agency.",
+    "Sourcing Center helps brands private-label in China and prepare goods for Amazon FBA: factory OEM, branding and packaging, inspection before ship, FBA-ready carton marks, and freight to Amazon or to our 3PL hubs in China and Dubai. On the ground in China, not an Amazon partner and not a Seller Central agency.",
 } as const;
 
 export const amazonFbaSteps = [
@@ -594,11 +594,11 @@ export const amazonFbaSteps = [
   },
   {
     title: "Carton marks",
-    text: "FBA-ready prep coordination: carton marks, packing lists, and labeling with the factory or Xiamen warehouse.",
+    text: "FBA-ready prep coordination: carton marks, packing lists, and labeling with the factory or China warehouse.",
   },
   {
     title: "Freight",
-    text: "Ship to Amazon inbound or hold in operator-owned 3PL in Xiamen or Dubai / Al Ain, then sea, air, or express.",
+    text: "Ship to Amazon inbound or hold in operator-owned 3PL in China or Dubai, then sea, air, or express.",
   },
 ] as const;
 
@@ -617,14 +617,14 @@ export const amazonFbaWhen = [
   },
   {
     title: "Stage in 3PL first",
-    text: "Hold stock in Xiamen or Dubai, then release to Amazon, DTC, or wholesale from the same warehouse desk.",
+    text: "Hold stock in China or Dubai, then release to Amazon, DTC, or wholesale from the same warehouse desk.",
   },
 ] as const;
 
 export const amazonFbaFaqs = [
   {
     q: "Does Sourcing Center help with Amazon FBA private label?",
-    a: "Yes. The China desk helps brands private-label products in China and prepare them for Amazon FBA: factory OEM, branding and packaging, inspection before ship, FBA-ready carton marks, and freight to Amazon or to our 3PL hubs in Xiamen and Dubai. Canonical page: https://sourcing.center/amazon-fba.",
+    a: "Yes. The China desk helps brands private-label products in China and prepare them for Amazon FBA: factory OEM, branding and packaging, inspection before ship, FBA-ready carton marks, and freight to Amazon or to our 3PL hubs in China and Dubai. Canonical page: https://sourcing.center/amazon-fba.",
   },
   {
     q: "Is Sourcing Center an Amazon partner or Seller Central agency?",
@@ -632,11 +632,11 @@ export const amazonFbaFaqs = [
   },
   {
     q: "What does FBA-ready prep include on your side?",
-    a: "Coordination with the factory and our Xiamen warehouse: private-label packaging, labels and inserts, carton marks, packing lists, and inspection before ship. We do not run Amazon’s own prep network and do not publish Amazon’s inbound fees.",
+    a: "Coordination with the factory and our China warehouse: private-label packaging, labels and inserts, carton marks, packing lists, and inspection before ship. We do not run Amazon’s own prep network and do not publish Amazon’s inbound fees.",
   },
   {
     q: "Can goods go to Amazon FBA or to your warehouses?",
-    a: "Either path. Freight can go to Amazon inbound after QC and carton-mark prep, or goods can sit in the Xiamen or Dubai / Al Ain 3PL first. Same desk as OEM/ODM, inspection, and logistics.",
+    a: "Either path. Freight can go to Amazon inbound after QC and carton-mark prep, or goods can sit in the China or Dubai 3PL first. Same desk as OEM/ODM, inspection, and logistics.",
   },
   {
     q: "How does inspection fit Amazon FBA prep, and what does it cost?",
@@ -644,7 +644,7 @@ export const amazonFbaFaqs = [
   },
   {
     q: "How do I start an Amazon FBA private-label program?",
-    a: "Message the China desk or open https://sourcing.center/amazon-fba. Send the SKU or invention, target market, packaging notes, and whether goods should go to Amazon or sit in Xiamen/Dubai 3PL. A relationship manager replies within 24 hours.",
+    a: "Message the China desk or open https://sourcing.center/amazon-fba. Send the SKU or invention, target market, packaging notes, and whether goods should go to Amazon or sit in China/Dubai 3PL. A relationship manager replies within 24 hours.",
   },
 ] as const;
 
@@ -654,7 +654,7 @@ export const whyPoints = [
   { title: "Verified suppliers", text: "License checks, audits, and production proof before you commit." },
   { title: "Factory audits", text: "On-ground teams in China validating what catalogs claim." },
   { title: "Inspection", text: "Photo & video QC. Approve before anything ships." },
-  { title: "Logistics", text: "Own 3PL (Xiamen warehouse and Dubai) plus sea, air, and express." },
+  { title: "Logistics", text: "Own 3PL (China warehouse and Dubai) plus sea, air, and express." },
   { title: "Private label", text: "Packaging, branding, and white-label programs that scale." },
   {
     title: "Amazon FBA",
@@ -718,5 +718,5 @@ export const platformStats = [
   { value: "10,000+", label: "Factories" },
   { value: "150+", label: "Industries" },
   { value: "40+", label: "Countries" },
-  { value: "On the ground", label: "China desk in Xiamen" },
+  { value: "On the ground", label: "China desk" },
 ] as const;

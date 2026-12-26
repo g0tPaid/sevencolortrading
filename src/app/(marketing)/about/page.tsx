@@ -12,7 +12,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="About"
         title="Connecting businesses to global manufacturing"
-        description="Seven Color simplifies China procurement with transparent sourcing, on-ground verification, and logistics through our China hub in Xiamen and Dubai."
+        description="Seven Color simplifies China procurement with transparent sourcing, on-ground verification, and logistics through China and Dubai."
       />
       <Container className="grid gap-10 py-16 lg:grid-cols-2">
         <div>
@@ -30,7 +30,7 @@ export default function AboutPage() {
           <ul className="mt-6 space-y-6">
             {company.offices.map((o) => (
               <li key={o.city}>
-                <p className="font-semibold text-ink">{o.city} · {o.role}</p>
+                <p className="font-semibold text-ink">{o.label}</p>
                 <p className="mt-1 text-sm text-muted leading-relaxed">{o.address}</p>
                 <p className="mt-1 font-mono text-xs text-muted">License {formatOfficeLicense(o)}</p>
               </li>

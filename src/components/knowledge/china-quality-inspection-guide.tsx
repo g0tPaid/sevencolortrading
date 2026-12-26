@@ -62,7 +62,7 @@ export function ChinaQualityInspectionGuide() {
         third-party inspection accreditation.
       </P>
       <P>
-        DUNS 509419282. Warehouses in Xiamen, Fujian and Dubai / Al Ain. Book a job
+        DUNS 509419282. Warehouses in China and Dubai. Book a job
         from the{" "}
         <ArticleLink href="/inspection">inspection service page</ArticleLink>. Pair a first factory
         with a{" "}
@@ -101,14 +101,14 @@ export function ChinaQualityInspectionGuide() {
 
       <H2>PSI (pre-shipment inspection)</H2>
       <P>
-        PSI is the finished-goods check at the factory or at Sourcing Center’s Xiamen warehouse.
+        PSI is the finished-goods check at the factory or at Sourcing Center’s China warehouse.
         Carton marks, quantity, appearance, function, and packing against the golden sample. The
         desk can hold the ship until you sign off. That hold is the point: a failed PSI should not
         become a container claim two weeks later.
       </P>
       <P>
         After a pass, goods can load to your forwarder or move into{" "}
-        <ArticleLink href="/3pl">own 3PL stock in Xiamen or Dubai</ArticleLink>
+        <ArticleLink href="/3pl">own 3PL stock in China or Dubai</ArticleLink>
         for pick, pack, and later release, including{" "}
         <ArticleLink href="/dropshipping">dropship units</ArticleLink> from the same inventory.
       </P>
@@ -144,7 +144,7 @@ export function ChinaQualityInspectionGuide() {
 
       <H2>Remote report vs on-the-ground check</H2>
       <P>
-        On-the-ground: inspector at the factory or the Xiamen warehouse at USD 110 per inspector
+        On-the-ground: inspector at the factory or the China warehouse at USD 110 per inspector
         day. Remote-looking: you receive the pack. Hosted visit: you walk the line yourself on a
         3-day Visit China program based out of Xiamen (airport coordination, verified factories, HQ warehouse, interpreter).
         Many buyers visit once, then run PSI or DUPRO on later lots. Inspection is complementary to
@@ -168,8 +168,8 @@ export function ChinaQualityInspectionGuide() {
       </P>
       <P>
         A fail should stop the lane. The China desk can hold goods until you sign off, then load or
-        move the lot into 3PL. Inbound to our China hub in Xiamen is counted and photographed even on
-        replenishment; a formal PSI is for when the risk is a container, not a carton. Dubai / Al Ain
+        move the lot into 3PL. Inbound to our China hub is counted and photographed even on
+        replenishment; a formal PSI is for when the risk is a container, not a carton. Dubai
         is the GCC stage, not a second factory-audit site, audits, DUPRO, and PSI for China
         production stay with the China desk. Private-label packing marks belong in the brief; see{" "}
         <ArticleLink href="/knowledge/private-label-packaging">
@@ -190,7 +190,7 @@ export function ChinaQualityInspectionGuide() {
         tooling, or a first handshake. Book inspection when you need a lot-level gate. Use 3PL when
         the lot should not leave China or the UAE the same week it passed. The operator is one legal
         entity: Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282, warehouses in
-        Xiamen and Dubai / Al Ain. How to run the full path is in{" "}
+        China and Dubai. How to run the full path is in{" "}
         <ArticleLink href="/knowledge/how-to-source-from-china">
           how to source from China
         </ArticleLink>
@@ -225,7 +225,7 @@ export function ChinaQualityInspectionGuide() {
               [
                 "Goods finished",
                 "PSI",
-                "Finished-goods check at factory or Xiamen warehouse; hold-the-ship.",
+                "Finished-goods check at factory or China warehouse; hold-the-ship.",
               ],
               [
                 "Container stuffing",
@@ -255,11 +255,11 @@ export function ChinaQualityInspectionGuide() {
       <P>
         Rate for on-the-ground inspection: USD 110 per inspector day. Confirm how many days with
         SKU, factory or warehouse location, and spec. Email info@sevencolortrading.com or WhatsApp
-        +86 180 5926 2730 (China) / +971 58 906 1969 (UAE).
+        +86 180 5926 2730 (China).
       </P>
       <P>
         After a pass, inbound can sit in{" "}
-        <ArticleLink href="/3pl">Xiamen or Dubai 3PL</ArticleLink>
+        <ArticleLink href="/3pl">China or Dubai 3PL</ArticleLink>
         {" "}and leave by{" "}
         <ArticleLink href="/logistics">sea, air, or express</ArticleLink>. How to source end-to-end:{" "}
         <ArticleLink href="/knowledge/how-to-source-from-china">

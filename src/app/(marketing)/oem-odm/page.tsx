@@ -74,7 +74,7 @@ export default function OemOdmPage() {
       </section>
       <Container className="py-14 sm:py-20 [&_#nda]:scroll-mt-28 sm:[&_#nda]:scroll-mt-32">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-16">
-          <div><p className="section-kicker">A clearer path to production</p><h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">From concept to finished product</h2><p className="mt-5 text-base leading-8 text-muted" data-seo-answer>{serviceCopy["oem-odm"].description}</p><p className="mt-4 text-sm leading-7 text-muted">Operated by {company.legalNameFull}. DUNS {company.credentials.dunsNumber}. Warehouse operations in Xiamen and Dubai / Al Ain.</p></div>
+          <div><p className="section-kicker">A clearer path to production</p><h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">From concept to finished product</h2><p className="mt-5 text-base leading-8 text-muted" data-seo-answer>{serviceCopy["oem-odm"].description}</p><p className="mt-4 text-sm leading-7 text-muted">Operated by {company.legalNameFull}. DUNS {company.credentials.dunsNumber}. Warehouse operations in China and Dubai.</p></div>
           <div className="grid gap-4 sm:grid-cols-2">{[
             {number:"01",title:"Product brief",body:"Tell us what you want to build, your specifications and expected quantities."},
             {number:"02",title:"Prototype & sampling",body:"Refine materials, construction and product details before committing."},

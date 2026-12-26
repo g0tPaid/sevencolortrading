@@ -243,7 +243,7 @@ export default async function ProductOpportunityPage({
               <Link href="/inspection" className="font-medium text-ink underline-offset-4 hover:underline">
                 China quality inspection
               </Link>{" "}
-              are available. Goods can be received at the Xiamen warehouse and moved through{" "}
+              are available. Goods can be received at the China warehouse and moved through{" "}
               <Link href="/3pl" className="font-medium text-ink underline-offset-4 hover:underline">
                 China warehouse consolidation
               </Link>{" "}

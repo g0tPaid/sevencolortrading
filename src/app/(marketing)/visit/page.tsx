@@ -63,7 +63,7 @@ export default function VisitPage() {
               </Link>
               . After the trip, hold stock in{" "}
               <Link href="/3pl" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-                Xiamen or Dubai 3PL
+                China or Dubai 3PL
               </Link>
               .
             </p>

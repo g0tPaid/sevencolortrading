@@ -14,12 +14,12 @@ export default function HowItWorksPage() {
       <PageHero
         eyebrow="How it works"
         title="How China factory sourcing works: RFQ to delivery"
-        description="Share the brief once. The China desk sources verified factories, photo/video QC, inspects at USD 110/day when you want a lot check, then ships from Xiamen or Dubai."
+        description="Share the brief once. The China desk sources verified factories, photo/video QC, inspects at USD 110/day when you want a lot check, then ships from China or Dubai."
       />
       <Container className="py-16">
         <p className="mb-10 max-w-3xl text-sm leading-relaxed text-muted" data-seo-answer>
           Four gates: RFQ, factory match, quality proof, then freight or own 3PL. No required MOQ.
-          1688 links are welcome; the desk pays in RMB and receives into the Xiamen warehouse. Field
+          1688 links are welcome; the desk pays in RMB and receives into the China warehouse. Field
           guide:{" "}
           <Link href="/knowledge/how-to-source-from-china" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
             how to source from China

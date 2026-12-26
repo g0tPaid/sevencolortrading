@@ -73,7 +73,7 @@ export const growthCopy = {
     zh: "工厂 → 国际形象 → 国际买家。",
   },
   support: {
-    en: "Xiamen desk replies in English and 中文. This is an inquiry, not a checkout. Vendor registration stays free and separate.",
+    en: "China desk replies in English and 中文. This is an inquiry, not a checkout. Vendor registration stays free and separate.",
     zh: "厦门团队提供中英文沟通。本页仅接受咨询，不支持在线付款。供应商登记仍然免费，与是否购买本页服务无关。",
   },
   ctaStart: { en: "Get Started", zh: "开始咨询" },
@@ -199,7 +199,7 @@ export const growthCopy = {
     zh: "为什么交给 sourcing.center",
   },
   whyBody: {
-    en: "We already sit between Chinese factories and international buyers, sourcing, QC, and 3PL from Xiamen and Dubai. This service uses that intersection. We are not a generic web-design agency, and we do not claim to be the largest or #1 anything.",
+    en: "We already sit between Chinese factories and international buyers, sourcing, QC, and 3PL from China and Dubai. This service uses that intersection. We are not a generic web-design agency, and we do not claim to be the largest or #1 anything.",
     zh: "我们本来就做中国工厂和海外买家之间的事：厦门、迪拜的采购、验货和仓储。这项服务就是冲着这个位置来的。我们不是普通建站公司，也不自称第一、最大。",
   },
 
@@ -230,7 +230,7 @@ export const growthCopy = {
   crossGrowth: { en: "Inquire about growth services", zh: "咨询出海服务" },
 
   formKicker: { en: "Inquiry", zh: "咨询表单" },
-  formTitle: { en: "Tell the Xiamen desk about your factory", zh: "向厦门团队介绍您的工厂" },
+  formTitle: { en: "Tell the China desk about your factory", zh: "向厦门团队介绍您的工厂" },
   formLead: {
     en: "Send an inquiry. We contact you, there is no online payment on this page.",
     zh: "提交咨询后由我们联系您。本页不支持在线付款。",
@@ -239,7 +239,7 @@ export const growthCopy = {
   formSubmitting: { en: "Sending…", zh: "提交中…" },
   formSuccessTitle: { en: "Inquiry received", zh: "咨询已收到" },
   formSuccessBody: {
-    en: "The Xiamen desk will review your note and contact you. This is not a purchase and not vendor approval.",
+    en: "The China desk will review your note and contact you. This is not a purchase and not vendor approval.",
     zh: "厦门团队会查看您的资料并与您联系。这不是付款，也不等于供应商审核通过。",
   },
   whatsappPreset: {
@@ -451,7 +451,7 @@ export const workflowSteps: Array<{ kicker: Bilingual; title: Bilingual }> = [
 export const marketingPoints: Bilingual[] = [
   { en: "Listing maintenance from updates you send (new photos, discontinued SKUs, packing changes)", zh: "按您提供的更新维护平台商品页面（新照片、停产型号、包装变化等）" },
   { en: "Light international marketing coordination, content and channel notes, not fake ad spend claims", zh: "轻度国际营销配合：内容与渠道建议，不虚构广告投放效果" },
-  { en: "A single Xiamen contact for the three-month window", zh: "三个月内由厦门团队专人对接" },
+  { en: "A single China contact for the three-month window", zh: "三个月内由厦门团队专人对接" },
   { en: "Written scope before work starts, customized, not a hidden monthly subscription", zh: "开工前书面确认范围：按项目定制，不是隐性包月" },
 ];
 
@@ -491,7 +491,7 @@ export const whyCards: Array<{ title: Bilingual; text: Bilingual }> = [
     },
   },
   {
-    title: { en: "Xiamen desk, not a distant agency", zh: "厦门团队，不是远程空壳公司" },
+    title: { en: "China desk, not a distant agency", zh: "厦门团队，不是远程空壳公司" },
     text: {
       en: "Presence work is coordinated from the same city as sourcing.",
       zh: "形象服务和采购，由同一座城市的团队来做。",
@@ -632,7 +632,7 @@ export const growthFaqs: Array<{ q: Bilingual; a: Bilingual }> = [
   {
     q: { en: "How do we start?", zh: "如何开始？" },
     a: {
-      en: "Submit the inquiry form on this page or WhatsApp the Xiamen desk. We review and contact you. There is no online checkout here.",
+      en: "Submit the inquiry form on this page or WhatsApp the China desk. We review and contact you. There is no online checkout here.",
       zh: "在本页提交咨询表单，或通过 WhatsApp 联系厦门团队。我们评估后与您联系。本页不支持在线付款。",
     },
   },

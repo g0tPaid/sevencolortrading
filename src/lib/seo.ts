@@ -39,7 +39,7 @@ export const seoKeywords = [
   "own warehouse 3PL",
   "pick pack ship China",
   "GCC 3PL",
-  "Al Ain warehouse",
+  "Dubai warehouse",
   "dropshipping from China",
   "China warehouse dropship",
   "Xiamen dropshipping",
@@ -66,7 +66,7 @@ export const seoKeywords = [
 ];
 
 export const defaultDescription =
-  "China sourcing desk with factories across China. Visit China, own 3PL from our Xiamen warehouse and Dubai hub. No MOQ, QC, inspection USD 110/day.";
+  "China sourcing desk with factories across China. Visit China, own 3PL from our China warehouse and Dubai hub. No MOQ, QC, inspection USD 110/day.";
 
 export function absoluteUrl(path = "") {
   if (!path) return siteUrl;
@@ -98,10 +98,10 @@ export function organizationJsonLd() {
         department: [
           {
             "@type": "Warehouse",
-            name: "Sourcing Center 3PL: China hub warehouse in Xiamen",
+            name: "Sourcing Center 3PL: China warehouse",
             address: {
               "@type": "PostalAddress",
-              streetAddress: company.offices[1]?.address,
+              streetAddress: company.offices[0]?.address,
               addressLocality: "Xiamen",
               addressRegion: "Fujian",
               addressCountry: "CN",
@@ -109,12 +109,12 @@ export function organizationJsonLd() {
           },
           {
             "@type": "Warehouse",
-            name: "Sourcing Center 3PL: Dubai / Al Ain warehouse",
+            name: "Sourcing Center 3PL: Middle East branch, Dubai",
             address: {
               "@type": "PostalAddress",
-              streetAddress: company.offices[0]?.address,
-              addressLocality: "Al Ain",
-              addressRegion: "Abu Dhabi",
+              streetAddress: company.offices[1]?.address,
+              addressLocality: "Dubai",
+              addressRegion: "Dubai",
               addressCountry: "AE",
             },
           },
@@ -132,7 +132,7 @@ export function organizationJsonLd() {
       {
         "@type": "Service",
         "@id": `${siteUrl}/3pl#service`,
-        name: "China 3PL warehouse fulfillment (Xiamen and Dubai hubs)",
+        name: "China 3PL warehouse fulfillment (China and Dubai hubs)",
         serviceType: "Third-party logistics",
         url: `${siteUrl}/3pl`,
         description: fulfillment.description,
@@ -237,7 +237,7 @@ export function threePlPageJsonLd() {
     "@type": "WebPage",
     "@id": `${siteUrl}/3pl#webpage`,
     url: `${siteUrl}/3pl`,
-    name: "China 3PL warehouses in Xiamen and Dubai | Sourcing Center",
+    name: "China 3PL warehouses in China and Dubai | Sourcing Center",
     description: fulfillment.description,
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/3pl#service` },

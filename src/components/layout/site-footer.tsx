@@ -95,7 +95,7 @@ export function SiteFooter() {
               {company.offices.map((o) => (
                 <li key={o.city}>
                   <p className="font-medium text-paper">
-                    {o.city}, {o.country}
+                    {o.label}
                   </p>
                   <p className="mt-1 text-xs leading-relaxed">{o.address}</p>
                   <p className="mt-1.5 font-mono text-[11px] text-paper/55">
@@ -107,7 +107,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-12 space-y-5 border-t border-white/10 pt-6">
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4">
             {company.locations.map((loc) => (
               <a
                 key={loc.phone}

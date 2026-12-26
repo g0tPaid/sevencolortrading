@@ -91,7 +91,7 @@ export default function ThreePlPage() {
       </Container>
       <CtaBand
         title="Talk to the 3PL desk"
-        description="Tell us the SKU, quantity, and whether stock should sit in Xiamen or Dubai. A relationship manager replies within 24 hours."
+        description="Tell us the SKU, quantity, and whether stock should sit in China or Dubai. A relationship manager replies within 24 hours."
         whatsappMessage={whatsappPresets.threePl}
       />
     </>

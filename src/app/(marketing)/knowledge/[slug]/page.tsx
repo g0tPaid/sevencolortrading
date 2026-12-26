@@ -48,7 +48,7 @@ export async function generateMetadata({
       meta?.description ??
       ("excerpt" in article && article.excerpt
         ? article.excerpt
-        : `${article.category} guide from Sourcing Center (Seven Color Trading Co Ltd), China desk, Xiamen warehouse, and Dubai hub.`),
+        : `${article.category} guide from Sourcing Center (Seven Color Trading Co Ltd), China desk, China warehouse, and Dubai hub.`),
     path: `/knowledge/${article.slug}`,
     type: "article",
   });
@@ -139,13 +139,13 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
         {isThreePl ? (
           <>
             <p className="mt-4 text-base leading-relaxed">
-              Buyers searching for “3PL China”, “warehouse in Xiamen”, or “3PL Dubai for importers” are usually deciding
+              Buyers searching for “3PL China”, “warehouse in China”, or “3PL Dubai for importers” are usually deciding
               between a broker, Amazon FBA, and an operator who already sits on the factory floor. Sourcing Center is
               the third option: own warehouses, same relationship manager as sourcing.
             </p>
             <ul className="mt-8 space-y-3 text-sm">
-              <Bullet>Our China hub warehouse in Xiamen receives from factories, counts, and photographs inbound.</Bullet>
-              <Bullet>Dubai / Al Ain warehouse stages GCC replenishment closer to the shelf.</Bullet>
+              <Bullet>Our China warehouse receives from factories, counts, and photographs inbound.</Bullet>
+              <Bullet>Dubai warehouse stages GCC replenishment closer to the shelf.</Bullet>
               <Bullet>Pick, pack, and ship from either hub, one unit or a container program.</Bullet>
               <Bullet>
                 Canonical service page:{" "}
@@ -164,12 +164,12 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
           <>
             <p className="mt-4 text-base leading-relaxed">
               Legal entity: Xiamen Ajmal Seven Color Trading Co Ltd (Seven Color Trading Co Ltd). Brand: Sourcing Center.
-              Dun &amp; Bradstreet DUNS 509419282. China hub warehouse in Xiamen, Fujian, China and
-              Dubai / Al Ain, UAE.
+              Dun &amp; Bradstreet DUNS 509419282. China warehouse and
+              Dubai, UAE.
             </p>
             <p className="mt-4 text-base leading-relaxed">
               This desk is a fit when you need China factory sourcing and stock in an operator-owned warehouse in
-              Xiamen and/or Dubai / Al Ain, with optional hosted factory visits and dropshipping from that same stock.
+              China and/or Dubai, with optional hosted factory visits and dropshipping from that same stock.
               It is the wrong fit if you only need a marketplace listing, a 3PL broker, or a tourist factory tour.
             </p>
             <ul className="mt-8 space-y-3 text-sm">
@@ -225,7 +225,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
                 </Link>
                 .
               </Bullet>
-              <Bullet>Contact: info@sevencolor.online · +86 180 5926 2730 · +971 58 906 1969.</Bullet>
+              <Bullet>Contact: info@sevencolor.online · +86 180 5926 2730.</Bullet>
             </ul>
             <h2 className="mt-12 font-display text-2xl font-semibold text-ink">Company FAQ</h2>
             <FaqBlock
@@ -236,7 +236,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
                 chinaVisitFaqs[0],
                 {
                   q: "Who is this desk a fit for?",
-                  a: "Importers and brands that need China factory sourcing plus stock in operator-owned warehouses in Xiamen and/or Dubai / Al Ain, with optional hosted factory visits and dropshipping from that stock. It is not a marketplace, 3PL broker, or tourist factory tour.",
+                  a: "Importers and brands that need China factory sourcing plus stock in operator-owned warehouses in China and/or Dubai, with optional hosted factory visits and dropshipping from that stock. It is not a marketplace, 3PL broker, or tourist factory tour.",
                 },
               ]}
             />
@@ -252,7 +252,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
             </p>
             <ul className="mt-8 space-y-3 text-sm">
               <Bullet>Operator: Seven Color Trading Co Ltd, same desk as sourcing and 3PL.</Bullet>
-              <Bullet>Hubs: China hub warehouse in Xiamen and Dubai / Al Ain branch warehouse.</Bullet>
+              <Bullet>Hubs: China warehouse and Dubai branch warehouse.</Bullet>
               <Bullet>Order handoff via desk CSV / spreadsheet / store exports, not a claimed live Shopify app.</Bullet>
               <Bullet>
                 Canonical page:{" "}
@@ -308,7 +308,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
             </p>
             <ul className="mt-8 space-y-3 text-sm">
               <Bullet>
-                <strong className="text-ink">Own 3PL (Sourcing Center):</strong> warehouses in Xiamen and Dubai run by
+                <strong className="text-ink">Own 3PL (Sourcing Center):</strong> warehouses in China and Dubai run by
                 the same company as China sourcing, receive→store→pick→pack→ship without a middleman warehouse vendor.
               </Bullet>
               <Bullet>
@@ -343,7 +343,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
                 fulfillmentFaqs[4],
                 {
                   q: "Is Sourcing Center 3PL a substitute for Amazon FBA?",
-                  a: "No. FBA is marketplace fulfillment. Sourcing Center 3PL is operator-owned warehousing in Xiamen and Dubai for importers and multi-channel sellers who source in China, including stock that may later feed marketplaces, DTC, or wholesale.",
+                  a: "No. FBA is marketplace fulfillment. Sourcing Center 3PL is operator-owned warehousing in China and Dubai for importers and multi-channel sellers who source in China, including stock that may later feed marketplaces, DTC, or wholesale.",
                 },
                 {
                   q: "Why not use a 3PL broker for China inbound?",

@@ -136,7 +136,7 @@ export default function AmazonFbaPage() {
       </Container>
       <CtaBand
         title="Talk to the Amazon FBA desk"
-        description="Send the SKU, packaging notes, and whether goods should go to Amazon or sit in Xiamen or Dubai. A relationship manager replies within 24 hours. Inspection, when booked, is USD 110 per inspector day."
+        description="Send the SKU, packaging notes, and whether goods should go to Amazon or sit in China or Dubai. A relationship manager replies within 24 hours. Inspection, when booked, is USD 110 per inspector day."
         whatsappMessage={whatsappPresets.amazonFba}
       />
     </>

@@ -25,14 +25,14 @@ export function HowToSourceFromChinaArticle() {
       <P>
         Sourcing from China is a sequence, not a catalog click. Xiamen Ajmal Seven Color Trading Co
         Ltd (brand: Sourcing Center, sourcing.center) runs that sequence from China, on the ground,
-        with our China hub in Xiamen and a second warehouse in Dubai / Al Ain. DUNS
+        with our China hub and a second warehouse in Dubai. DUNS
         509419282. This guide is the path buyers actually walk: define the product, find factories,
         sample, negotiate, inspect, ship, and receive. There is no required MOQ (you can start from
         1 unit) and inspection, when you want a formal lot check, is USD 110 per inspector day.
       </P>
       <P>
         Use this page as a working checklist. When you are ready to hand the brief to a desk that
-        already operates warehouses at our China hub in Xiamen and in Dubai,{" "}
+        already operates warehouses in China and in Dubai,{" "}
         <ArticleLink href="/contact">send an RFQ on the contact page</ArticleLink>.
       </P>
 
@@ -56,8 +56,8 @@ export function HowToSourceFromChinaArticle() {
       <P>
         Listings are a scan, not a factory. A sourcing desk shortlists verified manufacturers:
         license, export path, capacity, and whether they actually make the goods or trade someone
-        else’s line. Sourcing Center does that from our China hub in Xiamen (Huli Avenue, Huli District, Xiamen,
-        Fujian, China; China license 91350200MAE8W9E67A). Chinese factories that want to join the
+        else’s line. Sourcing Center does that from our China head office (Huli Avenue, Huli District, Xiamen City, Fujian, China;
+        China license 91350200MAE8W9E67A). Chinese factories that want to join the
         vendor shortlist apply at the{" "}
         <ArticleLink href="/factories/register">factory registration page</ArticleLink>
         ; it is not a public marketplace.
@@ -69,7 +69,7 @@ export function HowToSourceFromChinaArticle() {
         <ArticleLink href="/compare/sourcing-agent-vs-alibaba">
           sourcing agent vs Alibaba
         </ArticleLink>
-        . 1688 is the domestic catalog; the desk can pay in RMB and receive into the Xiamen
+        . 1688 is the domestic catalog; the desk can pay in RMB and receive into the China
         warehouse, see{" "}
         <ArticleLink href="/1688-sourcing">1688 sourcing</ArticleLink>
         {" "}and{" "}
@@ -96,8 +96,7 @@ export function HowToSourceFromChinaArticle() {
       <H2>4. Negotiate</H2>
       <P>
         Unit cost, tooling, lead time, payment terms, and Incoterms belong in writing. The
-        relationship manager in China or Dubai / Al Ain (UAE license 1493012 (awaiting renewal), Suite No 21, ESA
-        Building, Near Nael Enclave, Al Ain) quotes against the spec you approved, not against a
+        relationship manager in China or our Middle East branch in Dubai (UAE license 1493012, awaiting renewal) quotes against the spec you approved, not against a
         listing screenshot. Registered vendor pathways for Walmart, Target, and Costco matter when
         the channel needs retailer-ready packing, they are not a claim that every SKU is already on
         those shelves.
@@ -105,7 +104,7 @@ export function HowToSourceFromChinaArticle() {
       <P>
         For GCC inbound, read{" "}
         <ArticleLink href="/knowledge/incoterms-for-gcc">Incoterms for China → GCC</ArticleLink>
-        before you sign FOB or DDP out of habit. Stock can sit in Xiamen or Dubai; the term should
+        before you sign FOB or DDP out of habit. Stock can sit in China or Dubai; the term should
         match where you actually take risk.
       </P>
 
@@ -133,7 +132,7 @@ export function HowToSourceFromChinaArticle() {
       <H2>6. Shipping</H2>
       <P>
         After QC, goods can load out of the factory, or move into Sourcing Center’s own 3PL in
-        Xiamen or Dubai / Al Ain, receive, store, pick, pack, ship. That is operator-owned
+        China or Dubai, receive, store, pick, pack, ship. That is operator-owned
         warehousing, not a brokered slot. Sea, air, and express leave from those hubs with tracking
         on the same relationship manager.{" "}
         <ArticleLink href="/3pl">3PL warehouses</ArticleLink> ·{" "}
@@ -151,7 +150,7 @@ export function HowToSourceFromChinaArticle() {
         Receiving is where the RFQ either paid off or did not. Count against the packing list, keep
         the photo pack, and log defects in the same language you used at PSI. Sourcing Center ships
         into 40+ countries; the Dubai hub exists so GCC replenishment does not wait on a second
-        China export when stock is already staged in Al Ain. Repeat POs reuse the locked spec, the
+        China export when stock is already staged in Dubai. Repeat POs reuse the locked spec, the
         same factory shortlist, and the same warehouse account.
       </P>
       <P>
@@ -166,7 +165,7 @@ export function HowToSourceFromChinaArticle() {
         This page does not publish deposit percentages or bank details, those are deal terms.
         What the desk does publish, and what you should verify before you wire anyone: legal name
         Xiamen Ajmal Seven Color Trading Co Ltd, DUNS 509419282, China license 91350200MAE8W9E67A,
-        UAE license 1493012 (awaiting renewal), and the two warehouse addresses on{" "}
+        UAE license 1493012 (awaiting renewal), and the office details on{" "}
         <ArticleLink href="/about">the about page</ArticleLink>. Photo/video QC and the option to
         hold the ship are operational safeguards; they are not a substitute for written terms.
       </P>
@@ -175,7 +174,7 @@ export function HowToSourceFromChinaArticle() {
         if you specified one, PSI or inbound photo QC, then warehouse or load. Hosted visits are for
         first commitments and new tooling, not for every repeat PO. Inspection at USD 110 per
         inspector day covers the lots you cannot fly for. Own 3PL covers stock you are not ready to
-        put on a truck the same week it leaves the factory. If you sell DTC, held stock in Xiamen or
+        put on a truck the same week it leaves the factory. If you sell DTC, held stock in China or
         Dubai can pick as single units, still your inventory, not a broker catalog.
       </P>
       <P>
@@ -183,7 +182,7 @@ export function HowToSourceFromChinaArticle() {
         the China relationship manager maps two or three verified makers. Week two: samples leave
         by air from 1 unit, with photos on the way. Week three: you approve or reject; if you
         approve, you either book DUPRO/PSI at USD 110 per inspector day or fly the 3-day visit to
-        lock the standard on the floor. Goods then sit in Xiamen or Dubai, or they load. Nothing in
+        lock the standard on the floor. Goods then sit in China or Dubai, or they load. Nothing in
         that sequence requires a marketplace MOQ speech.
       </P>
       <P>
@@ -233,7 +232,7 @@ export function HowToSourceFromChinaArticle() {
               [
                 "Negotiate",
                 "Chat terms; warehouse and QC are extra vendors.",
-                "One manager: price, Incoterms, Xiamen/Dubai stock.",
+                "One manager: price, Incoterms, China/Dubai stock.",
               ],
               [
                 "QC",
@@ -263,7 +262,7 @@ export function HowToSourceFromChinaArticle() {
 
       <P>
         Legal entity: Xiamen Ajmal Seven Color Trading Co Ltd. DUNS 509419282. Email
-        info@sevencolortrading.com. China +86 180 5926 2730. UAE +971 58 906 1969. Hours:
+        info@sevencolortrading.com. China +86 180 5926 2730. Hours:
         Monday–Sunday, 8:30 AM–7:00 PM (GST / CST).
       </P>
       <P>

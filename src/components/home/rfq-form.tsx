@@ -28,7 +28,7 @@ const nextSteps = [
   {
     step: "03",
     title: "You choose the next move",
-    text: "Sample, Visit China factory trip, or stock into our Xiamen / Dubai warehouse.",
+    text: "Sample, Visit China factory trip, or stock into our China / Dubai warehouse.",
   },
 ];
 
@@ -255,7 +255,7 @@ export function RfqForm({ compact = false, sourcePath = "/contact", defaultDescr
         {submitting ? "Sending…" : "Get my quote"}
       </button>
       <p className="mt-3 text-center text-[11px] text-muted">
-        Three fields to start · Reply in 24h · China HQ & Dubai branch
+        Three fields to start · Reply in 24h · China HQ & Middle East branch
       </p>
     </form>
   );
