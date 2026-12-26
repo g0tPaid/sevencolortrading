@@ -62,7 +62,7 @@ export function SiteFooter() {
                 ["Trending products", "/trending-products"],
                 ["FAQ", "/faq"],
                 ["Compare", "/compare"],
-                ["References", "/reviews"],
+                ["Reviews", "/reviews"],
                 ["Updates", "/updates"],
                 ["News", "/news"],
                 ["1688 marketplace", "/1688"],

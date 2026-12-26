@@ -19,6 +19,8 @@ export type Inquiry = {
   company?: string;
   description?: string;
   quantity?: string;
+  /** Destination country the buyer typed. */
+  country?: string;
   budget?: string;
   startDate?: string;
   duration?: string;
@@ -37,6 +39,8 @@ export type CreateInquiryInput = {
   company?: string;
   description?: string;
   quantity?: string;
+  /** Destination country the buyer typed. */
+  country?: string;
   budget?: string;
   startDate?: string;
   duration?: string;

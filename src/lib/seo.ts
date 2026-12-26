@@ -423,7 +423,7 @@ export function reviewsPageJsonLd() {
     url: `${siteUrl}/reviews`,
     name: "Reviews | Sourcing Center",
     description:
-      "Sourcing Center does not publish star ratings. Ask the China or UAE desk for a live client reference. Licenses and DUNS are on the about page.",
+      "Customer reviews on Google, photos of real orders packed in China, and customer references on request.",
     isPartOf: { "@id": `${siteUrl}/#website` },
     breadcrumb: breadcrumbJsonLd([
       { name: "Home", path: "/" },

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { FactTable, SectionTitle } from "@/components/shared/buyer-sections";
 import { CtaBand } from "@/components/shared/page-shell";
 import { Container } from "@/components/ui/primitives";
+import { V2Ideation } from "@/components/v2/v2-ideation";
 import { company } from "@/lib/content";
 import { serviceCommonQuestions } from "@/lib/faq";
 import { pages } from "@/lib/route-seo";
@@ -100,6 +101,7 @@ export default function OemOdmPage() {
         <NdaDownloadForm />
         <CommonQuestions items={serviceCommonQuestions["oem-odm"]} />
       </Container>
+      <V2Ideation />
       <CtaBand />
     </>
   );

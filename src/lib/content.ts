@@ -5,6 +5,9 @@ export function formatOfficeLicense(office: {
   return office.licenseNote ? `${office.license} (${office.licenseNote})` : office.license;
 }
 
+/** Public Google listing, where customers leave their reviews. */
+export const googleReviewsUrl = "https://www.google.com/maps?cid=8328521329440985738";
+
 export const company = {
   name: "Sourcing Center",
   brand: "Sourcing Center",
@@ -56,7 +59,7 @@ export const company = {
   profiles: [
     "https://www.facebook.com/profile.php?id=61578564755721",
     "https://www.instagram.com/the.sourcing.center/",
-    "https://www.google.com/maps?cid=8328521329440985738",
+    googleReviewsUrl,
   ],
   credentials: {
     dunBradstreet: "Dun & Bradstreet Registered",

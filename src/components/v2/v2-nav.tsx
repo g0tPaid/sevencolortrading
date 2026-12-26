@@ -17,19 +17,18 @@ const pageLinks = [
   { href: "/factories/register", label: "Factories" },
   { href: "/dropshipping", label: "Dropship" },
   { href: "/trending-products", label: "Trending Products" },
-  { href: "/#visit", label: "Visit China" },
+  { href: "/visit", label: "Visit China" },
   { href: "/knowledge", label: "Knowledge" },
   { href: "/news", label: "News" },
-  { href: "/reviews", label: "References" },
+  { href: "/reviews", label: "Reviews" },
 ];
 
-const homeLinks = [
-  { href: "/#new-idea", label: "New idea" },
-  { href: "/#network", label: "Network" },
-  { href: "/#workflow", label: "Workflow" },
-  { href: "/#inspection", label: "Inspection" },
-  { href: "/#amazon-fba", label: "Amazon FBA" },
-  { href: "/#trust", label: "Trust" },
+const moreLinks = [
+  { href: "/services", label: "All services" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/oem-odm#new-idea", label: "New product idea" },
+  { href: "/about", label: "About us" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function V2Nav() {
@@ -82,7 +81,7 @@ export function V2Nav() {
         </nav>
         <div className="hidden items-center lg:flex">
           <Link
-            href="/#rfq"
+            href="/contact"
             className="rounded-full bg-ink px-3.5 py-1.5 text-[13px] font-medium text-paper transition hover:opacity-90"
           >
             Start Sourcing
@@ -104,9 +103,9 @@ export function V2Nav() {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="glass-sheet pointer-events-auto mx-auto mt-2 max-w-6xl rounded-[1.75rem] p-3 sm:p-4 lg:hidden"
+            className="glass-sheet pointer-events-auto mx-auto mt-2 max-h-[calc(100dvh-6rem)] max-w-6xl overflow-y-auto rounded-[1.75rem] p-3 sm:p-4 lg:hidden"
           >
-            <div className="flex flex-col">
+            <div className="grid grid-cols-2">
               {pageLinks.map((l) => (
                 <Link
                   key={l.href}
@@ -120,8 +119,8 @@ export function V2Nav() {
                   {l.href === "/factories/register" ? <FactoryLabel /> : l.label}
                 </Link>
               ))}
-              <div className="my-1 h-px bg-line" />
-              {homeLinks.map((l) => (
+              <div className="col-span-2 my-1 h-px bg-line" />
+              {moreLinks.map((l) => (
                 <Link
                   key={l.href}
                   href={l.href}
@@ -132,9 +131,9 @@ export function V2Nav() {
                 </Link>
               ))}
               <Link
-                href="/#rfq"
+                href="/contact"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-full bg-ink px-4 py-3 text-center text-sm font-medium text-paper"
+                className="col-span-2 mt-2 rounded-full bg-ink px-4 py-3 text-center text-sm font-medium text-paper"
               >
                 Start Sourcing
               </Link>

@@ -101,6 +101,7 @@ export async function POST(request: Request) {
   const description = asString(fields.description).slice(0, 4000);
   const email = asString(fields.email).slice(0, 160);
   const quantity = asString(fields.quantity).slice(0, 80);
+  const country = asString(fields.country).slice(0, 80);
   const budget = asString(fields.budget).slice(0, 80);
   const sourcePath = asString(fields.sourcePath).slice(0, 200) || "/contact";
 
@@ -119,6 +120,7 @@ export async function POST(request: Request) {
     email: email || undefined,
     description,
     quantity: quantity || undefined,
+    country: country || undefined,
     budget: budget || undefined,
   };
 

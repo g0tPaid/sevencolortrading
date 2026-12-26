@@ -118,9 +118,9 @@ export const pages = {
     path: "/private-label",
   }),
   reviews: routeMetadata({
-    title: "References, Not Star Ratings",
+    title: "Sourcing Center Reviews: Google Reviews and Real Orders",
     description:
-      "Sourcing Center does not publish star ratings or anonymous quotes. Verify licenses on the about page, then WhatsApp the desk for a live reference.",
+      "Read Sourcing Center reviews on Google, see photos of real orders packed in China, and ask us for a customer reference on WhatsApp.",
     path: "/reviews",
   }),
   caseStudies: routeMetadata({

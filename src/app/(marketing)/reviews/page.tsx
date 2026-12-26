@@ -6,6 +6,7 @@ import { ProofPhotoGrid } from "@/components/trust/real-proof";
 import { ReviewCard } from "@/components/trust/review-card";
 import { TrustCta } from "@/components/trust/trust-cta";
 import { ButtonLink, Container } from "@/components/ui/primitives";
+import { googleReviewsUrl } from "@/lib/content";
 import { allProofPhotos } from "@/lib/proof-photos";
 import { publishedReviews, reviewsIntro } from "@/lib/reviews";
 import { reviewsPageJsonLd } from "@/lib/seo";
@@ -27,6 +28,12 @@ export default function ReviewsPage() {
           {reviewsIntro.title}
         </h1>
         <p className="mt-4 max-w-2xl text-muted sm:text-lg">{reviewsIntro.description}</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <ButtonLink href={googleReviewsUrl}>Read our Google reviews</ButtonLink>
+          <ButtonLink href={whatsappHref(whatsappPresets.reviews)} variant="secondary">
+            Ask for a reference
+          </ButtonLink>
+        </div>
         <ProofChips className="mt-6 justify-start" />
 
         <div className="mt-10">
@@ -44,13 +51,13 @@ export default function ReviewsPage() {
         <div className="glass-card mt-8 rounded-[1.5rem] px-6 py-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
           <p className="max-w-xl text-sm leading-relaxed text-muted">{reviewsIntro.moreLine}</p>
           <ButtonLink href={whatsappHref(whatsappPresets.reviews)} className="mt-4 sm:mt-0">
-            WhatsApp for a reference
+            Ask on WhatsApp
           </ButtonLink>
         </div>
       </Container>
       <TrustCta
         title="Ready to start sourcing?"
-        description="A relationship manager in China or the UAE replies within 24 hours. WhatsApp opens with this page already named in the message."
+        description="Send us a product link or photo. Our team replies within 24 hours."
         whatsappMessage={whatsappPresets.reviews}
       />
     </>

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { NewsIndexView } from "@/components/news/news-index-view";
 import { JsonLd } from "@/components/seo/json-ld";
-import { newsIndexJsonLd } from "@/lib/news";
+import { newsIndexJsonLd, newsListPage } from "@/lib/news";
 import { listNews } from "@/lib/news-store";
 import { pages } from "@/lib/route-seo";
+import { notFound } from "next/navigation";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,11 +22,12 @@ export const metadata: Metadata = {
 };
 
 export default async function NewsIndexPage() {
-  const posts = await listNews();
+  const list = newsListPage(await listNews(), 1);
+  if (!list) notFound();
   return (
     <>
-      <JsonLd data={newsIndexJsonLd(posts)} />
-      <NewsIndexView posts={posts} />
+      <JsonLd data={newsIndexJsonLd(list)} />
+      <NewsIndexView list={list} />
     </>
   );
 }

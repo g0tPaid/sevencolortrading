@@ -218,40 +218,6 @@ export function mapCatalogPlan(idea: string): CatalogPlanResult {
   };
 }
 
-export const ideaPathSteps = [
-  {
-    n: "01",
-    title: "Share the idea (NDAs signed)",
-    text: "A sketch, a sample photo, or just a sentence, protected under NDA before we open the brief.",
-  },
-  {
-    n: "02",
-    title: "Shape the design",
-    text: "Materials, sizing, packaging, and cost targets, refined with factories that can actually build it.",
-  },
-  {
-    n: "03",
-    title: "Prototype & source",
-    text: "Samples first. Verified makers. No MOQ games, start small, and scale when it is right.",
-  },
-  {
-    n: "04",
-    title: "Prove & ship",
-    text: "Photo and video QC before anything leaves China. Then freight to your door.",
-  },
-] as const;
-
-export const supplySteps = [
-  "China Factory",
-  "Warehouse",
-  "Inspection",
-  "Sea Freight",
-  "USA",
-  "Europe",
-  "Middle East",
-  "Australia",
-] as const;
-
 export const chinaVisit = {
   eyebrow: "China visit",
   title: "Schedule a factory visit in China",
@@ -664,61 +630,6 @@ export const amazonFbaFaqs = [
   {
     q: "How do I start an Amazon FBA private-label program?",
     a: "Message the China desk or open https://sourcing.center/amazon-fba. Send the SKU or invention, target market, packaging notes, and whether goods should go to Amazon or sit in China/UAE 3PL. A relationship manager replies within 24 hours.",
-  },
-] as const;
-
-export const whyPoints = [
-  { title: "One partner", text: "Ideas, factories, QC, and freight handled by one China desk." },
-  { title: "Thousands of factories", text: "Mapped capacity across electronics, home, fashion, and industrial." },
-  { title: "Verified suppliers", text: "License checks, audits, and production proof before you commit." },
-  { title: "Factory audits", text: "On-ground teams in China validating what catalogs claim." },
-  { title: "Inspection", text: "Photo & video QC. Approve before anything ships." },
-  { title: "Logistics", text: "Own 3PL (China warehouse and the UAE) plus sea, air, and express." },
-  { title: "Private label", text: "Packaging, branding, and white-label programs that scale." },
-  {
-    title: "Amazon FBA",
-    text: "Private-label sourcing, packaging, QC, and FBA-ready carton prep from the China desk, not Amazon account management.",
-  },
-  { title: "OEM / ODM", text: "From concept and tooling to mass production, including brand-new inventions." },
-  { title: "Product development", text: "Turn a sketch or new idea into a manufacturable SKU under NDA." },
-] as const;
-
-export const workflowSteps = [
-  {
-    title: "Idea",
-    text: "Share the SKU or invention, protected under NDA when it is new.",
-  },
-  {
-    title: "Research",
-    text: "Demand, specs, and cost bands before anyone tools up.",
-  },
-  {
-    title: "Factory matching",
-    text: "Verified makers in the right region for your category.",
-  },
-  {
-    title: "Quotation",
-    text: "Clear unit cost, tooling, MOQ, and lead time, no fog.",
-  },
-  {
-    title: "Sampling",
-    text: "Prototypes first. Approve the piece before volume.",
-  },
-  {
-    title: "Production",
-    text: "Line start with on-ground oversight in China.",
-  },
-  {
-    title: "Inspection",
-    text: "Photo & video QC. You sign off before it leaves.",
-  },
-  {
-    title: "Shipping",
-    text: "Sea, air, or express with tracked handoff.",
-  },
-  {
-    title: "Delivered",
-    text: "At your door, ready to sell or stock.",
   },
 ] as const;
 

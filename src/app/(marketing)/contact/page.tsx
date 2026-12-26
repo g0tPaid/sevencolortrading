@@ -21,10 +21,11 @@ export default function ContactPage() {
       <WhatsAppPrefill message={whatsappPresets.rfq} />
       <PageHero
         eyebrow="Contact"
-        title="Send a China sourcing RFQ"
-        description="Product brief, 1688 link, or new idea. A relationship manager in China or the UAE replies within 24 hours. WhatsApp around the clock."
+        title="Get a China sourcing quote"
+        description="Send us a product link, a photo or your idea. Our team replies within 24 hours."
       />
-      <Container className="grid gap-10 py-16 lg:grid-cols-2">
+      <Container className="grid items-start gap-10 pb-16 lg:grid-cols-[1.1fr_0.9fr]">
+        <RfqForm sourcePath="/contact" />
         <div className="space-y-6">
           <ProofChips className="justify-start" />
           <p className="text-sm leading-relaxed text-muted" data-seo-answer>
@@ -58,7 +59,7 @@ export default function ContactPage() {
               ))}
             </ul>
             <ButtonLink href={whatsappHref(whatsappPresets.rfq)} className="mt-4">
-              Prefill WhatsApp
+              Chat on WhatsApp
             </ButtonLink>
           </div>
           <div className="glass-card rounded-[1.5rem] p-6">
@@ -75,7 +76,6 @@ export default function ContactPage() {
             </ul>
           </div>
         </div>
-        <RfqForm sourcePath="/contact" />
       </Container>
       <Container className="pb-16">
         <CommonQuestions items={serviceCommonQuestions.sourcing} />

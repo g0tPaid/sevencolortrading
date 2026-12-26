@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ReviewCard } from "@/components/trust/review-card";
 import { ButtonLink, Container } from "@/components/ui/primitives";
+import { googleReviewsUrl } from "@/lib/content";
 import { homeProofPhotos, proofIntro, type ProofPhoto } from "@/lib/proof-photos";
 import { publishedReviews, type Review } from "@/lib/reviews";
 import { cn } from "@/lib/utils";
@@ -56,9 +57,12 @@ export function RealProof({
               {proofIntro.title}
             </h2>
             <p className="mt-4 text-muted sm:text-lg">{proofIntro.description}</p>
-            <ButtonLink href={whatsappHref(proofIntro.whatsappMessage)} className="mt-6">
-              Ask for more photos
-            </ButtonLink>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <ButtonLink href={googleReviewsUrl}>Read our Google reviews</ButtonLink>
+              <ButtonLink href={whatsappHref(proofIntro.whatsappMessage)} variant="secondary">
+                Ask for more photos
+              </ButtonLink>
+            </div>
           </div>
           <ProofPhotoGrid photos={photos} />
         </div>

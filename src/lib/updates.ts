@@ -62,4 +62,3 @@ export const siteUpdates: SiteUpdate[] = [
   },
 ];
 
-export const homepageUpdates = siteUpdates.slice(0, 3);

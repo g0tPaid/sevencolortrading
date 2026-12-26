@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Lightbulb, Package, Plane, Search, ShieldCheck, Warehouse } from "lucide-react";
+import { ArrowUpRight, Lightbulb, Search, ShieldCheck } from "lucide-react";
 import { SourcingLogo } from "@/components/brand/sourcing-logo";
 import { ProofChips } from "@/components/trust/proof-chips";
 import { Container } from "@/components/ui/primitives";
@@ -26,27 +26,6 @@ function AnimatedHeadlineWord({
     </span>
   );
 }
-
-const shortcuts = [
-  {
-    href: "#visit",
-    icon: Plane,
-    kicker: "China visit",
-    text: "Schedule a factory trip. We host you in China",
-  },
-  {
-    href: "#3pl",
-    icon: Warehouse,
-    kicker: "3PL",
-    text: "China Warehouse",
-  },
-  {
-    href: "#dropshipping",
-    icon: Package,
-    kicker: "Dropship",
-    text: "Single-unit pick & pack for DTC sellers",
-  },
-] as const;
 
 export function V2Hero() {
   return (
@@ -125,25 +104,6 @@ export function V2Hero() {
           {company.description}
         </motion.p>
 
-        <motion.ul
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.18 }}
-          className="mx-auto mt-6 grid max-w-4xl gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4"
-        >
-          {companyHighlights.map((item) => (
-            <li
-              key={item.label}
-              className="glass-card rounded-[1.5rem] px-5 py-5 text-center sm:px-6 sm:py-6"
-            >
-              <p className="font-highlight text-[1.7rem] leading-[1.05] text-accent sm:text-[1.95rem] md:text-[2.1rem]">
-                {item.label}
-              </p>
-              <p className="mt-2 text-sm font-medium text-ink sm:text-[15px]">{item.detail}</p>
-            </li>
-          ))}
-        </motion.ul>
-
         <motion.div
           id="rfq"
           initial={{ opacity: 0, y: 16 }}
@@ -173,14 +133,14 @@ export function V2Hero() {
                 <ArrowUpRight className="h-5 w-5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
               <span className="relative mt-2 text-sm leading-snug text-white/80">
-                Match verified factories, MOQs, and lead times for SKUs that already exist.
+                Send a link or photo. We reply with price, minimum order and delivery time.
               </span>
             </Link>
           </motion.div>
 
           <motion.div whileHover={{ y: -3 }} whileTap={{ scale: 0.985 }}>
             <Link
-              href="#new-idea"
+              href="/oem-odm#new-idea"
               className="hero-cta-idea group relative flex h-full flex-col overflow-hidden rounded-[1.35rem] px-5 py-5 text-left sm:px-6 sm:py-6"
             >
               <span className="relative inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
@@ -192,41 +152,32 @@ export function V2Hero() {
                 I have a new product idea
               </span>
               <span className="relative mt-2 text-sm leading-snug text-muted">
-                NDA first. Then we develop, sample, and source what has never been made.
+                We sign an NDA first, then develop, sample and make it.
               </span>
             </Link>
           </motion.div>
         </motion.div>
 
-        <ProofChips className="mt-5" />
-
-        <motion.div
+        <motion.ul
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.34 }}
-          className="mx-auto mt-4 grid max-w-3xl gap-3 sm:grid-cols-3"
+          transition={{ delay: 0.18 }}
+          className="mx-auto mt-5 grid max-w-4xl grid-cols-3 gap-2 sm:mt-8 sm:gap-4"
         >
-          {shortcuts.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="glass-card glass-card-hover group flex items-center gap-3.5 rounded-[1.35rem] px-4 py-4 text-left sm:px-5"
+          {companyHighlights.map((item) => (
+            <li
+              key={item.label}
+              className="glass-card rounded-[1.1rem] px-2 py-3 text-center sm:rounded-[1.5rem] sm:px-6 sm:py-6"
             >
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent">
-                <item.icon className="h-5 w-5" aria-hidden />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-                  {item.kicker}
-                </span>
-                <span className="mt-0.5 block text-sm font-medium leading-snug text-ink">
-                  {item.text}
-                </span>
-              </span>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
-            </Link>
+              <p className="font-highlight text-[0.95rem] leading-[1.15] text-accent sm:text-[1.95rem] sm:leading-[1.05] md:text-[2.1rem]">
+                {item.label}
+              </p>
+              <p className="mt-1 text-xs font-medium leading-snug text-ink sm:mt-2 sm:text-[15px]">{item.detail}</p>
+            </li>
           ))}
-        </motion.div>
+        </motion.ul>
+
+        <ProofChips className="mt-5" />
       </Container>
     </section>
   );

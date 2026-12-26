@@ -43,6 +43,7 @@ export type NewsPublishInput = Omit<NewsPost, "updatedAt"> & {
 };
 
 export const NEWS_PATH = "/news";
+export const NEWS_PAGE_SIZE = 20;
 export const NEWS_STORE_FILE = "news-posts.json";
 
 export const newsCopy = {
@@ -51,11 +52,11 @@ export const newsCopy = {
   langZh: "中文",
   kicker: { en: "China desk · sourcing news", zh: "中国采购台 · 采购新闻" },
   indexH1: {
-    en: "Daily China sourcing news",
-    zh: "每日中国采购新闻",
+    en: "China sourcing news",
+    zh: "中国采购新闻",
   },
   indexLead: {
-    en: "Bilingual briefs from the China desk for importers and procurement: manufacturing, supply chain, tariffs, logistics, and factory or policy trends. We cite sources. We do not invent facts.",
+    en: "Short news for importers, in English and Chinese: factories, supply chain, tariffs, shipping and policy. Every story links to its source.",
     zh: "厦门采购台面向进口商与采购团队的中英双语简报：制造、供应链、关税、物流，以及工厂与政策动向。每篇标注来源，不编造事实。",
   },
   emptyEn:
@@ -64,6 +65,9 @@ export const newsCopy = {
     "暂无采购简报。工作台短讯（不是新闻栏目）仍在 Updates。本页只发布有来源的中国采购新闻。",
   takeawayLabel: { en: "Importer takeaway", zh: "采购要点" },
   sourceLabel: { en: "Source", zh: "来源" },
+  olderPosts: { en: "Older", zh: "更早" },
+  newerPosts: { en: "Newer", zh: "更新" },
+  pagesLabel: { en: "News pages", zh: "新闻分页" },
   tagsLabel: { en: "Topics", zh: "标签" },
   relatedUpdates: {
     en: "Dated desk notes, not a news feed",
@@ -219,7 +223,7 @@ export function compareNewsDateDesc(a: NewsPost, b: NewsPost): number {
   return a.date < b.date ? 1 : -1;
 }
 
-export function newsKind(post: NewsPost): NewsKind {
+export function newsKind(post: Pick<NewsPost, "kind">): NewsKind {
   return post.kind ?? "brief";
 }
 
@@ -235,11 +239,11 @@ export function formatNewsDate(iso: string, lang: NewsLang): string {
   return `${date} ${months[month - 1]} ${year}`;
 }
 
-export function postTitle(post: NewsPost, lang: NewsLang): string {
+export function postTitle(post: Pick<NewsPost, "titleEn" | "titleZh">, lang: NewsLang): string {
   return lang === "zh" ? post.titleZh : post.titleEn;
 }
 
-export function postSummary(post: NewsPost, lang: NewsLang): string {
+export function postSummary(post: Pick<NewsPost, "summaryEn" | "summaryZh">, lang: NewsLang): string {
   return lang === "zh" ? post.summaryZh : post.summaryEn;
 }
 
@@ -261,8 +265,50 @@ function orgRef() {
   return { "@id": `${siteUrl}/#organization` };
 }
 
-export function newsIndexJsonLd(posts: NewsPost[]): JsonLdNode {
-  const url = absoluteUrl(NEWS_PATH);
+/** What one card in the news list needs. Full stories stay on their own pages. */
+export type NewsCard = Pick<
+  NewsPost,
+  "slug" | "date" | "kind" | "titleEn" | "titleZh" | "summaryEn" | "summaryZh" | "tags"
+>;
+
+export type NewsListPage = { posts: NewsCard[]; page: number; pageCount: number; total: number };
+
+export function newsListPath(page: number): string {
+  return page <= 1 ? NEWS_PATH : `${NEWS_PATH}/page/${page}`;
+}
+
+/** Returns null when the page does not exist. Page 1 always exists, even when empty. */
+export function newsListPage(all: NewsPost[], page: number): NewsListPage | null {
+  const pageCount = Math.max(1, Math.ceil(all.length / NEWS_PAGE_SIZE));
+  if (!Number.isInteger(page) || page < 1 || page > pageCount) return null;
+  const start = (page - 1) * NEWS_PAGE_SIZE;
+  const posts = all
+    .slice(start, start + NEWS_PAGE_SIZE)
+    .map(({ slug, date, kind, titleEn, titleZh, summaryEn, summaryZh, tags }) => ({
+      slug,
+      date,
+      kind,
+      titleEn,
+      titleZh,
+      summaryEn,
+      summaryZh,
+      tags,
+    }));
+  return { posts, page, pageCount, total: all.length };
+}
+
+/** First, last, and the pages around the current one. 0 marks a gap. */
+export function newsPageNumbers(page: number, pageCount: number): number[] {
+  const shown = [1, page - 1, page, page + 1, pageCount].filter((n) => n >= 1 && n <= pageCount);
+  const sorted = [...new Set(shown)].sort((a, b) => a - b);
+  return sorted.flatMap((n, i) => {
+    const gap = i > 0 ? n - sorted[i - 1] : 1;
+    return gap === 1 ? [n] : gap === 2 ? [n - 1, n] : [0, n];
+  });
+}
+
+export function newsIndexJsonLd({ posts, page, total }: NewsListPage): JsonLdNode {
+  const url = absoluteUrl(newsListPath(page));
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -270,7 +316,7 @@ export function newsIndexJsonLd(posts: NewsPost[]): JsonLdNode {
         "@type": "CollectionPage",
         "@id": `${url}#webpage`,
         url,
-        name: "Daily China sourcing news | Sourcing Center",
+        name: page === 1 ? "China sourcing news | Sourcing Center" : `China sourcing news, page ${page} | Sourcing Center`,
         description: newsCopy.indexLead.en,
         inLanguage: ["en", "zh-CN"],
         isPartOf: { "@id": `${siteUrl}/#website` },
@@ -278,16 +324,16 @@ export function newsIndexJsonLd(posts: NewsPost[]): JsonLdNode {
         mainEntity: {
           "@type": "ItemList",
           "@id": `${url}#list`,
-          numberOfItems: posts.length,
+          numberOfItems: total,
           itemListElement: posts.map((post, index) => ({
             "@type": "ListItem",
-            position: index + 1,
+            position: (page - 1) * NEWS_PAGE_SIZE + index + 1,
             url: newsPostUrl(post.slug),
             name: post.titleEn,
           })),
         },
       },
-      newsFaqGraph(newsIndexFaqs, `${url}#faq`, url),
+      ...(page === 1 ? [newsFaqGraph(newsIndexFaqs, `${url}#faq`, url)] : []),
     ],
   };
 }

@@ -12,22 +12,25 @@ import {
   newsPostPath,
   postSummary,
   postTitle,
-  type NewsPost,
+  newsListPath,
+  newsPageNumbers,
+  type NewsListPage,
 } from "@/lib/news";
 import { whatsappPresets } from "@/lib/whatsapp";
 import { NewsLanguageSwitcher } from "./language-switcher";
 import { NewsLocaleProvider, useNewsUi } from "./locale-context";
 
-export function NewsIndexView({ posts }: { posts: NewsPost[] }) {
+export function NewsIndexView({ list }: { list: NewsListPage }) {
   return (
     <NewsLocaleProvider>
-      <NewsIndexInner posts={posts} />
+      <NewsIndexInner list={list} />
     </NewsLocaleProvider>
   );
 }
 
-function NewsIndexInner({ posts }: { posts: NewsPost[] }) {
+function NewsIndexInner({ list }: { list: NewsListPage }) {
   const { lang, t } = useNewsUi();
+  const { posts, page, pageCount } = list;
 
   return (
     <div lang={lang === "zh" ? "zh-CN" : "en"}>
@@ -39,6 +42,9 @@ function NewsIndexInner({ posts }: { posts: NewsPost[] }) {
         <p className="section-kicker">{t(newsCopy.kicker)}</p>
         <h1 className="mt-3 max-w-3xl font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
           {t(newsCopy.indexH1)}
+          {page > 1 ? (
+            <span className="text-muted">{lang === "zh" ? ` · 第 ${page} 页` : `, page ${page}`}</span>
+          ) : null}
         </h1>
         <p className="mt-4 max-w-2xl text-muted sm:text-lg">{t(newsCopy.indexLead)}</p>
         <p className="mt-4 text-sm text-muted">
@@ -82,7 +88,7 @@ function NewsIndexInner({ posts }: { posts: NewsPost[] }) {
                     <span className="font-display text-lg font-semibold text-ink sm:text-xl">
                       {postTitle(post, lang)}
                     </span>
-                    <span className="text-sm leading-relaxed text-muted">
+                    <span className="line-clamp-3 text-sm leading-relaxed text-muted">
                       {postSummary(post, lang)}
                     </span>
                     {post.tags.length > 0 ? (
@@ -104,6 +110,9 @@ function NewsIndexInner({ posts }: { posts: NewsPost[] }) {
           </ol>
         )}
 
+        <NewsPager page={page} pageCount={pageCount} />
+
+        {page === 1 ? (
         <section className="mt-16" aria-labelledby="news-index-faqs">
           <h2
             id="news-index-faqs"
@@ -124,6 +133,7 @@ function NewsIndexInner({ posts }: { posts: NewsPost[] }) {
             ))}
           </div>
         </section>
+        ) : null}
       </Container>
       <CtaBand
         title={t(newsCopy.ctaTitle)}
@@ -131,5 +141,41 @@ function NewsIndexInner({ posts }: { posts: NewsPost[] }) {
         whatsappMessage={whatsappPresets.news}
       />
     </div>
+  );
+}
+
+function NewsPager({ page, pageCount }: { page: number; pageCount: number }) {
+  const { t } = useNewsUi();
+  if (pageCount <= 1) return null;
+  const box =
+    "inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-medium";
+  return (
+    <nav className="mt-8 flex flex-wrap items-center justify-center gap-1.5" aria-label={t(newsCopy.pagesLabel)}>
+      {page > 1 ? (
+        <Link href={newsListPath(page - 1)} rel="prev" className={`${box} glass-chip text-ink`}>
+          ← {t(newsCopy.newerPosts)}
+        </Link>
+      ) : null}
+      {newsPageNumbers(page, pageCount).map((n, i) =>
+        n === 0 ? (
+          <span key={`gap-${i}`} className="px-1 text-muted" aria-hidden>
+            …
+          </span>
+        ) : n === page ? (
+          <span key={n} aria-current="page" className={`${box} bg-ink text-paper`}>
+            {n}
+          </span>
+        ) : (
+          <Link key={n} href={newsListPath(n)} className={`${box} text-muted hover:text-ink`}>
+            {n}
+          </Link>
+        ),
+      )}
+      {page < pageCount ? (
+        <Link href={newsListPath(page + 1)} rel="next" className={`${box} glass-chip text-ink`}>
+          {t(newsCopy.olderPosts)} →
+        </Link>
+      ) : null}
+    </nav>
   );
 }
