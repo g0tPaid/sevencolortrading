@@ -5,14 +5,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Search, Heart, ShoppingBag, LayoutGrid, UserRound, House, X, Plus, Minus, SlidersHorizontal, ShieldCheck, Globe, PackageCheck, ArrowUpRight, Share2, ChevronLeft, ChevronRight, ArrowRight, ShoppingCart, Truck } from "lucide-react";
 import {quoteUnit,available,type PublicShopProduct} from "@/lib/shop/managed-model";
+import {SHOP_CART_KEY,categoryLabels as labels,productPath,productUrl,shopMoney as money,shopWhatsApp as wa} from "@/lib/shop/storefront";
 
 type P = PublicShopProduct;
 type Line = { id: string; size: string; color: string; qty: number };
-const WA = "8618059262730";
-const money = (n:number) => "$" + n.toFixed(2).replace(/\.00$/, "");
-const url = (p:P) => "https://sourcing.center/shop#" + p.id;
-const wa = (message:string) => "https://wa.me/" + WA + "?text=" + encodeURIComponent(message);
-const labels:Record<string,string> = {"Women Shirts":"Women's tops","Men T-Shirts":"Men's tees","Men Shorts":"Men's shorts","General":"More finds"};
+const url = (p:P) => productUrl(p.id);
 const keyOf = (l:Line) => JSON.stringify([l.id,l.size,l.color]);
 const button = "inline-flex min-h-11 items-center justify-center rounded-xl px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const primary = button + " bg-[#d60000] text-white hover:bg-[#b80000]";
@@ -52,17 +49,17 @@ export function CleanCatalog({ sourcing, retail, products }: { sourcing?: ReactN
   useEffect(()=>{
     try {
       const fav:unknown = JSON.parse(localStorage.getItem("sc-shop-favorites-v1")||"[]");
-      const saved:unknown = JSON.parse(localStorage.getItem("sc-shop-quote-v2")||"[]");
+      const saved:unknown = JSON.parse(localStorage.getItem(SHOP_CART_KEY)||"[]");
       if(Array.isArray(fav))setFavorites(fav.filter((id):id is string=>typeof id==="string"&&!!productById(id)));
       if(Array.isArray(saved))setCart(saved.filter((l):l is Line=>!!l&&typeof l.id==="string"&&!!productById(l.id)&&typeof l.size==="string"&&typeof l.color==="string"&&Number.isInteger(l.qty)&&l.qty>0&&l.qty<=9999).map(l=>({...l,qty:Math.max(l.qty,productById(l.id)?.moq??1)})));
     } catch {}
     setLoaded(true);
-    const fromHash=()=>{const p=productById(window.location.hash.slice(1));if(p){setMode("shop");open(p);}};
+    const fromHash=()=>{const p=productById(window.location.hash.slice(1));if(p){setMode("shop");open(p);}else if(window.location.hash==="#cart"){setMode("shop");setSel(null);setPanel("cart");}};
     fromHash();
     window.addEventListener("hashchange",fromHash);
     return ()=>window.removeEventListener("hashchange",fromHash);
   },[]);
-  useEffect(()=>{if(loaded)try{localStorage.setItem("sc-shop-favorites-v1",JSON.stringify(favorites));localStorage.setItem("sc-shop-quote-v2",JSON.stringify(cart));}catch{}},[loaded,favorites,cart]);
+  useEffect(()=>{if(loaded)try{localStorage.setItem("sc-shop-favorites-v1",JSON.stringify(favorites));localStorage.setItem(SHOP_CART_KEY,JSON.stringify(cart));}catch{}},[loaded,favorites,cart]);
   const modal = !!sel||!!panel;
   useEffect(()=>{
     const d=dialogRef.current;
@@ -71,7 +68,7 @@ export function CleanCatalog({ sourcing, retail, products }: { sourcing?: ReactN
     if(!modal&&d.open){d.close();opener.current?.focus();}
     if(modal){const prev=document.body.style.overflow;document.body.style.overflow="hidden";return ()=>{document.body.style.overflow=prev;};}
   },[modal]);
-  const close = ()=>{setSel(null);setPanel(null);setStatus("");if(productById(window.location.hash.slice(1)))window.history.replaceState(null,"",window.location.pathname+window.location.search);};
+  const close = ()=>{setSel(null);setPanel(null);setStatus("");if(window.location.hash==="#cart"||productById(window.location.hash.slice(1)))window.history.replaceState(null,"",window.location.pathname+window.location.search);};
   const switchMode = (next:"shop"|"source")=>{setMode(next);setOnlySaved(false);setStatus("");};
   const scrollTo = (target:"search"|"categories"|"grid")=>{setMode("shop");requestAnimationFrame(()=>{if(target==="search"){searchRef.current?.scrollIntoView({block:"center"});searchRef.current?.focus();}else (target==="categories"?categoryRef:gridRef).current?.scrollIntoView({block:"start"});});};
   const toggleFavorite = (id:string)=>setFavorites(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);
@@ -176,7 +173,7 @@ export function CleanCatalog({ sourcing, retail, products }: { sourcing?: ReactN
                   <button disabled={p.stock===0} onClick={()=>add(p,"","",cardQty[p.id]??p.moq)} aria-label={"Add "+p.name+" to cart"} className={secondary+" size-11 shrink-0 !px-0 disabled:opacity-50"}><ShoppingCart size={18}/></button>
                   {p.stock===0?<span className={primary+" min-w-0 flex-1 !min-h-11 !px-2 text-xs opacity-50"}>Sold out</span>:<a href={buyLink(p,"","",cardQty[p.id]??p.moq)} target="_blank" rel="noreferrer" className={primary+" min-w-0 flex-1 !min-h-11 !px-2 rounded-xl text-xs shadow-sm"}>Buy now</a>}
                 </div>
-                <button onClick={()=>open(p)} className="w-full rounded-lg py-1.5 text-center text-[11px] font-medium text-muted hover:bg-canvas hover:text-ink">View details</button>
+                <Link href={productPath(p.id)} prefetch={false} aria-label={"View details of "+p.name} className="block w-full rounded-lg py-1.5 text-center text-[11px] font-medium text-muted hover:bg-canvas hover:text-ink">View details</Link>
               </div>
             </article>)}
           </div>
