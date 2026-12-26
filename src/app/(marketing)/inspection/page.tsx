@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WhatsAppPrefill } from "@/components/layout/whatsapp-prefill";
+import { FactTable, SectionTitle, TextLink } from "@/components/shared/buyer-sections";
 import { CtaBand, ServiceBadgeHero } from "@/components/shared/page-shell";
 import { ProofChips } from "@/components/trust/proof-chips";
 import { Container } from "@/components/ui/primitives";
@@ -20,6 +21,14 @@ import {
 import { whatsappPresets } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pages.inspection;
+
+const choices = [
+  ["You have not paid a deposit yet", "Factory audit", "License, production lines and capacity"],
+  ["Production has started", "During production (DUPRO)", "Workmanship and sizes while they can still be corrected"],
+  ["The goods are finished", "Pre-shipment inspection (PSI)", "Finished goods against your specification"],
+  ["A container is being loaded", "Loading (container stuffing) inspection", "Carton count, stuffing, seal and photos"],
+  ["The goods go to Amazon", "PSI plus carton marks", "Product, packaging and FBA carton labels"],
+] as const;
 
 export default function InspectionPage() {
   return (
@@ -71,6 +80,28 @@ export default function InspectionPage() {
             ))}
           </div>
         </section>
+
+        <SectionTitle>Which inspection do you need?</SectionTitle>
+        <FactTable
+          caption="Which China inspection to book at each stage of an order"
+          head={["Your situation", "Book this", "What we check"]}
+          rows={choices}
+        />
+
+        <SectionTitle>Container stuffing inspection in China</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-soft">
+          Our inspector watches the loading at the factory or our warehouse, counts the cartons,
+          and records the stuffing and the seal in photos. This shows that the goods you approved
+          are the goods that left.
+        </p>
+
+        <SectionTitle>Amazon FBA inspection in China</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-ink-soft">
+          Problems are easier to correct before the goods leave China. We check the product, the
+          packaging and the carton marks, then the goods can ship to Amazon or wait in our warehouse.
+          See <TextLink href="/amazon-fba">Amazon FBA preparation</TextLink>. We are not an Amazon
+          partner.
+        </p>
 
         <section className="mt-16" aria-labelledby="inspection-when">
           <h2

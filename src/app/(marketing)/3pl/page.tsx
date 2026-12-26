@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/json-ld";
 import { WhatsAppPrefill } from "@/components/layout/whatsapp-prefill";
+import { FactTable, SectionTitle, TextLink } from "@/components/shared/buyer-sections";
 import { CtaBand, ServiceBadgeHero } from "@/components/shared/page-shell";
 import { ProofChips } from "@/components/trust/proof-chips";
 import { ProofPhotoGrid } from "@/components/trust/real-proof";
@@ -15,6 +16,13 @@ import { fulfillment, fulfillmentFaqs, fulfillmentHubs, fulfillmentSteps } from 
 import { whatsappPresets } from "@/lib/whatsapp";
 
 export const metadata: Metadata = pages.threePl;
+
+const uses = [
+  ["You buy from several factories", "We receive everything in one place and combine it into one shipment"],
+  ["You sell online", "We pick and pack single orders from your stock"],
+  ["You sell on Amazon", "We hold stock in China and send it when you need it"],
+  ["You sell in the Gulf", "Stock can wait in our UAE warehouse, closer to your customers"],
+] as const;
 
 export default function ThreePlPage() {
   return (
@@ -54,6 +62,25 @@ export default function ThreePlPage() {
             </article>
           ))}
         </div>
+
+        <SectionTitle>What is a China 3PL?</SectionTitle>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted" data-seo-answer>
+          A 3PL (third-party logistics) company stores your goods and ships your orders for you. With
+          a China-based 3PL, your stock stays close to the factory. Problems can be found before
+          export, and you can ship to more than one country from the same stock.
+        </p>
+
+        <SectionTitle>Pick and pack from China: who it helps</SectionTitle>
+        <FactTable
+          caption="When a China 3PL warehouse is useful"
+          head={["Your situation", "What we do"]}
+          rows={uses}
+        />
+        <p className="mt-6 max-w-3xl text-base leading-relaxed text-muted">
+          Still deciding? Compare a{" "}
+          <TextLink href="/compare/china-3pl-vs-diy-freight">China 3PL with arranging freight yourself</TextLink>
+          , or read about <TextLink href="/dropshipping">dropshipping from our warehouse</TextLink>.
+        </p>
 
         <section className="mt-16" aria-labelledby="three-pl-photos">
           <h2 id="three-pl-photos" className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">

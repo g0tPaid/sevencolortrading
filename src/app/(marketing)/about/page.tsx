@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TextLink } from "@/components/shared/buyer-sections";
 import { PageHero, CtaBand } from "@/components/shared/page-shell";
 import { Container } from "@/components/ui/primitives";
 import { company, formatOfficeLicense } from "@/lib/content";
@@ -19,6 +20,10 @@ export default function AboutPage() {
           <h2 className="font-display text-2xl font-semibold text-ink">Mission</h2>
           <p className="mt-3 text-muted leading-relaxed">
             To simplify global sourcing with reliable supply-chain execution so teams can focus on growth while we handle international procurement complexity.
+          </p>
+          <p className="mt-3 text-muted leading-relaxed">
+            Looking for help with an order? See our{" "}
+            <TextLink href="/services">China sourcing services</TextLink>.
           </p>
           <h2 className="mt-10 font-display text-2xl font-semibold text-ink">Vision</h2>
           <p className="mt-3 text-muted leading-relaxed">

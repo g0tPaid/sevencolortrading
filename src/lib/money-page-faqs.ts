@@ -60,6 +60,48 @@ export const alibabaAgentFaqs = [
   },
 ] as const;
 
+export const servicesFaqs = [
+  {
+    q: "What are China sourcing services?",
+    a: "They cover the work between choosing a product and receiving it: finding suppliers, checking the factory, samples, price discussions, quality checks, storage and shipping. You can use Sourcing Center for all of it or only one part.",
+  },
+  {
+    q: "How is a sourcing company different from a supplier?",
+    a: "A supplier sells you its own product. A sourcing company works for the buyer: it compares suppliers, checks them, and follows the order until the goods arrive.",
+  },
+  {
+    q: "Is there a minimum order?",
+    a: "Sourcing Center does not add its own minimum order. You can start with 1 piece where the supplier allows it. Some factories set their own minimum.",
+  },
+  {
+    q: "How much do sourcing services cost?",
+    a: "We quote our service for your product and quantity before you order. Formal inspection is USD 110 per inspector day. Product, freight, duty and tax are separate costs.",
+  },
+  {
+    q: "I already have a supplier. Can I use only one service?",
+    a: "Yes. You can keep your supplier and ask us only for a factory check, an inspection, warehousing or shipping.",
+  },
+] as const;
+
+export const factorySourcingFaqs = [
+  {
+    q: "How do I find a factory in China for my product?",
+    a: "Send us a photo, link or specification with your quantity and target price. We look for suitable suppliers, compare them for you, and check who you are really buying from before you pay a deposit.",
+  },
+  {
+    q: "How long does factory sourcing take?",
+    a: "As a guide, the first supplier search takes 1 to 2 days and quality photos or video 1 to 3 days. Freight often takes 7 to 14 days. Samples and production add time and depend on the product, so ask for dates for your order.",
+  },
+  {
+    q: "Should I buy from a factory or a trading company?",
+    a: "Both can work. A factory gives direct control over production. A good trading company can help with small or mixed orders. What matters is knowing which one you are paying.",
+  },
+  {
+    q: "Can I visit the factory before I order?",
+    a: "Yes. We can book the factory, meet you, interpret and arrange transfers. If you cannot travel, we can check the factory for you. See https://sourcing.center/visit",
+  },
+] as const;
+
 export const factoryVerificationFaqs = [
   {
     q: "What is China factory verification at Sourcing Center?",
