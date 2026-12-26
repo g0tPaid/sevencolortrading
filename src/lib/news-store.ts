@@ -240,7 +240,12 @@ function saveVolumePosts(posts: NewsPost[]): void {
 function mergePosts(volume: NewsPost[]): NewsPost[] {
   const bySlug = new Map<string, NewsPost>();
   for (const post of seedNewsPosts) bySlug.set(post.slug, post);
-  for (const post of volume) bySlug.set(post.slug, post);
+  for (const post of volume) {
+    // The stored copy wins unless the built-in post was corrected after it was stored.
+    const seeded = bySlug.get(post.slug)?.updatedAt;
+    if (seeded && post.updatedAt && Date.parse(seeded) > Date.parse(post.updatedAt)) continue;
+    bySlug.set(post.slug, post);
+  }
   return Array.from(bySlug.values()).sort(compareNewsDateDesc).slice(0, MAX_RECORDS);
 }
 

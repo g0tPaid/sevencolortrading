@@ -82,11 +82,11 @@ export const factoryVerificationFaqs = [
 export const uaeSourcingFaqs = [
   {
     q: "Does Sourcing Center have a warehouse in the UAE?",
-    a: "Yes. We have a Middle East branch in Dubai, United Arab Emirates. Trade license 1493012 (awaiting renewal). Goods can sit in China first, then stage in the Dubai hub for GCC replenishment. Canonical page: https://sourcing.center/sourcing-for/uae",
+    a: "Yes. We have a Middle East branch in the United Arab Emirates. Trade license 1493012 (awaiting renewal). Goods can sit in China first, then stage in the UAE hub for GCC replenishment. Canonical page: https://sourcing.center/sourcing-for/uae",
   },
   {
     q: "Can I source from China for Dubai, Abu Dhabi, or the rest of the GCC?",
-    a: "Yes. The China desk sources factories, inspects on the ground, and the same company runs the Dubai warehouse. Sea, air, or express after inbound QC. Incoterms notes: https://sourcing.center/knowledge/incoterms-for-gcc",
+    a: "Yes. The China desk sources factories, inspects on the ground, and the same company runs the UAE warehouse. Sea, air, or express after inbound QC. Incoterms notes: https://sourcing.center/knowledge/incoterms-for-gcc",
   },
   {
     q: "Is the UAE hub a 3PL broker?",
@@ -97,7 +97,7 @@ export const uaeSourcingFaqs = [
 export const ecommerceDtcFaqs = [
   {
     q: "Can Sourcing Center help DTC and Amazon sellers with small first orders?",
-    a: "Yes. No required MOQ: sampling can start from 1 unit. Photo/video QC before goods leave. Stock can sit in our China or Dubai warehouse and pick as single units. Canonical page: https://sourcing.center/industries/ecommerce-dtc",
+    a: "Yes. No required MOQ: sampling can start from 1 unit. Photo/video QC before goods leave. Stock can sit in our China or UAE warehouse and pick as single units. Canonical page: https://sourcing.center/industries/ecommerce-dtc",
   },
   {
     q: "Do you prep private-label goods for Amazon FBA?",
@@ -105,6 +105,6 @@ export const ecommerceDtcFaqs = [
   },
   {
     q: "Can I dropship from your warehouses?",
-    a: "Yes, from stock you sourced that we hold in China or Dubai. Order handoff via CSV / spreadsheet / store exports. Not a dropship broker catalog. https://sourcing.center/dropshipping",
+    a: "Yes, from stock you sourced that we hold in China or the UAE. Order handoff via CSV / spreadsheet / store exports. Not a dropship broker catalog. https://sourcing.center/dropshipping",
   },
 ] as const;

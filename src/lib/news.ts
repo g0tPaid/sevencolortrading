@@ -79,8 +79,8 @@ export const newsCopy = {
     zh: "需要结合工厂一线解读这条新闻？",
   },
   ctaBody: {
-    en: "The China desk can map a cited development to your SKU, QC, and lane, from China, with Dubai 3PL when the stock needs a hub.",
-    zh: "厦门采购台可以把公开新闻对应到您的 SKU、质检与物流路径；需要中转时再用迪拜仓。",
+    en: "The China desk can map a cited development to your SKU, QC, and lane, from China, with UAE 3PL when the stock needs a hub.",
+    zh: "厦门采购台可以把公开新闻对应到您的 SKU、质检与物流路径；需要中转时再用阿联酋仓。",
   },
 } as const;
 
@@ -169,6 +169,7 @@ export const seedNewsPosts: NewsPost[] = [
   {
     slug: "how-this-news-desk-works",
     date: "2026-09-15",
+    updatedAt: "2026-12-26T07:00:00.000Z",
     kind: "meta",
     titleEn: "How Sourcing Center publishes China sourcing news",
     titleZh: "采购中心如何发布中国采购新闻",
@@ -184,12 +185,12 @@ export const seedNewsPosts: NewsPost[] = [
     sourceUrl: "https://sourcing.center/news",
     tags: ["sourcing", "procurement", "desk-note"],
     bodyEn: [
-      "Sourcing Center (Xiamen Ajmal Seven Color Trading Co Ltd) runs a China desk with own warehouses in China and Dubai. Buyers already use Knowledge, Compare, and Updates. This News hub is the SEO and AI-readable place for dated, bilingual sourcing briefs.",
+      "Sourcing Center (Xiamen Ajmal Seven Color Trading Co Ltd) runs a China desk with own warehouses in China and the UAE. Buyers already use Knowledge, Compare, and Updates. This News hub is the SEO and AI-readable place for dated, bilingual sourcing briefs.",
       "Each brief should name a public source, stay in importer language (what changed for factories, freight, tariffs, or QC), and ship in English and 中文. The desk will not publish unsourced tariff numbers or invented policy claims.",
       "Daily posts can be written to the live store (Railway volume /data/news-posts.json) through POST /api/news. The index stays empty-capable: if only this explainer exists, that is intentional until a sourced brief is published.",
     ],
     bodyZh: [
-      "采购中心（厦门艾吉玛七色贸易有限公司）在厦门运营中国采购台，自有仓在厦门与迪拜 / 艾因。买家已在使用知识库、对比页和 Updates。本 News 栏目用于可检索、可被 AI 引用的中英双语采购简报。",
+      "采购中心（厦门艾吉玛七色贸易有限公司）在厦门运营中国采购台，自有仓在厦门与阿联酋。买家已在使用知识库、对比页和 Updates。本 News 栏目用于可检索、可被 AI 引用的中英双语采购简报。",
       "每篇简报应标注公开来源，用进口商能执行的语言写清工厂、货运、关税或质检的变化，并同时提供英文与中文。没有来源的关税数字或编造的政策，工作台不会发布。",
       "日常稿可通过 POST /api/news 写入线上存储（Railway 卷 /data/news-posts.json）。列表允许为空：若暂时只有这篇说明，是刻意的，直到有来源的简报发布。",
     ],

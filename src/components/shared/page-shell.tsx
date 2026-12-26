@@ -43,7 +43,7 @@ export function ServiceBadgeHero({ badge, subtitle }: { badge: string; subtitle:
 
 export function CtaBand({
   title = "Ready when you are",
-  description = "Send your RFQ. A relationship manager replies within 24 hours from China or Dubai.",
+  description = "Send your RFQ. A relationship manager replies within 24 hours from China or the UAE.",
   whatsappMessage = whatsappPresets.rfq,
 }: {
   title?: string;

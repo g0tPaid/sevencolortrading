@@ -97,7 +97,7 @@ export default function FactoryVerificationPage() {
           </Link>{" "}
           (USD 110 per inspector day), hold stock in{" "}
           <Link href="/3pl" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            own 3PL in China or Dubai
+            own 3PL in China or the UAE
           </Link>
           , or fly a{" "}
           <Link href="/visit" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">

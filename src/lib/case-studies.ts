@@ -28,7 +28,7 @@ export const caseStudiesIntro = {
   eyebrow: "Case studies",
   title: "How the desk actually runs",
   description:
-    "Three anonymized programs: factory sourcing across China, own-warehouse 3PL from our China warehouse and Dubai, and a hosted Visit China trip with QC. Figures are conservative ranges from example engagements, not published client KPIs.",
+    "Three anonymized programs: factory sourcing across China, own-warehouse 3PL from our China warehouse and the UAE, and a hosted Visit China trip with QC. Figures are conservative ranges from example engagements, not published client KPIs.",
   exampleNote:
     "Example engagements. Ranges are typical of how the desk operates. Swap in approved client facts when they are cleared to publish.",
 } as const;
@@ -61,23 +61,23 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "xiamen-dubai-3pl",
-    title: "China hub and Dubai 3PL on one desk",
+    title: "China hub and UAE 3PL on one desk",
     industry: "3PL",
     summary:
-      "A GCC retailer already bought in China but lost time between factory release, a brokered warehouse, and Dubai inbound.",
+      "A GCC retailer already bought in China but lost time between factory release, a brokered warehouse, and UAE inbound.",
     result: "Factory inbound, photo QC, and GCC replenishment. No 3PL broker.",
     problem:
-      "Counts in one inbox, QC in another, Dubai inbound in a third. They needed receive, store, pick, pack, and ship next to the factory relationship.",
+      "Counts in one inbox, QC in another, UAE inbound in a third. They needed receive, store, pick, pack, and ship next to the factory relationship.",
     whatWeDid: [
       "Received lots into our China warehouse, counted and photographed.",
       "Photo QC on inbound before stock sat as sellable.",
-      "Staged replenishment in the Dubai warehouse.",
+      "Staged replenishment in the UAE warehouse.",
       "Released pick waves from either hub on the same manager.",
     ],
     outcome:
       "Sourcing, warehouse, and freight stayed on one operator: Seven Color Trading Co Ltd. Hold in China, forward to the UAE, or mix lanes without re-onboarding a 3PL.",
     metrics: [
-      { label: "Hubs used", value: "China + Dubai" },
+      { label: "Hubs used", value: "China + UAE" },
       { label: "China → UAE cycle", value: "10–16 days" },
       { label: "Pick cadence", value: "Weekly waves" },
     ],

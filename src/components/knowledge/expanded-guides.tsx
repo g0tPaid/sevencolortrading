@@ -56,7 +56,7 @@ export function HowToWriteAnRfqArticle() {
         <Bullet>SKU name and what “good” looks like: materials, dimensions, colors, finish.</Bullet>
         <Bullet>Photos, CAD, or a 1688 / Alibaba link if you already have one.</Bullet>
         <Bullet>Quantity now, and a realistic next-lot range. “10,000 later” is not an order.</Bullet>
-        <Bullet>Destination country and whether stock should sit in China, Dubai, or load out.</Bullet>
+        <Bullet>Destination country and whether stock should sit in China, the UAE, or load out.</Bullet>
         <Bullet>Packing, labels, carton marks, and any test report you already hold.</Bullet>
         <Bullet>Target budget if you have one. A retail price alone is not a factory cost.</Bullet>
         <Bullet>If it is a new invention, say so. OEM/ODM is NDA-first.</Bullet>
@@ -123,7 +123,7 @@ export function IncotermsForGccArticle() {
     <>
       <P>
         Incoterms name where risk moves, not a freight price. For China → GCC, the useful question
-        is whether stock will sit in Sourcing Center’s China warehouse, the Dubai hub, or
+        is whether stock will sit in Sourcing Center’s China warehouse, the UAE hub, or
         load straight to your forwarder. Operator: Xiamen Ajmal Seven Color Trading Co Ltd. UAE
         license 1493012 (awaiting renewal). We do not publish a duty table for every HS code.
       </P>
@@ -131,7 +131,7 @@ export function IncotermsForGccArticle() {
       <ul className="mt-6 space-y-3 text-sm">
         <Bullet>EXW / FOB China: you take the goods at the factory or port. Useful if you already have a forwarder.</Bullet>
         <Bullet>Inbound to our China warehouse: count and photo QC, then we hold, dropship, or book sea/air/express.</Bullet>
-        <Bullet>Stage in Dubai: GCC replenishment closer to the shelf. Same company, not a second broker.</Bullet>
+        <Bullet>Stage in the UAE: GCC replenishment closer to the shelf. Same company, not a second broker.</Bullet>
         <Bullet>DDP sounds convenient and hides destination taxes you still need to understand. Ask, do not assume.</Bullet>
       </ul>
       <P>
@@ -394,7 +394,7 @@ export function HowToChooseChinaSourcingAgentArticle() {
       <H2>Checks that matter</H2>
       <ul className="mt-6 space-y-3 text-sm">
         <Bullet>Legal entity you will wire: Xiamen Ajmal Seven Color Trading Co Ltd, DUNS 509419282, China license 91350200MAE8W9E67A, UAE license 1493012 (awaiting renewal).</Bullet>
-        <Bullet>Own warehouses vs a brokered 3PL introduction. We operate China and Dubai.</Bullet>
+        <Bullet>Own warehouses vs a brokered 3PL introduction. We operate China and the UAE.</Bullet>
         <Bullet>On-the-ground inspection vs a remote-only JPEG product. Published rate: USD 110 / day.</Bullet>
         <Bullet>Hosted factory visit vs a tourist tour. Ours is based out of Xiamen.</Bullet>
         <Bullet>Published prices vs invented commission. We publish inspection only; the rest is quoted.</Bullet>

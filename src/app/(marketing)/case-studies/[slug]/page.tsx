@@ -26,7 +26,7 @@ export async function generateMetadata({
   if (!study) return { title: "Case study" };
   const titles: Record<string, string> = {
     "china-factory-sourcing": "China Factory Sourcing Case: First SKU Path in China",
-    "xiamen-dubai-3pl": "China and Dubai 3PL Case Study on One Operator Desk",
+    "xiamen-dubai-3pl": "China and UAE 3PL Case Study on One Operator Desk",
     "factory-visit-qc": "Visit China Factories: Hosted QC Trip Case Study Page",
   };
   return routeMetadata({

@@ -30,14 +30,14 @@ export default function SourcingForUaePage() {
       <WhatsAppPrefill message={whatsappPresets.uae} />
       <PageHero
         eyebrow="China sourcing for the UAE"
-        title="China factory desk plus our Middle East branch in Dubai"
+        title="China factory desk plus our Middle East branch in the UAE"
         description="Source in China, inspect on the ground, then stage stock in the operator-owned UAE hub for GCC replenishment. Not a USA clone page and not a 3PL broker."
       />
       <Container className="py-16">
         <ProofChips className="justify-start" />
         <p className="mt-8 max-w-3xl text-base leading-relaxed text-muted" data-seo-answer>
           Sourcing Center is the China desk of {company.legalNameFull}, with its head office
-          and warehouse in China and a Middle East branch in Dubai. UAE trade
+          and warehouse in China and a Middle East branch in the UAE. UAE trade
           license {uae ? formatOfficeLicense(uae) : "1493012 (awaiting renewal)"}. Buyers in Dubai, Abu Dhabi, Sharjah, and the wider GCC
           use this path when they need China factories and a warehouse that is already in the
           Emirates, on the same relationship manager.
@@ -54,14 +54,14 @@ export default function SourcingForUaePage() {
           <article className="glass-card rounded-[1.5rem] p-6">
             <h2 className="font-display text-xl font-semibold text-ink">Middle East branch</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Our branch in Dubai, UAE. Receive, store, pick, pack, ship. Operator-owned, not a brokered 3PL
+              Our branch in the UAE. Receive, store, pick, pack, ship. Operator-owned, not a brokered 3PL
               introduction.
             </p>
           </article>
           <article className="glass-card rounded-[1.5rem] p-6">
             <h2 className="font-display text-xl font-semibold text-ink">GCC lanes</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Sea, air, or express after inbound QC. Stock can leave from China or from Dubai.
+              Sea, air, or express after inbound QC. Stock can leave from China or from the UAE.
               Incoterms should match where you take risk.
             </p>
           </article>
@@ -96,7 +96,7 @@ export default function SourcingForUaePage() {
       </Container>
       <CtaBand
         title="RFQ for UAE / GCC inbound"
-        description="SKU, quantity, and whether stock should sit in China, Dubai, or both. Reply in 24 hours."
+        description="SKU, quantity, and whether stock should sit in China, the UAE, or both. Reply in 24 hours."
         whatsappMessage={whatsappPresets.uae}
       />
     </>

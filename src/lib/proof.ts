@@ -2,7 +2,7 @@
 
 export const proofChips = [
   { label: "D&B registered", detail: "DUNS 509419282" },
-  { label: "China + Dubai hubs", detail: "Own warehouses, not a broker" },
+  { label: "China + UAE hubs", detail: "Own warehouses, not a broker" },
   { label: "Fast WhatsApp response", detail: "Desk reply within 24 hours" },
   { label: "Factory network", detail: "Verified makers, on-ground in China" },
 ] as const;

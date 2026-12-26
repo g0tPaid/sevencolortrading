@@ -14,7 +14,7 @@ export default function HowItWorksPage() {
       <PageHero
         eyebrow="How it works"
         title="How China factory sourcing works: RFQ to delivery"
-        description="Share the brief once. The China desk sources verified factories, photo/video QC, inspects at USD 110/day when you want a lot check, then ships from China or Dubai."
+        description="Share the brief once. The China desk sources verified factories, photo/video QC, inspects at USD 110/day when you want a lot check, then ships from China or the UAE."
       />
       <Container className="py-16">
         <p className="mb-10 max-w-3xl text-sm leading-relaxed text-muted" data-seo-answer>

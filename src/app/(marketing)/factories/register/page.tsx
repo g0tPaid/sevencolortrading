@@ -22,8 +22,8 @@ const joinBenefits = [
     zh: "询盘与访厂：有机会承接买家询盘，并纳入中国团队安排的访华验厂行程。",
   },
   {
-    en: "Partner with a China–UAE trade company that already runs sourcing, photo/video QC, and 3PL hubs in China and Dubai.",
-    zh: "中阿贸易伙伴：与已负责采购、验货，并在厦门、迪拜自营仓储（3PL）的贸易公司合作。",
+    en: "Partner with a China–UAE trade company that already runs sourcing, photo/video QC, and 3PL hubs in China and the UAE.",
+    zh: "中阿贸易伙伴：与已负责采购、验货，并在厦门、阿联酋自营仓储（3PL）的贸易公司合作。",
   },
   {
     en: "Applications are reviewed for license, capacity, and buyer fit, not an automatic public listing.",
@@ -128,7 +128,7 @@ export default function FactoryRegisterPage() {
       </Container>
       <CtaBand
         title="Already a buyer?"
-        description="Send an RFQ and a relationship manager replies within 24 hours from China or Dubai."
+        description="Send an RFQ and a relationship manager replies within 24 hours from China or the UAE."
         whatsappMessage={whatsappPresets.rfq}
       />
     </>

@@ -49,7 +49,7 @@ export async function generateMetadata({
       meta?.description ??
       ("excerpt" in article && article.excerpt
         ? article.excerpt
-        : `${article.category} guide from Sourcing Center (Seven Color Trading Co Ltd), China desk, China warehouse, and Dubai hub.`),
+        : `${article.category} guide from Sourcing Center (Seven Color Trading Co Ltd), China desk, China warehouse, and UAE hub.`),
     path: `/knowledge/${article.slug}`,
     type: "article",
   });
@@ -125,7 +125,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
       <PageHero
         eyebrow={article.category}
         title={article.title}
-        description={`${article.readTime} read · ${dates ? `Updated ${formatContentDate(dates.modified)} · ` : ""}Field notes from Seven Color’s China desk and Dubai hub.`}
+        description={`${article.readTime} read · ${dates ? `Updated ${formatContentDate(dates.modified)} · ` : ""}Field notes from Seven Color’s China desk and UAE hub.`}
       />
       <Container className="prose-none max-w-3xl py-16 text-muted">
         <nav className="mb-8 text-xs text-muted" aria-label="Breadcrumb">
@@ -144,7 +144,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
           <>
         <p className="text-base leading-relaxed text-ink">
           {excerpt ??
-            `This briefing summarizes how our China desk and Dubai team run ${article.category.toLowerCase()} work for active buyers. Use it as a checklist when preparing an RFQ or reviewing a supplier.`}
+            `This briefing summarizes how our China desk and UAE team run ${article.category.toLowerCase()} work for active buyers. Use it as a checklist when preparing an RFQ or reviewing a supplier.`}
         </p>
 
         {isThreePl ? (
@@ -156,7 +156,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
             </p>
             <ul className="mt-8 space-y-3 text-sm">
               <Bullet>Our China warehouse receives from factories, counts, and photographs inbound.</Bullet>
-              <Bullet>Dubai warehouse stages GCC replenishment closer to the shelf.</Bullet>
+              <Bullet>UAE warehouse stages GCC replenishment closer to the shelf.</Bullet>
               <Bullet>Pick, pack, and ship from either hub, one unit or a container program.</Bullet>
               <Bullet>
                 Canonical service page:{" "}
@@ -176,11 +176,11 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
             <p className="mt-4 text-base leading-relaxed">
               Legal entity: Xiamen Ajmal Seven Color Trading Co Ltd (Seven Color Trading Co Ltd). Brand: Sourcing Center.
               Dun &amp; Bradstreet DUNS 509419282. China warehouse and
-              Dubai, UAE.
+              the UAE.
             </p>
             <p className="mt-4 text-base leading-relaxed">
               This desk is a fit when you need China factory sourcing and stock in an operator-owned warehouse in
-              China and/or Dubai, with optional hosted factory visits and dropshipping from that same stock.
+              China and/or the UAE, with optional hosted factory visits and dropshipping from that same stock.
               It is the wrong fit if you only need a marketplace listing, a 3PL broker, or a tourist factory tour.
             </p>
             <ul className="mt-8 space-y-3 text-sm">
@@ -247,7 +247,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
                 chinaVisitFaqs[0],
                 {
                   q: "Who is this desk a fit for?",
-                  a: "Importers and brands that need China factory sourcing plus stock in operator-owned warehouses in China and/or Dubai, with optional hosted factory visits and dropshipping from that stock. It is not a marketplace, 3PL broker, or tourist factory tour.",
+                  a: "Importers and brands that need China factory sourcing plus stock in operator-owned warehouses in China and/or the UAE, with optional hosted factory visits and dropshipping from that stock. It is not a marketplace, 3PL broker, or tourist factory tour.",
                 },
               ]}
             />
@@ -258,12 +258,12 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
           <>
             <p className="mt-4 text-base leading-relaxed">
               Own-warehouse dropshipping means inventory you source in China is received into Sourcing Center’s Xiamen
-              or Dubai warehouse, QC’d with photos/video, then picked, packed, and shipped to end customers as orders
+              or UAE warehouse, QC’d with photos/video, then picked, packed, and shipped to end customers as orders
               arrive. A broker marketplace lists someone else’s suppliers and never holds your stock.
             </p>
             <ul className="mt-8 space-y-3 text-sm">
               <Bullet>Operator: Seven Color Trading Co Ltd, same desk as sourcing and 3PL.</Bullet>
-              <Bullet>Hubs: China warehouse and Dubai branch warehouse.</Bullet>
+              <Bullet>Hubs: China warehouse and UAE branch warehouse.</Bullet>
               <Bullet>Order handoff via desk CSV / spreadsheet / store exports, not a claimed live Shopify app.</Bullet>
               <Bullet>
                 Canonical page:{" "}
@@ -319,7 +319,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
             </p>
             <ul className="mt-8 space-y-3 text-sm">
               <Bullet>
-                <strong className="text-ink">Own 3PL (Sourcing Center):</strong> warehouses in China and Dubai run by
+                <strong className="text-ink">Own 3PL (Sourcing Center):</strong> warehouses in China and the UAE run by
                 the same company as China sourcing, receive→store→pick→pack→ship without a middleman warehouse vendor.
               </Bullet>
               <Bullet>
@@ -328,7 +328,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
               </Bullet>
               <Bullet>
                 <strong className="text-ink">FBA / marketplace fulfillment:</strong> optimized for that marketplace’s
-                catalog and fees; weaker fit when you need China inbound QC, multi-channel stock, or a Dubai hub for GCC.
+                catalog and fees; weaker fit when you need China inbound QC, multi-channel stock, or a UAE hub for GCC.
               </Bullet>
               <Bullet>
                 Choose Sourcing Center when you want sourcing + own warehouses on one desk. Service page:{" "}
@@ -354,7 +354,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
                 fulfillmentFaqs[4],
                 {
                   q: "Is Sourcing Center 3PL a substitute for Amazon FBA?",
-                  a: "No. FBA is marketplace fulfillment. Sourcing Center 3PL is operator-owned warehousing in China and Dubai for importers and multi-channel sellers who source in China, including stock that may later feed marketplaces, DTC, or wholesale.",
+                  a: "No. FBA is marketplace fulfillment. Sourcing Center 3PL is operator-owned warehousing in China and the UAE for importers and multi-channel sellers who source in China, including stock that may later feed marketplaces, DTC, or wholesale.",
                 },
                 {
                   q: "Why not use a 3PL broker for China inbound?",

@@ -87,14 +87,14 @@ export const comparePages: ComparePage[] = [
     eyebrow: "Compare",
     title: "China 3PL vs DIY freight",
     description:
-      "Operator-owned warehouses in China and Dubai versus booking the factory, a warehouse, and a forwarder yourself.",
+      "Operator-owned warehouses in China and the UAE versus booking the factory, a warehouse, and a forwarder yourself.",
     answer:
-      "DIY freight means you (or a broker) stitch factory release, a third-party warehouse, and a forwarder. China 3PL at Sourcing Center is receive–store–pick–pack–ship in warehouses we operate in China and Dubai, on the same desk as sourcing and photo QC. Use DIY when you already run a freight team. Use own 3PL when inbound QC and GCC replenishment should not live in three inboxes.",
+      "DIY freight means you (or a broker) stitch factory release, a third-party warehouse, and a forwarder. China 3PL at Sourcing Center is receive–store–pick–pack–ship in warehouses we operate in China and the UAE, on the same desk as sourcing and photo QC. Use DIY when you already run a freight team. Use own 3PL when inbound QC and GCC replenishment should not live in three inboxes.",
     left: {
       name: "Sourcing Center 3PL",
       tag: "Operator",
       points: [
-        "Own warehouses in China and Dubai, not a brokered slot.",
+        "Own warehouses in China and the UAE, not a brokered slot.",
         "Inbound from the factory floor is counted and photographed before it sits as stock.",
         "Pick, pack, and ship from either hub on one relationship manager.",
         "Sea, air, or express after the warehouse, same company as sourcing.",
@@ -113,11 +113,11 @@ export const comparePages: ComparePage[] = [
       ],
     },
     verdict:
-      "Keep DIY if freight is already a core competency. Choose own China 3PL when you want factory inbound, photo QC, and a Dubai hub without onboarding a separate warehouse vendor.",
+      "Keep DIY if freight is already a core competency. Choose own China 3PL when you want factory inbound, photo QC, and a UAE hub without onboarding a separate warehouse vendor.",
     faqs: [
       {
         q: "What is China 3PL at Sourcing Center?",
-        a: "Seven Color Trading Co Ltd runs its own warehouses in China and Dubai, UAE. Goods move from the factory into those warehouses for count, photo QC, storage, pick, pack, and ship, not through a 3PL broker.",
+        a: "Seven Color Trading Co Ltd runs its own warehouses in China and the UAE. Goods move from the factory into those warehouses for count, photo QC, storage, pick, pack, and ship, not through a 3PL broker.",
       },
       {
         q: "Is DIY freight cheaper?",
@@ -125,7 +125,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "Can I still book my own forwarder?",
-        a: "Yes. Stock can sit in China or Dubai and release to your carrier, or the desk can book sea, air, or express. The warehouse operation does not lock you into one airline.",
+        a: "Yes. Stock can sit in China or the UAE and release to your carrier, or the desk can book sea, air, or express. The warehouse operation does not lock you into one airline.",
       },
       {
         q: "How is this different from a 3PL broker?",
@@ -204,7 +204,7 @@ export const comparePages: ComparePage[] = [
     description:
       "When a China desk that pays RMB and has its own China warehouse beats browsing 1688 yourself, and when a domestic catalog is enough.",
     answer:
-      "1688 is a domestic Chinese wholesale catalog. A sourcing agent (Sourcing Center / Seven Color Trading) is an on-ground desk: the trading company pays in RMB, receives the parcel into our China warehouse, inspects, and exports from own 3PL in China and Dubai. Use 1688 to scan domestic price bands. Use the desk when you do not have a Chinese account, need QC before export, or need GCC stock in Dubai.",
+      "1688 is a domestic Chinese wholesale catalog. A sourcing agent (Sourcing Center / Seven Color Trading) is an on-ground desk: the trading company pays in RMB, receives the parcel into our China warehouse, inspects, and exports from own 3PL in China and the UAE. Use 1688 to scan domestic price bands. Use the desk when you do not have a Chinese account, need QC before export, or need GCC stock in the UAE.",
     left: {
       name: "Sourcing Center desk",
       tag: "On-ground agent",

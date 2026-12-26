@@ -37,7 +37,7 @@ const help = [
   },
   {
     title: "Tracking stays here",
-    text: "Customs questions and tracking stay on this desk, including stock that also sits in Dubai.",
+    text: "Customs questions and tracking stay on this desk, including stock that also sits in the UAE.",
   },
 ] as const;
 
@@ -163,7 +163,7 @@ export default function FreightForwardingPage() {
               <h3 className="font-display text-xl font-semibold text-ink">Hold the stock</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 Use 3PL when the job is to receive, store, then pick and pack later, including
-                single units, in China or Dubai. Many orders do both: stage, then release
+                single units, in China or the UAE. Many orders do both: stage, then release
                 a lane when you are ready to sell.
               </p>
             </article>
@@ -177,7 +177,7 @@ export default function FreightForwardingPage() {
           </Link>
           . Warehouses:{" "}
           <Link href="/3pl" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
-            own 3PL in China and Dubai
+            own 3PL in China and the UAE
           </Link>
           . Before the box leaves:{" "}
           <Link href="/inspection" className="font-medium text-ink underline decoration-accent/40 underline-offset-4">
@@ -195,7 +195,7 @@ export default function FreightForwardingPage() {
             </h2>
             <p className="mt-3 max-w-xl text-muted">
               Send the cargo, the destination, and whether it should move now or sit in China or
-              Dubai first. A relationship manager replies within 24 hours.
+              the UAE first. A relationship manager replies within 24 hours.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <ButtonLink href={whatsappHref(whatsappMessage)}>Talk to us on WhatsApp</ButtonLink>
