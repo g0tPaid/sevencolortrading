@@ -259,6 +259,13 @@ export const chinaVisit = {
     "The China desk hosts you from our Xiamen hub, airport pickup, factory floors in your category across China, warehouse and QC, then commercial wrap. Not a tourist tour.",
 } as const;
 
+/** Heading and intro on /visit only; the homepage section keeps chinaVisit. */
+export const chinaVisitHero = {
+  title: "China factory visit agent: see the factory before you order",
+  description:
+    "We book suitable factories, meet you at the airport, interpret on the factory floor and help you agree quality and terms. Trips start from our base in Xiamen and can cover factories across China.",
+} as const;
+
 export const chinaVisitDays = [
   {
     title: "Day 1 · HQ",
@@ -295,6 +302,18 @@ export const chinaVisitFaqs = [
   {
     q: "What is a hosted factory visit with Sourcing Center?",
     a: "Seven Color Trading Co Ltd hosts buyers in China from our Xiamen hub for a working sourcing trip: airport pickup coordination, verified factories in your category, HQ warehouse and QC walk-through, interpreter on the floor, and commercial wrap, not a tourist tour.",
+  },
+  {
+    q: "What does a factory visit agent in China do?",
+    a: "A factory visit agent finds and books suitable factories, plans the route, interprets, and helps you check production, samples and terms. Sourcing Center also handles quality checks and shipping after the trip.",
+  },
+  {
+    q: "Can you visit a factory for me if I cannot travel?",
+    a: "Yes. Our team can visit the factory, check the license, production lines and capacity, and send you photos and video. See https://sourcing.center/factory-verification",
+  },
+  {
+    q: "How much does a China factory visit cost?",
+    a: "We quote each trip, because the price depends on the number of days, cities and factories. Send your dates and product and we will reply with a plan and a quote. Flights and visas are your own arrangement.",
   },
   {
     q: "Where do China factory visits take place?",

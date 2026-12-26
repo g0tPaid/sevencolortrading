@@ -67,6 +67,7 @@ export function SiteFooter() {
                 ["News", "/news"],
                 ["1688 marketplace", "/1688"],
                 ["1688 sourcing", "/1688-sourcing"],
+                ["Alibaba sourcing agent", "/alibaba-sourcing-agent"],
                 ["UAE / GCC", "/sourcing-for/uae"],
                 ["Contact", "/contact"],
                 ["Track shipment", "/track"],

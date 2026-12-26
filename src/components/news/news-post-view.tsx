@@ -20,6 +20,12 @@ import { whatsappPresets } from "@/lib/whatsapp";
 import { NewsLanguageSwitcher } from "./language-switcher";
 import { NewsLocaleProvider, useNewsUi } from "./locale-context";
 
+const buyerLinks = [
+  { href: "/1688-sourcing", label: { en: "1688 sourcing agent", zh: "1688 采购代理" } },
+  { href: "/alibaba-sourcing-agent", label: { en: "Alibaba sourcing agent", zh: "阿里巴巴采购代理" } },
+  { href: "/visit", label: { en: "China factory visits", zh: "中国工厂考察" } },
+];
+
 const newsServiceLinks = [
   { topics: /1688/, href: "/1688-sourcing", label: { en: "1688 buying and consolidation", zh: "1688 采购与集运" } },
   { topics: /inspection|quality-control|factory-audit|supplier-verification/, href: "/inspection", label: { en: "On-site quality inspection in China", zh: "中国现场验货服务" } },
@@ -154,6 +160,21 @@ function NewsPostInner({ post, related }: { post: NewsPost; related: NewsPost[] 
             </Link>
           </aside>
         ) : null}
+
+        <aside className="glass-card mt-4 rounded-[1.5rem] p-5 text-sm">
+          <p className="font-semibold text-ink">
+            {lang === "zh" ? "从中国采购？" : "Buying from China?"}
+          </p>
+          <ul className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+            {buyerLinks.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="text-accent underline-offset-4 hover:underline">
+                  {t(item.label)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
 
         {related.length > 0 ? (
           <section className="mt-16" aria-labelledby="related-news">

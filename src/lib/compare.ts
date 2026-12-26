@@ -74,6 +74,7 @@ export const comparePages: ComparePage[] = [
       },
     ],
     related: [
+      { href: "/alibaba-sourcing-agent", label: "Alibaba sourcing agent service" },
       { href: "/case-studies/china-factory-sourcing", label: "Factory sourcing example" },
       { href: "/knowledge/how-to-source-from-china", label: "How to source from China" },
       { href: "/compare/sourcing-agent-vs-1688", label: "Agent vs 1688" },
