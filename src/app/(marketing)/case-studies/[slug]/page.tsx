@@ -7,7 +7,9 @@ import { SampleNote } from "@/components/trust/sample-note";
 import { TrustCta } from "@/components/trust/trust-cta";
 import { Container } from "@/components/ui/primitives";
 import { caseStudies, getCaseStudy } from "@/lib/case-studies";
+import { caseStudyDates } from "@/lib/content-dates";
 import { caseStudyPageJsonLd, routeMetadata } from "@/lib/seo";
+import { articleNode } from "@/lib/structured-data";
 import { whatsappPresets } from "@/lib/whatsapp";
 
 export function generateStaticParams() {
@@ -46,6 +48,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <>
       <JsonLd data={caseStudyPageJsonLd(study)} />
+      <JsonLd
+        data={articleNode({
+          path: `/case-studies/${study.slug}`,
+          title: study.title,
+          description: `Example engagement. ${study.summary}`,
+          section: "Case studies",
+          dates: caseStudyDates(study.slug),
+        })}
+      />
       <WhatsAppPrefill message={whatsappMessage} />
       <Container className="pb-10 pt-28 sm:pt-32">
         <nav className="text-xs text-muted" aria-label="Breadcrumb">

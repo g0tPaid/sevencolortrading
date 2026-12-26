@@ -52,6 +52,11 @@ export const company = {
       href: "tel:+8618059262730",
     },
   ],
+  /** Official public profiles only: these go into the company's structured data. */
+  profiles: [
+    "https://www.facebook.com/profile.php?id=61578564755721",
+    "https://www.instagram.com/the.sourcing.center/",
+  ],
   credentials: {
     dunBradstreet: "Dun & Bradstreet Registered",
     dunsNumber: "509419282",

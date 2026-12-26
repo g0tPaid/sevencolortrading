@@ -1,4 +1,5 @@
 import { company } from "@/lib/content";
+import type { ContentDates } from "@/lib/content-dates";
 import { faqItems } from "@/lib/faq";
 import { siteUrl } from "@/lib/seo";
 import {
@@ -124,6 +125,7 @@ export function organizationNode(): JsonLdNode {
     legalName: company.legalNameFull,
     alternateName: [company.legalName, "Seven Color Trading", "sourcing.center"],
     url: siteUrl,
+    sameAs: [...company.profiles],
     duns: company.credentials.dunsNumber,
     email: [company.emails.sme, company.emails.corporate],
     telephone: ["+86 180 5926 2730"],
@@ -281,6 +283,36 @@ export function faqGraph(): JsonLdNode {
         text: item.a,
       },
     })),
+  };
+}
+
+export function articleNode({
+  path,
+  title,
+  description,
+  section,
+  dates,
+}: {
+  path: string;
+  title: string;
+  description?: string;
+  section: string;
+  dates?: ContentDates;
+}): JsonLdNode {
+  const url = `${siteUrl}${path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: title,
+    ...(description ? { description } : {}),
+    ...(dates ? { datePublished: dates.published, dateModified: dates.modified } : {}),
+    inLanguage: "en",
+    url,
+    mainEntityOfPage: url,
+    articleSection: section,
+    author: { "@type": "Organization", "@id": orgId, name: company.name, url: siteUrl },
+    publisher: { "@id": orgId },
   };
 }
 
