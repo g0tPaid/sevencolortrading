@@ -18,7 +18,7 @@ const nextSteps = [
   {
     step: "01",
     title: "Desk reads your brief",
-    text: "A relationship manager in China or Dubai opens the RFQ the same business day.",
+    text: "A relationship manager in China or the UAE opens the RFQ the same business day.",
   },
   {
     step: "02",
@@ -28,7 +28,7 @@ const nextSteps = [
   {
     step: "03",
     title: "You choose the next move",
-    text: "Sample, Visit China factory trip, or stock into our China / Dubai warehouse.",
+    text: "Sample, Visit China factory trip, or stock into our China / UAE warehouse.",
   },
 ];
 

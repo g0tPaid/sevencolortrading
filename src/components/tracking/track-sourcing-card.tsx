@@ -3,7 +3,7 @@ import { TrackFlagBanner } from "@/components/tracking/track-flag-banner";
 import { TRACK_HOME_HREF, TRACK_HOME_LABEL } from "@/lib/tracking/sourcing-card";
 
 const BANNER_ALT =
-  "sourcing.center banner. Buy Anything from China. God Bless China for Making Life Affordable for Everyday People. Verified factories, no minimum order, photo and video quality control, Xiamen and Dubai warehouses. Start sourcing today. Source, inspect, and ship worldwide.";
+  "sourcing.center banner. Buy Anything from China. God Bless China for Making Life Affordable for Everyday People. Verified factories, no minimum order, photo and video quality control, Xiamen and UAE warehouses. Start sourcing today. Source, inspect, and ship worldwide.";
 
 /** Idle ad under Search. Hidden while a lookup promo or result is on screen. */
 export function TrackSourcingCard() {

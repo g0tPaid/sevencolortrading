@@ -30,7 +30,7 @@ export const seoKeywords = [
   "schedule China sourcing trip",
   "3PL China",
   "3PL Xiamen",
-  "3PL Dubai",
+  "3PL UAE",
   "warehouse fulfillment China",
   "China sourcing",
   "product sourcing from China",
@@ -39,11 +39,11 @@ export const seoKeywords = [
   "own warehouse 3PL",
   "pick pack ship China",
   "GCC 3PL",
-  "Dubai warehouse",
+  "UAE warehouse",
   "dropshipping from China",
   "China warehouse dropship",
   "Xiamen dropshipping",
-  "Dubai dropship warehouse",
+  "UAE dropship warehouse",
   "DTC China fulfillment",
   "Amazon seller China warehouse",
   "sourcing agent vs Alibaba",
@@ -66,7 +66,7 @@ export const seoKeywords = [
 ];
 
 export const defaultDescription =
-  "China sourcing desk with factories across China. Visit China, own 3PL from our China warehouse and Dubai hub. No MOQ, QC, inspection USD 110/day.";
+  "China sourcing desk with factories across China. Visit China, own 3PL from our China warehouse and UAE hub. No MOQ, QC, inspection USD 110/day.";
 
 export function absoluteUrl(path = "") {
   if (!path) return siteUrl;
@@ -92,7 +92,7 @@ export function organizationJsonLd() {
         address: company.offices.map((o) => ({
           "@type": "PostalAddress",
           streetAddress: o.address,
-          addressLocality: o.city,
+          ...(o.country === "China" ? { addressLocality: o.city } : {}),
           addressCountry: o.country,
         })),
         department: [
@@ -109,12 +109,10 @@ export function organizationJsonLd() {
           },
           {
             "@type": "Warehouse",
-            name: "Sourcing Center 3PL: Middle East branch, Dubai",
+            name: "Sourcing Center 3PL: Middle East branch, UAE",
             address: {
               "@type": "PostalAddress",
               streetAddress: company.offices[1]?.address,
-              addressLocality: "Dubai",
-              addressRegion: "Dubai",
               addressCountry: "AE",
             },
           },
@@ -132,7 +130,7 @@ export function organizationJsonLd() {
       {
         "@type": "Service",
         "@id": `${siteUrl}/3pl#service`,
-        name: "China 3PL warehouse fulfillment (China and Dubai hubs)",
+        name: "China 3PL warehouse fulfillment (China and UAE hubs)",
         serviceType: "Third-party logistics",
         url: `${siteUrl}/3pl`,
         description: fulfillment.description,
@@ -169,7 +167,7 @@ export function organizationJsonLd() {
       {
         "@type": "Service",
         "@id": `${siteUrl}/dropshipping#service`,
-        name: "Dropshipping from own warehouses in China and Dubai",
+        name: "Dropshipping from own warehouses in China and the UAE",
         serviceType: "Dropshipping fulfillment",
         url: `${siteUrl}/dropshipping`,
         description: dropshipping.description,
@@ -237,7 +235,7 @@ export function threePlPageJsonLd() {
     "@type": "WebPage",
     "@id": `${siteUrl}/3pl#webpage`,
     url: `${siteUrl}/3pl`,
-    name: "China 3PL warehouses in China and Dubai | Sourcing Center",
+    name: "China 3PL warehouses in China and the UAE | Sourcing Center",
     description: fulfillment.description,
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/3pl#service` },
@@ -425,7 +423,7 @@ export function reviewsPageJsonLd() {
     url: `${siteUrl}/reviews`,
     name: "Reviews | Sourcing Center",
     description:
-      "Sourcing Center does not publish star ratings. Ask the China or Dubai desk for a live client reference. Licenses and DUNS are on the about page.",
+      "Sourcing Center does not publish star ratings. Ask the China or UAE desk for a live client reference. Licenses and DUNS are on the about page.",
     isPartOf: { "@id": `${siteUrl}/#website` },
     breadcrumb: breadcrumbJsonLd([
       { name: "Home", path: "/" },

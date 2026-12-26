@@ -25,14 +25,14 @@ export function HowToSourceFromChinaArticle() {
       <P>
         Sourcing from China is a sequence, not a catalog click. Xiamen Ajmal Seven Color Trading Co
         Ltd (brand: Sourcing Center, sourcing.center) runs that sequence from China, on the ground,
-        with our China hub and a second warehouse in Dubai. DUNS
+        with our China hub and a second warehouse in the UAE. DUNS
         509419282. This guide is the path buyers actually walk: define the product, find factories,
         sample, negotiate, inspect, ship, and receive. There is no required MOQ (you can start from
         1 unit) and inspection, when you want a formal lot check, is USD 110 per inspector day.
       </P>
       <P>
         Use this page as a working checklist. When you are ready to hand the brief to a desk that
-        already operates warehouses in China and in Dubai,{" "}
+        already operates warehouses in China and in the UAE,{" "}
         <ArticleLink href="/contact">send an RFQ on the contact page</ArticleLink>.
       </P>
 
@@ -96,7 +96,7 @@ export function HowToSourceFromChinaArticle() {
       <H2>4. Negotiate</H2>
       <P>
         Unit cost, tooling, lead time, payment terms, and Incoterms belong in writing. The
-        relationship manager in China or our Middle East branch in Dubai (UAE license 1493012, awaiting renewal) quotes against the spec you approved, not against a
+        relationship manager in China or our Middle East branch in the UAE (UAE license 1493012, awaiting renewal) quotes against the spec you approved, not against a
         listing screenshot. Registered vendor pathways for Walmart, Target, and Costco matter when
         the channel needs retailer-ready packing, they are not a claim that every SKU is already on
         those shelves.
@@ -104,7 +104,7 @@ export function HowToSourceFromChinaArticle() {
       <P>
         For GCC inbound, read{" "}
         <ArticleLink href="/knowledge/incoterms-for-gcc">Incoterms for China → GCC</ArticleLink>
-        before you sign FOB or DDP out of habit. Stock can sit in China or Dubai; the term should
+        before you sign FOB or DDP out of habit. Stock can sit in China or the UAE; the term should
         match where you actually take risk.
       </P>
 
@@ -132,7 +132,7 @@ export function HowToSourceFromChinaArticle() {
       <H2>6. Shipping</H2>
       <P>
         After QC, goods can load out of the factory, or move into Sourcing Center’s own 3PL in
-        China or Dubai, receive, store, pick, pack, ship. That is operator-owned
+        China or the UAE, receive, store, pick, pack, ship. That is operator-owned
         warehousing, not a brokered slot. Sea, air, and express leave from those hubs with tracking
         on the same relationship manager.{" "}
         <ArticleLink href="/3pl">3PL warehouses</ArticleLink> ·{" "}
@@ -149,8 +149,8 @@ export function HowToSourceFromChinaArticle() {
       <P>
         Receiving is where the RFQ either paid off or did not. Count against the packing list, keep
         the photo pack, and log defects in the same language you used at PSI. Sourcing Center ships
-        into 40+ countries; the Dubai hub exists so GCC replenishment does not wait on a second
-        China export when stock is already staged in Dubai. Repeat POs reuse the locked spec, the
+        into 40+ countries; the UAE hub exists so GCC replenishment does not wait on a second
+        China export when stock is already staged in the UAE. Repeat POs reuse the locked spec, the
         same factory shortlist, and the same warehouse account.
       </P>
       <P>
@@ -175,14 +175,14 @@ export function HowToSourceFromChinaArticle() {
         first commitments and new tooling, not for every repeat PO. Inspection at USD 110 per
         inspector day covers the lots you cannot fly for. Own 3PL covers stock you are not ready to
         put on a truck the same week it leaves the factory. If you sell DTC, held stock in China or
-        Dubai can pick as single units, still your inventory, not a broker catalog.
+        the UAE hub can pick as single units, still your inventory, not a broker catalog.
       </P>
       <P>
         A typical first engagement looks like this. Week one: RFQ lands, NDA if the SKU is new, and
         the China relationship manager maps two or three verified makers. Week two: samples leave
         by air from 1 unit, with photos on the way. Week three: you approve or reject; if you
         approve, you either book DUPRO/PSI at USD 110 per inspector day or fly the 3-day visit to
-        lock the standard on the floor. Goods then sit in China or Dubai, or they load. Nothing in
+        lock the standard on the floor. Goods then sit in China or the UAE, or they load. Nothing in
         that sequence requires a marketplace MOQ speech.
       </P>
       <P>
@@ -232,7 +232,7 @@ export function HowToSourceFromChinaArticle() {
               [
                 "Negotiate",
                 "Chat terms; warehouse and QC are extra vendors.",
-                "One manager: price, Incoterms, China/Dubai stock.",
+                "One manager: price, Incoterms, China/UAE stock.",
               ],
               [
                 "QC",

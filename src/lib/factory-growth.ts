@@ -199,8 +199,8 @@ export const growthCopy = {
     zh: "为什么交给 sourcing.center",
   },
   whyBody: {
-    en: "We already sit between Chinese factories and international buyers, sourcing, QC, and 3PL from China and Dubai. This service uses that intersection. We are not a generic web-design agency, and we do not claim to be the largest or #1 anything.",
-    zh: "我们本来就做中国工厂和海外买家之间的事：厦门、迪拜的采购、验货和仓储。这项服务就是冲着这个位置来的。我们不是普通建站公司，也不自称第一、最大。",
+    en: "We already sit between Chinese factories and international buyers, sourcing, QC, and 3PL from China and the UAE. This service uses that intersection. We are not a generic web-design agency, and we do not claim to be the largest or #1 anything.",
+    zh: "我们本来就做中国工厂和海外买家之间的事：厦门、阿联酋的采购、验货和仓储。这项服务就是冲着这个位置来的。我们不是普通建站公司，也不自称第一、最大。",
   },
 
   needKicker: { en: "Materials", zh: "所需资料" },

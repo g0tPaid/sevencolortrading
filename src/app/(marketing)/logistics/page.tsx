@@ -20,7 +20,7 @@ export default function LogisticsPage() {
       <PageHero
         eyebrow="3PL & Logistics"
         title="Warehouses we run, freight that matches how you buy"
-        description="Full 3PL from China and Dubai, tied to the sourcing desk. Then sea, air, or express with tracking your ops team can trust."
+        description="Full 3PL from China and the UAE, tied to the sourcing desk. Then sea, air, or express with tracking your ops team can trust."
       />
       <Container className="py-16">
         <h2>
@@ -80,7 +80,7 @@ export default function LogisticsPage() {
             Freight lanes
           </h2>
           <p className="mt-3 max-w-2xl text-muted">
-            Consolidate in China, stage through Dubai when needed, and deliver with tracking.
+            Consolidate in China, stage through the UAE when needed, and deliver with tracking.
           </p>
         </div>
         <WorldShippingMap />

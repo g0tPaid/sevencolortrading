@@ -22,7 +22,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Send a China sourcing RFQ"
-        description="Product brief, 1688 link, or new idea. A relationship manager in China or Dubai replies within 24 hours. WhatsApp around the clock."
+        description="Product brief, 1688 link, or new idea. A relationship manager in China or the UAE replies within 24 hours. WhatsApp around the clock."
       />
       <Container className="grid gap-10 py-16 lg:grid-cols-2">
         <div className="space-y-6">

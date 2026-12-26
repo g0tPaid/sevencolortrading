@@ -21,7 +21,7 @@ const plays = [
   },
   {
     title: "Private label / Amazon FBA",
-    text: "OEM, packaging, inspection, FBA carton marks, freight to Amazon inbound or hold in China/Dubai 3PL. Not Amazon partnership. Not Seller Central management.",
+    text: "OEM, packaging, inspection, FBA carton marks, freight to Amazon inbound or hold in China/UAE 3PL. Not Amazon partnership. Not Seller Central management.",
   },
   {
     title: "DTC replenishment",
@@ -44,7 +44,7 @@ export default function EcommerceDtcPage() {
       <PageHero
         eyebrow="Ecommerce and DTC"
         title="China sourcing for DTC and marketplace sellers"
-        description="Small first orders, photo/video QC, Amazon FBA private-label prep, and own-warehouse dropship from China and Dubai. One China desk, not a broker catalog."
+        description="Small first orders, photo/video QC, Amazon FBA private-label prep, and own-warehouse dropship from China and the UAE. One China desk, not a broker catalog."
       />
       <Container className="py-16">
         <ProofChips className="justify-start" />
@@ -53,7 +53,7 @@ export default function EcommerceDtcPage() {
           a factory they can actually buy from, proof before a deposit, and stock that can pick as
           single units. Sourcing Center runs that from Xiamen Ajmal Seven Color Trading Co Ltd:
           sourcing, inspection at USD 110 per inspector day, Amazon FBA prep, and operator-owned
-          3PL in China and Dubai.
+          3PL in China and the UAE.
         </p>
         <div className="mt-10 grid gap-4 lg:grid-cols-3">
           {plays.map((item) => (

@@ -16,10 +16,10 @@ export type JsonLdNode = Record<string, unknown>;
 const orgId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
 const xiamenId = `${siteUrl}/#localbusiness-xiamen`;
-const alAinId = `${siteUrl}/#localbusiness-al-ain`;
+const uaeId = `${siteUrl}/#localbusiness-uae`;
 
 const xiamenOffice = company.offices[0];
-const alAinOffice = company.offices[1];
+const uaeOffice = company.offices[1];
 
 export const serviceCopy = {
   sourcing: {
@@ -27,7 +27,7 @@ export const serviceCopy = {
     name: "China factory sourcing (no MOQ)",
     serviceType: "Product sourcing",
     description:
-      "China factory sourcing with no required MOQ, start from 1 unit. Photo and video QC before goods ship. China desk of Xiamen Ajmal Seven Color Trading Co Ltd, with own warehouses: China and Dubai.",
+      "China factory sourcing with no required MOQ, start from 1 unit. Photo and video QC before goods ship. China desk of Xiamen Ajmal Seven Color Trading Co Ltd, with own warehouses: China and the UAE.",
   },
   "oem-odm": {
     path: "/oem-odm",
@@ -50,13 +50,13 @@ export const serviceCopy = {
   },
   "3pl": {
     path: "/3pl",
-    name: "China 3PL warehouse fulfillment (China and Dubai hubs)",
+    name: "China 3PL warehouse fulfillment (China and UAE hubs)",
     serviceType: "Third-party logistics",
     description: fulfillment.description,
   },
   dropshipping: {
     path: "/dropshipping",
-    name: "Dropshipping from own warehouses in China and Dubai",
+    name: "Dropshipping from own warehouses in China and the UAE",
     serviceType: "Dropshipping fulfillment",
     description: dropshipping.description,
   },
@@ -65,7 +65,7 @@ export const serviceCopy = {
     name: "Sea, air, and express freight from China",
     serviceType: "Freight forwarding",
     description:
-      "Sea, air, and express freight from China with Dubai hub support, after goods are received in China or Dubai warehouses. Consolidate in China, stage through Dubai when needed, and deliver with tracking.",
+      "Sea, air, and express freight from China with UAE hub support, after goods are received in China or UAE warehouses. Consolidate in China, stage through the UAE when needed, and deliver with tracking.",
   },
   visit: {
     path: "/visit",
@@ -77,12 +77,11 @@ export const serviceCopy = {
 
 export type ServiceOfferId = keyof typeof serviceCopy;
 
-function postalAddress(office: (typeof company.offices)[number], region: string, countryCode: string) {
+function postalAddress(office: (typeof company.offices)[number], region: string | undefined, countryCode: string) {
   return {
     "@type": "PostalAddress",
     streetAddress: office.address,
-    addressLocality: office.city,
-    addressRegion: region,
+    ...(region ? { addressLocality: office.city, addressRegion: region } : {}),
     addressCountry: countryCode,
   };
 }
@@ -130,7 +129,7 @@ export function organizationNode(): JsonLdNode {
     email: [company.emails.sme, company.emails.corporate],
     telephone: ["+86 180 5926 2730"],
     description:
-      "China sourcing desk of Xiamen Ajmal Seven Color Trading Co Ltd. Source from factories across China. Own 3PL warehouses: China and Dubai.",
+      "China sourcing desk of Xiamen Ajmal Seven Color Trading Co Ltd. Source from factories across China. Own 3PL warehouses: China and the UAE.",
     brand: { "@type": "Brand", name: company.brand },
     identifier: [
       {
@@ -151,7 +150,7 @@ export function organizationNode(): JsonLdNode {
     ],
     address: [
       postalAddress(xiamenOffice, "Fujian", "CN"),
-      postalAddress(alAinOffice, "Dubai", "AE"),
+      postalAddress(uaeOffice, undefined, "AE"),
     ],
     contactPoint: [
       {
@@ -175,7 +174,7 @@ export function organizationNode(): JsonLdNode {
       "China sourcing news",
     ],
     areaServed: ["CN", "AE", "US", "EU", "GCC"],
-    location: [{ "@id": xiamenId }, { "@id": alAinId }],
+    location: [{ "@id": xiamenId }, { "@id": uaeId }],
   };
 }
 
@@ -197,20 +196,20 @@ export function xiamenLocalBusinessNode(): JsonLdNode {
   };
 }
 
-export function alAinLocalBusinessNode(): JsonLdNode {
+export function uaeLocalBusinessNode(): JsonLdNode {
   return {
     "@type": ["LocalBusiness", "Warehouse"],
-    "@id": alAinId,
-    name: "Sourcing Center: Middle East branch, Dubai",
+    "@id": uaeId,
+    name: "Sourcing Center: Middle East branch, UAE",
     legalName: company.legalNameFull,
     url: siteUrl,
     parentOrganization: { "@id": orgId },
     telephone: "+86 180 5926 2730",
     email: company.emails.sme,
-    address: postalAddress(alAinOffice, "Dubai", "AE"),
+    address: postalAddress(uaeOffice, undefined, "AE"),
     openingHoursSpecification: openingHours(),
     description:
-      "Middle East branch of Xiamen Ajmal Seven Color Trading Co Ltd in Dubai, United Arab Emirates. Trade license 1493012 (awaiting renewal). GCC 3PL and dropship hub.",
+      "Middle East branch of Xiamen Ajmal Seven Color Trading Co Ltd in the United Arab Emirates. Trade license 1493012 (awaiting renewal). GCC 3PL and dropship hub.",
   };
 }
 
@@ -222,7 +221,7 @@ export function siteWideGraph(): JsonLdNode {
       websiteNode(),
       organizationNode(),
       xiamenLocalBusinessNode(),
-      alAinLocalBusinessNode(),
+      uaeLocalBusinessNode(),
     ],
   };
 }

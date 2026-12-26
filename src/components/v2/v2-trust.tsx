@@ -17,8 +17,8 @@ export function V2Trust() {
             Sourcing.center {company.byline}
           </h2>
           <p className="mt-4 text-muted sm:text-lg">
-            {company.legalNameFull}. On the ground in China, with our China hub
-            in China and a Dubai warehouse.
+            {company.legalNameFull}. On the ground in China, with our own
+            warehouses in China and the UAE.
           </p>
         </div>
 
