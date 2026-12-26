@@ -4,6 +4,7 @@ import {mkdirSync} from "node:fs";
 import path from "node:path";
 import {randomUUID} from "node:crypto";
 import seed from "./clean-products.json";
+import {fixImportedOptions} from "./option-fixes";
 import {emptyManagedProduct,validateManagedProduct,publicProduct,type ManagedShopProduct} from "./managed-model";
 let db:DatabaseSync|undefined;
 function tx<T>(d:DatabaseSync,fn:()=>T):T{d.exec("BEGIN IMMEDIATE");try{const val=fn();d.exec("COMMIT");return val;}catch(e){d.exec("ROLLBACK");throw e;}}
@@ -27,6 +28,11 @@ function database(){
   const remove=d.prepare("DELETE FROM managed_products WHERE id=?");
   ["boston-baseball-31","dnserror-large-shirt","cars-tag-set-of-5"].forEach((id)=>remove.run(id));
   d.prepare("INSERT INTO managed_meta(key,value) VALUES('seed-v3-remove-ip-risk',?)").run("3");
+ }
+ if(!d.prepare("SELECT value FROM managed_meta WHERE key='fix-v1-imported-options'").get()){
+  const update=d.prepare("UPDATE managed_products SET data=? WHERE id=?");let fixed=0;
+  for(const r of d.prepare("SELECT id,data FROM managed_products").all()){const p=fixImportedOptions({...emptyManagedProduct,...JSON.parse(String(r.data))});if(p){update.run(JSON.stringify({...p,revision:p.revision+1,updatedAt:new Date().toISOString()}),String(r.id));fixed++;}}
+  d.prepare("INSERT INTO managed_meta(key,value) VALUES('fix-v1-imported-options',?)").run(String(fixed));
  }
  if(!d.prepare("SELECT value FROM managed_meta WHERE key='seed-v4-cardigan-tee'").get()){
   const insert4=d.prepare("INSERT OR IGNORE INTO managed_products(id,data) VALUES(?,?)");
