@@ -4,6 +4,7 @@
  * policy facts here; the seed is a desk meta note, not a news story.
  */
 
+import { decemberNewsPosts } from "@/lib/news-december-2026";
 import { company } from "@/lib/content";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import type { JsonLdNode } from "@/lib/structured-data";
@@ -114,6 +115,7 @@ export const newsIndexFaqs: NewsFaq[] = [
  * unavailable. Do not invent tariff or policy facts; cite a public source URL.
  */
 export const seedNewsPosts: NewsPost[] = [
+  ...decemberNewsPosts,
   {
     slug: "2026-09-18-maersk-suspends-tpx-transpacific-q4",
     date: "2026-09-18",
