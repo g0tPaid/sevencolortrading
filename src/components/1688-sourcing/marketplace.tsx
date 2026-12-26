@@ -90,6 +90,9 @@ function OfferCard({ offer, currency, result, inCart, onAdd, onView }: { offer: 
   </article>;
 }
 
+/** The quick buttons search in Chinese; customers should see the English label. */
+const englishName = (text: string) => categories.find(cat => cat.term === text)?.label ?? text;
+
 export function Marketplace1688({ connected, demo = false }: { connected: boolean; demo?: boolean }) {
   const router=useRouter();
   const [mode, setMode] = useState<Mode>("keyword");
@@ -136,6 +139,7 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
   const [quoteSeed, setQuoteSeed] = useState<{ description: string; version: number } | null>(null);
   const [notice, setNotice] = useState("");
   const requestRef = useRef<AbortController | null>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
   const quoteRef = useRef<HTMLDivElement>(null);
   const quoteVersion = useRef(0);
   useEffect(() => () => { requestRef.current?.abort(); detailRequest.current?.abort(); }, []);
@@ -152,6 +156,9 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
     const controller = new AbortController();
     requestRef.current = controller;
     setStatus(""); setMissed(""); setResult(null);
+    // Results sit well below the search box on phones, so bring them into view.
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => resultsRef.current?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }), 50);
     const text = nextQuery.trim();
     const actualMode = mode === "keyword" && parseOfferId(text) ? "offer" : mode;
     if (actualMode === "offer" && !parseOfferId(text)) { setStatus("Paste a complete detail.1688.com product link or numeric offer ID. Short links can be sent through the sourcing request instead."); setLoading(false); return; }
@@ -159,7 +166,7 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
     if (mode === "image" && (!image || !consent)) { setStatus("Choose a product image and confirm that you want to send it to 1688."); setLoading(false); return; }
     if (!connected) { setStatus("Direct 1688 catalog access is pending. Our sourcing team can still find this product and verify its current price for you."); setLoading(false); return; }
     setLoading(true);
-    const wanted = mode === "image" ? "a product from a photo" : text;
+    const wanted = mode === "image" ? "a product from a photo" : englishName(text);
     try {
       const url = new URLSearchParams({ mode: actualMode, q: text, page: String(page), sort: nextSort });
       const response = mode === "image" && image ? await fetch("/api/1688/catalog", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ image: await compressPhoto(image), consent }), signal: controller.signal }) : await fetch(`/api/1688/catalog?${url}`, { signal: controller.signal });
@@ -198,7 +205,7 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
   }
   function openQuote() {
     const items = [...cart.map(({ offer, quantity, variant }) => `${offer.title.slice(0, 150)}\n1688 ID ${offer.id} | ${offer.url}\nRequested quantity: ${quantity}\nSize / color / variant: ${variant || "To confirm"}`), ...linkCart.map(row => `${row.platform} product: ${row.url}\nQuantity: ${row.quantity}\nSize / color / variant: ${row.variant || "To confirm"}`)];
-    const context = items.length ? items.map((item, index) => `${index + 1}. ${item}`).join("\n\n") : `${mode === "offer" ? "1688 link or ID" : "Product to source"}: ${query.trim() || (image ? image.name : "Please describe the product")}`;
+    const context = items.length ? items.map((item, index) => `${index + 1}. ${item}`).join("\n\n") : `${mode === "offer" ? "1688 link or ID" : "Product to source"}: ${englishName(query.trim()) || (image ? image.name : "Please describe the product")}`;
     setQuoteSeed({ description: `China shopping agent purchase request\n${context}\n\nAdditional specifications / destination: `, version: ++quoteVersion.current });
     setTimeout(() => quoteRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }
@@ -250,7 +257,7 @@ export function Marketplace1688({ connected, demo = false }: { connected: boolea
           <label className="mt-4 block text-sm font-semibold">Size / color / variant{detail.variants?.length ? <select value={detailVariant} onChange={e=>setDetailVariant(e.target.value)} className="mt-2 w-full rounded-xl border border-line bg-paper p-3 text-sm"><option value="">Select variant</option>{detail.variants.map(sku=><option disabled={sku.stock===0} key={sku.id} value={sku.label+" (SKU "+sku.id+")"}>{sku.label}{sku.priceCny?" · ¥"+sku.priceCny:""}{sku.stock===0?" · Out of stock":""}</option>)}</select>:<input value={detailVariant} onChange={e=>setDetailVariant(e.target.value)} maxLength={250} placeholder="Enter preferred size or color" className="mt-2 w-full rounded-xl border border-line bg-paper p-3 text-sm"/>}</label>
           <label className="mt-4 block text-sm font-semibold">Quantity <span className="text-xs font-normal text-muted">· MOQ {detail.moq??"to confirm"}</span><input type="number" min={detail.moq??1} max={100000} value={detailQty} onChange={e=>setDetailQty(Math.max(detail.moq??1,Math.min(100000,Math.floor(Number(e.target.value))||1)))} className="mt-2 block w-28 rounded-xl border border-line bg-paper p-3"/></label><button type="button" disabled={detailLoading} onClick={()=>addOffer(detail,detailQty,detailVariant)} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 font-semibold text-white disabled:opacity-50"><ShoppingCart size={18}/> Add to quote cart</button></div></div>
           <div className="mt-5 grid gap-2 sm:grid-cols-2"><div className="rounded-xl bg-canvas p-4"><Truck className="text-accent" size={18}/><p className="mt-2 text-sm font-semibold">International shipping</p><p className="text-xs text-muted">Final cost and delivery estimate confirmed by our team.</p></div><div className="rounded-xl bg-canvas p-4"><ShieldCheck className="text-accent" size={18}/><p className="mt-2 text-sm font-semibold">QC &amp; inspection</p><p className="text-xs text-muted">Warehouse photos and inspection before international shipment.</p></div></div></div>}
-        <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="section-kicker">Discover offers</p><h2 className="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl">{result ? `${result.offers.length} products · ${resultQuery}` : "Sourcing catalog"}</h2></div><div className="flex flex-wrap gap-2"><label className="text-xs text-muted"><span className="sr-only">Currency</span><select aria-label="Currency" value={currency} onChange={e => setCurrency(e.target.value as Currency)} className="rounded-lg border border-line bg-paper px-3 py-2 text-ink"><option value="CNY">CNY ¥</option><option value="USD">USD $</option><option value="AED">AED د.إ</option></select></label>{connected && resultMode === "keyword" && <label className="text-xs text-muted"><span className="sr-only">Sort results</span><select aria-label="Sort results" value={sort} onChange={e => { const next = e.target.value as Sort; setSort(next); if (result) void search(resultQuery, 1, next); }} className="rounded-lg border border-line bg-paper px-3 py-2 text-ink"><option value="">Relevance</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="sales-desc">Sales</option></select></label>}</div></div>
+        <div ref={resultsRef} className="flex scroll-mt-28 flex-wrap items-end justify-between gap-3"><div><p className="section-kicker">Discover offers</p><h2 className="mt-2 font-display text-2xl font-semibold text-ink sm:text-3xl">{result ? `${result.offers.length} products · ${englishName(resultQuery)}` : "Sourcing catalog"}</h2></div><div className="flex flex-wrap gap-2"><label className="text-xs text-muted"><span className="sr-only">Currency</span><select aria-label="Currency" value={currency} onChange={e => setCurrency(e.target.value as Currency)} className="rounded-lg border border-line bg-paper px-3 py-2 text-ink"><option value="CNY">CNY ¥</option><option value="USD">USD $</option><option value="AED">AED د.إ</option></select></label>{connected && resultMode === "keyword" && <label className="text-xs text-muted"><span className="sr-only">Sort results</span><select aria-label="Sort results" value={sort} onChange={e => { const next = e.target.value as Sort; setSort(next); if (result) void search(resultQuery, 1, next); }} className="rounded-lg border border-line bg-paper px-3 py-2 text-ink"><option value="">Relevance</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="sales-desc">Sales</option></select></label>}</div></div>
         <div aria-live="polite" className="mt-4">
           {loading && <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <div key={i} className="h-64 animate-pulse rounded-2xl border border-line bg-paper" />)}</div>}
           {!loading && result && result.offers.length > 0 && <><div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">{result.offers.map(offer => <OfferCard key={offer.id} offer={offer} currency={currency} result={result} inCart={cart.some(row => row.offer.id === offer.id)} onAdd={() => addOffer(offer)} onView={() => void viewOffer(offer)} />)}</div><p className="mt-4 text-xs leading-relaxed text-muted">Supplier prices retrieved {new Date(result.fetchedAt).toLocaleString()}. {currency !== "CNY" ? (result.rates[currency] ? `Converted with an indicative ${currency} reference rate dated ${result.rates[currency]?.date}. ` : "Conversion unavailable; showing CNY. ") : ""} Price excludes shipping, sourcing fees, duties and inspection. We confirm SKU, quantity-tier pricing and availability before any purchase.</p>{resultMode === "keyword" && <div className="mt-5 flex items-center justify-center gap-3"><button type="button" disabled={result.page <= 1} onClick={() => void search(resultQuery, result.page - 1)} className="rounded-full border border-line bg-paper p-2 disabled:opacity-30" aria-label="Previous page"><ChevronLeft size={20} /></button><span className="text-sm text-muted">Page {result.page}</span><button type="button" disabled={!result.hasMore} onClick={() => void search(resultQuery, result.page + 1)} className="rounded-full border border-line bg-paper p-2 disabled:opacity-30" aria-label="Next page"><ChevronRight size={20} /></button></div>}</>}
