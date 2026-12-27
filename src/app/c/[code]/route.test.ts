@@ -161,3 +161,18 @@ test('shared photos, files and customer uploads work on the private link', async
   assert.equal((await post({ action: 'other', data: 'A'.repeat(20000) })).status, 413);
   assert.equal((await post({ action: 'cabinet-read' }, 'https://evil.example')).status, 403);
 });
+
+test('passes Samsung Wallet through and refuses any other address',async()=>{
+  const original=globalThis.fetch;
+  const post=(action:string)=>POST(new Request('https://sourcing.center/c/'+'a'.repeat(22),{method:'POST',headers:{origin:'https://sourcing.center','content-type':'application/json'},body:JSON.stringify({action})}),{params:Promise.resolve({code:'a'.repeat(22)})});
+  try{
+    globalThis.fetch=async()=>Response.json({enabled:true,samsung:true});
+    assert.deepEqual(await (await post('google-wallet-status')).json(),{enabled:true,samsung:true});
+    const url='https://a.swallet.link/atw/v3/abc123#Clip?cdata=a.b.c';
+    globalThis.fetch=async()=>Response.json({url});
+    assert.equal((await (await post('add-samsung-wallet')).json()).url,url);
+    assert.equal((await post('add-google-wallet')).status,503);
+    globalThis.fetch=async()=>Response.json({url:'https://evil.example/atw/v3/abc123#Clip?cdata=a.b.c'});
+    assert.equal((await post('add-samsung-wallet')).status,503);
+  }finally{globalThis.fetch=original;}
+});
