@@ -11,6 +11,7 @@ import {
 import { CtaBand, PageHero } from "@/components/shared/page-shell";
 import { ProofChips } from "@/components/trust/proof-chips";
 import { Container } from "@/components/ui/primitives";
+import { sourcingFee } from "@/lib/pricing";
 import { sourcing1688Faqs } from "@/lib/money-page-faqs";
 import { faqPageJsonLd } from "@/lib/seo";
 import { breadcrumbGraph } from "@/lib/structured-data";
@@ -65,7 +66,7 @@ const options = [
 
 const costs = [
   ["Product", "The seller's price in RMB, plus any packaging you add"],
-  ["Our service", "Quoted for your product and quantity before you order"],
+  ["Our service", `${sourcingFee.percent}% of the product value, no minimum fee`],
   ["Formal inspection (optional)", "USD 110 per inspector day"],
   ["Shipping", "Depends on packed size, weight, method and country"],
   ["Duty and tax", "Set by your country"],
@@ -135,7 +136,7 @@ export function Sourcing1688Page() {
           rows={costs}
         />
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-          We do not publish one percentage for every product. See{" "}
+          See <TextLink href="/pricing">our prices</TextLink> and{" "}
           <TextLink href="/knowledge/china-sourcing-agent-cost">
             how China sourcing agent fees work
           </TextLink>

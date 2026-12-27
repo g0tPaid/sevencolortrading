@@ -1,3 +1,5 @@
+import { separateCostsSentence, sourcingFeeSentence } from "@/lib/pricing";
+
 export const sourcing1688Faqs = [
   {
     q: "Can Sourcing Center buy from 1688 for me?",
@@ -21,7 +23,7 @@ export const sourcing1688Faqs = [
   },
   {
     q: "How much does a 1688 agent cost?",
-    a: "We quote our service for your product and quantity before you order. Ask for the full cost to your door, including product, service, QC, shipping, duty and tax.",
+    a: `${sourcingFeeSentence} ${separateCostsSentence}`,
   },
   {
     q: "Is 1688 cheaper than Alibaba?",
@@ -52,7 +54,7 @@ export const alibabaAgentFaqs = [
   },
   {
     q: "How much does an Alibaba sourcing agent cost?",
-    a: "We quote our service for your product and quantity before you order. Formal inspection is USD 110 per inspector day. Product, freight, duty and tax are separate.",
+    a: `${sourcingFeeSentence} Formal inspection is USD 110 per inspector day. ${separateCostsSentence}`,
   },
   {
     q: "Is Sourcing Center part of Alibaba?",
@@ -75,7 +77,7 @@ export const servicesFaqs = [
   },
   {
     q: "How much do sourcing services cost?",
-    a: "We quote our service for your product and quantity before you order. Formal inspection is USD 110 per inspector day. Product, freight, duty and tax are separate costs.",
+    a: `${sourcingFeeSentence} Formal inspection is USD 110 per inspector day. ${separateCostsSentence}`,
   },
   {
     q: "I already have a supplier. Can I use only one service?",

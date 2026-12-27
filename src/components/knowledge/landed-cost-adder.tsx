@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { sourcingFeeSentence } from "@/lib/pricing";
 
 function money(value: string): number {
   const n = Number(String(value).replace(/[^0-9.]/g, ""));
@@ -57,8 +58,8 @@ export function LandedCostAdder() {
         Working total: USD {total.toLocaleString(undefined, { maximumFractionDigits: 2 })}
       </p>
       <p className="mt-2 text-xs text-muted">
-        Confirm the real quote on the RFQ. We do not publish a sourcing commission percentage or a
-        general freight tariff on this site.
+        Confirm the real quote with us. {sourcingFeeSentence} Freight depends on size, weight and
+        country, so it is quoted for each order.
       </p>
     </div>
   );

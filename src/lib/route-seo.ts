@@ -27,6 +27,12 @@ export const pages = {
       "Private-label in China for Amazon FBA with sourcing.center: OEM, branding, packaging, inspection, carton marks, and freight to Amazon or our China/UAE 3PL.",
     path: "/amazon-fba",
   }),
+  pricing: routeMetadata({
+    title: "China Sourcing Agent Fees: 5% With 3 Months Storage",
+    description:
+      "Our China sourcing fee is 5% of product cost, with no minimum fee. It includes QC photos you approve before shipping and 3 months of free storage in China.",
+    path: "/pricing",
+  }),
   inspection: routeMetadata({
     title: "China Inspection Service: USD 110/Day, On-Site QC",
     description:
@@ -248,7 +254,7 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
   "china-sourcing-agent-cost": {
     title: "How Much Does a China Sourcing Agent Cost? Fees Explained",
     description:
-      "China sourcing agent cost explained: product, service fee, QC at USD 110 per inspector day at Sourcing Center, freight, duty and landed cost. Start with 1 piece.",
+      "China sourcing agent cost explained: product, service fee (ours is 5%, no minimum fee), inspection at USD 110 per day, freight, duty and landed cost.",
   },
   "how-to-find-a-chinese-factory": {
     title: "How to Find a Chinese Factory You Can Actually Buy From",

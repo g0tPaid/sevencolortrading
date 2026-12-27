@@ -69,7 +69,7 @@ export type ProductOpportunity = {
 export const collectionFaqs: OpportunityFaq[] = [
   {
     q: "What does it cost to source products from China?",
-    a: "There is no published catalog price for sourcing. The ranges on this page are indicative unit estimates from the China desk, not factory quotes. A real price depends on the specification, quantity, packaging, and which factory is willing to make it. The one published service rate is inspection: USD 110 per inspector day. Freight and 3PL are quoted from the brief.",
+    a: "Our sourcing fee is 5% of the product value, with no minimum fee. The product ranges on this page are indicative unit estimates from the China desk, not factory quotes. A real price depends on the specification, quantity, packaging, and which factory is willing to make it. Formal inspection is USD 110 per inspector day. Freight and 3PL are quoted from the brief.",
   },
   {
     q: "Can you customize these products?",

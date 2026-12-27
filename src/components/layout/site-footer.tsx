@@ -57,6 +57,7 @@ export function SiteFooter() {
               {[
                 ["About", "/about"],
                 ["How it works", "/how-it-works"],
+                ["Pricing", "/pricing"],
                 ["Case studies", "/case-studies"],
                 ["Knowledge", "/knowledge"],
                 ["Trending products", "/trending-products"],
