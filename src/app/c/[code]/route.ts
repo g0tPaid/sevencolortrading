@@ -184,7 +184,7 @@ export async function POST(request: Request, {params}: {params: Promise<{code:st
       });
       return Response.json({ok:response.ok},{status:response.ok?200:response.status===400?400:response.status===404?404:503,headers:readHeaders});
     }
-    if(action==='google-wallet-status'||action==='add-google-wallet'){
+    if(action==='google-wallet-status'||action==='add-google-wallet'||action==='add-samsung-wallet'){
       const checking=action==='google-wallet-status';
       const wallet=await fetch(portalOrigin+'/api/v1/partner-shipments/'+code,{
         method:'POST',
@@ -197,8 +197,9 @@ export async function POST(request: Request, {params}: {params: Promise<{code:st
       const walletHeaders={'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
       if(!wallet.ok)return Response.json({ok:false},{status:503,headers:walletHeaders});
       const data=await wallet.json();
-      if(checking)return Response.json({enabled:data.enabled===true},{headers:walletHeaders});
-      if(typeof data.url!=='string'||!/^https:\/\/pay\.google\.com\/gp\/v\/save\/[A-Za-z0-9_.-]+$/.test(data.url)){
+      if(checking)return Response.json({enabled:data.enabled===true,samsung:data.samsung===true},{headers:walletHeaders});
+      const walletUrl=action==='add-samsung-wallet'?/^https:\/\/a\.swallet\.link\/atw\/v3\/[A-Za-z0-9]+#Clip\?cdata=[A-Za-z0-9_.-]+$/:/^https:\/\/pay\.google\.com\/gp\/v\/save\/[A-Za-z0-9_.-]+$/;
+      if(typeof data.url!=='string'||!walletUrl.test(data.url)){
         return Response.json({ok:false},{status:503,headers:walletHeaders});
       }
       return Response.json({url:data.url},{headers:walletHeaders});
