@@ -133,3 +133,31 @@ test('forwards older customer update page navigation',async t=>{
   assert.equal(response.status,200);
   assert.equal(captured.at(-1)?.searchParams.get('updatesPage'),'2');
 });
+
+test('shared photos, files and customer uploads work on the private link', async t => {
+  const calls: { url: URL; options: RequestInit }[] = [];
+  t.mock.method(globalThis, 'fetch', async (input: URL | string, options: RequestInit) => {
+    const url = new URL(input); calls.push({ url, options });
+    if (options.method === 'POST') return Response.json({ ok: true });
+    if (url.searchParams.has('cabinetFile')) return new Response('pic', { headers: { 'content-type': url.searchParams.get('cabinetFile')!.startsWith('s') ? 'image/svg+xml' : 'image/jpeg', 'content-disposition': 'inline; filename="a.jpg"' } });
+    return new Response('<h1>Customer Files</h1>', { headers: { 'content-security-policy': "default-src 'none'; script-src 'nonce-x'" } });
+  });
+  const get = (query: string) => GET(new Request('https://sourcing.center/c/' + code + '?' + query), { params: Promise.resolve({ code }) });
+  const page = await get('cabinet=1');
+  assert.match(await page.text(), /Customer Files/);
+  assert.match(page.headers.get('content-security-policy')!, /nonce-x/);
+  const photo = await get('cabinetFile=' + 'a'.repeat(25) + '&preview=1');
+  assert.equal(photo.headers.get('content-type'), 'image/jpeg');
+  assert.match(photo.headers.get('content-disposition')!, /^inline/);
+  assert.equal(calls.at(-1)!.url.searchParams.get('preview'), '1');
+  assert.match((await get('cabinetFile=' + 's'.repeat(25) + '&preview=1')).headers.get('content-disposition')!, /^attachment/);
+  const before = calls.length;
+  assert.equal((await get('cabinetFile=../../x')).status, 404);
+  assert.equal(calls.length, before);
+  const post = (body: unknown, origin = 'https://sourcing.center') => POST(new Request('https://sourcing.center/c/' + code, { method: 'POST', headers: { origin, 'content-type': 'application/json' }, body: JSON.stringify(body) }), { params: Promise.resolve({ code }) });
+  assert.equal((await post({ action: 'cabinet-read' })).status, 200);
+  assert.equal((await post({ action: 'cabinet-upload', name: 'a.jpg', folder: '', data: 'A'.repeat(20000) })).status, 200);
+  assert.equal(JSON.parse(String(calls.at(-1)!.options.body)).data.length, 20000);
+  assert.equal((await post({ action: 'other', data: 'A'.repeat(20000) })).status, 413);
+  assert.equal((await post({ action: 'cabinet-read' }, 'https://evil.example')).status, 403);
+});
