@@ -1,3 +1,4 @@
+import { MetaPixel } from "@/components/analytics/meta-pixel";
 import { PageviewBeacon } from "@/components/analytics/pageview-beacon";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { WhatsAppFloat } from "@/components/layout/whatsapp-float";
@@ -20,6 +21,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
       <SiteFooter />
       <WhatsAppFloat />
       <PageviewBeacon />
+      <MetaPixel />
     </WhatsAppProvider>
   );
 }
