@@ -4,6 +4,7 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { WhatsAppPrefill } from "@/components/layout/whatsapp-prefill";
 import { FactTable, SectionTitle, TextLink } from "@/components/shared/buyer-sections";
 import { CtaBand, ServiceBadgeHero } from "@/components/shared/page-shell";
+import { QcApprovalSection } from "@/components/trust/qc-approval";
 import { ProofChips } from "@/components/trust/proof-chips";
 import { Container } from "@/components/ui/primitives";
 import { company } from "@/lib/content";
@@ -80,6 +81,11 @@ export default function InspectionPage() {
             ))}
           </div>
         </section>
+
+        <QcApprovalSection
+          className="mt-20"
+          action={{ href: "/pricing", label: "See our prices" }}
+        />
 
         <SectionTitle>Which inspection do you need?</SectionTitle>
         <FactTable

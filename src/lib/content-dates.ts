@@ -18,7 +18,7 @@ const knowledge: Record<string, ContentDates> = {
   "incoterms-for-gcc": { published: "2026-07-23", modified: "2026-12-26" },
   "private-label-packaging": { published: "2026-07-23", modified: "2026-09-15" },
   "how-to-source-from-1688": { published: "2026-09-15", modified: "2026-12-26" },
-  "china-sourcing-agent-cost": { published: "2026-09-15", modified: "2026-12-19" },
+  "china-sourcing-agent-cost": { published: "2026-09-15", modified: "2026-12-27" },
   "how-to-find-a-chinese-factory": { published: "2026-09-15", modified: "2026-12-26" },
   "factory-vs-trading-company": { published: "2026-09-15", modified: "2026-12-26" },
   "landed-cost-from-china": { published: "2026-09-15", modified: "2026-09-15" },

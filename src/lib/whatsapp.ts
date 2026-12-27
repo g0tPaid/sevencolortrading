@@ -8,6 +8,8 @@ export const DEFAULT_WHATSAPP_MESSAGE =
 export const whatsappPresets = {
   home: "Hi Seven Color, I came from sourcing.center and want help sourcing from China.",
   rfq: "Hi Seven Color, I want to send an RFQ / product brief via Sourcing Center.",
+  pricing:
+    "Hi Sourcing Center, I saw your 5% sourcing fee and I'd like a price. Product link: / Quantity: / Country:",
   reviews:
     "Hi Seven Color, I would like a live client reference before sourcing, then I can send an RFQ.",
   caseStudies:

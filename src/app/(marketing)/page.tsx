@@ -7,6 +7,7 @@ import { V2Cta } from "@/components/v2/v2-cta";
 import { V2Hero } from "@/components/v2/v2-hero";
 import { V2Trust } from "@/components/v2/v2-trust";
 import { CommonQuestions } from "@/components/seo/common-questions";
+import { QcApprovalBand } from "@/components/trust/qc-approval";
 import { RealProof } from "@/components/trust/real-proof";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/primitives";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <V2Hero />
       <HomeServices />
       <RealProof />
+      <QcApprovalBand />
       <HomeSteps />
       <V2Trust />
       <Container className="pb-4">

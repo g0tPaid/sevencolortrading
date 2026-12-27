@@ -1,3 +1,5 @@
+import { sourcingFeeSentence } from "@/lib/pricing";
+
 /** Site FAQ copy, visible on /faq and in FAQPage JSON-LD. Strings must stay in lockstep. */
 
 export type FaqItem = { q: string; a: string };
@@ -197,7 +199,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Do you publish a price list for sourcing, 3PL, or freight?",
-        a: "No general catalog of sourcing, 3PL, dropshipping, Amazon FBA prep, visit, or freight rates is published. Those are quoted from the RFQ against SKU, volume, and lane. The one published service rate is inspection: USD 110 per inspector day.",
+        a: `${sourcingFeeSentence} Inspection is USD 110 per inspector day. See https://sourcing.center/pricing. Order packing, dropshipping, Amazon FBA prep, factory visits and freight are quoted for each order.`,
       },
       {
         q: "Does no-MOQ sourcing mean samples are free?",

@@ -25,6 +25,7 @@ const pageLinks = [
 
 const moreLinks = [
   { href: "/services", label: "All services" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/oem-odm#new-idea", label: "New product idea" },
   { href: "/about", label: "About us" },

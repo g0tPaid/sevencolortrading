@@ -15,6 +15,7 @@ import { ProofChips } from "@/components/trust/proof-chips";
 import { Container } from "@/components/ui/primitives";
 import { categories, services } from "@/lib/content";
 import { servicesFaqs } from "@/lib/money-page-faqs";
+import { sourcingFeeSentence } from "@/lib/pricing";
 import { pages } from "@/lib/route-seo";
 import { faqPageJsonLd } from "@/lib/seo";
 import { breadcrumbGraph } from "@/lib/structured-data";
@@ -109,7 +110,7 @@ export default function ServicesPage() {
 
         <SectionTitle>What it costs</SectionTitle>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted">
-          We quote our service for your product and quantity before you order. A{" "}
+          {sourcingFeeSentence} See <TextLink href="/pricing">our prices</TextLink>. A{" "}
           <TextLink href="/inspection">formal inspection</TextLink> is USD 110 per inspector day.
           Product, freight, duty and tax are separate, so ask for the full cost to your door. Read{" "}
           <TextLink href="/knowledge/china-sourcing-agent-cost">how sourcing fees work</TextLink>.

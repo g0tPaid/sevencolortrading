@@ -1,3 +1,4 @@
+import { separateCostsSentence, sourcingFee, sourcingFeeSentence, storage } from "@/lib/pricing";
 import Link from "next/link";
 import { LandedCostAdder } from "@/components/knowledge/landed-cost-adder";
 import { ButtonLink } from "@/components/ui/primitives";
@@ -227,10 +228,10 @@ export function ChinaSourcingAgentCostArticle() {
     <>
       <P>
         A China sourcing agent usually charges a service fee on the order, a flat fee per order, or
-        builds margin into the unit price. Sourcing Center does not publish a general sourcing fee
-        percentage. Your quote is given per product and quantity before you commit. The one
-        published Sourcing Center rate is on-the-ground inspection at USD 110 per inspector day.
-        You can start with 1 piece to test quality, packing and delivery before a larger order.
+        builds margin into the unit price. {sourcingFeeSentence} It includes QC photos you approve
+        before shipping and {storage.freeMonths} months of storage in our China warehouse. A formal
+        inspection is USD 110 per inspector day. You can start with 1 piece when the supplier
+        allows it. See <ArticleLink href="/pricing">our prices</ArticleLink>.
       </P>
       <H2>The 5 parts of total cost</H2>
       <GeoTable caption="Total landed cost parts" head={["Cost part", "What it covers", "How to control it"]} rows={[
@@ -247,19 +248,19 @@ export function ChinaSourcingAgentCostArticle() {
         cost before you commit.
       </P>
       <GeoFaq items={[
-        ["Does Sourcing Center publish a sourcing percentage?", "No general percentage is published. Send product, quantity and destination for a quote."],
+        ["How much does Sourcing Center charge?", `${sourcingFeeSentence} ${separateCostsSentence}`],
         ["How much is inspection?", "USD 110 per inspector day in China."],
         ["Can I start small?", "Yes. Start with 1 piece, check QC photos and video from our China warehouse, then scale."],
         ["What should I ask any agent?", "Total landed cost, what QC is included, who receives goods in China, and what happens if defects are found."],
       ]} />
       <P>
-        The only published service rate on sourcing.center is on-the-ground inspection: USD 110 per
-        inspector day. Sourcing, 1688 buying, 3PL, dropshipping, Amazon FBA prep, Visit China, and
-        freight are quoted from the RFQ against SKU, volume, and lane. This page does not invent a
-        commission percentage.
+        Two service prices are published on sourcing.center: the sourcing fee above, which also
+        covers 1688 and Alibaba buying, and formal inspection at USD 110 per inspector day. Order
+        packing, Amazon FBA prep, factory visits and freight are quoted for each order.
       </P>
       <H2>What you can budget from the site</H2>
       <ul className="mt-6 space-y-3 text-sm">
+        <Bullet>Sourcing fee: {sourcingFee.percent}% of product value, no minimum fee.</Bullet>
         <Bullet>Inspection: USD 110 per inspector day. Confirm day-count with SKU, location, and spec.</Bullet>
         <Bullet>Samples: no required MOQ, start from 1 unit, not free.</Bullet>
         <Bullet>Everything else: ask. A relationship manager replies within 24 hours.</Bullet>
@@ -397,7 +398,7 @@ export function HowToChooseChinaSourcingAgentArticle() {
         <Bullet>Own warehouses vs a brokered 3PL introduction. We operate China and the UAE.</Bullet>
         <Bullet>On-the-ground inspection vs a remote-only JPEG product. Published rate: USD 110 / day.</Bullet>
         <Bullet>Hosted factory visit vs a tourist tour. Ours is based out of Xiamen.</Bullet>
-        <Bullet>Published prices vs invented commission. We publish inspection only; the rest is quoted.</Bullet>
+        <Bullet>Published prices vs invented commission. We publish our sourcing fee and our inspection rate; the rest is quoted.</Bullet>
         <Bullet>Reviews with stars in schema vs a live reference. We do not attach AggregateRating.</Bullet>
       </ul>
       <P>

@@ -368,7 +368,7 @@ export const knowledgeArticles = [
     category: "Procurement",
     readTime: "5 min",
     excerpt:
-      "Sourcing agent cost explained: product, service fee quoted per RFQ, QC at USD 110 per inspector day, freight, duty and landed cost. Start with 1 piece.",
+      "Sourcing agent cost explained: product, our 5% service fee, inspection at USD 110 per inspector day, freight, duty and landed cost. Start with 1 piece.",
   },
   {
     slug: "how-to-find-a-chinese-factory",
