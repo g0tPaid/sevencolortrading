@@ -2,12 +2,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { canTrackAddress, pixelMode } from "./meta-pixel";
 
-test("asks European and unknown visitors first, and loads for others", () => {
+test("stays off for European and unknown visitors, and loads for others", () => {
   assert.equal(pixelMode({ timeZone: "America/New_York" }), "on");
   assert.equal(pixelMode({ timeZone: "Asia/Dubai", country: "AE" }), "on");
-  assert.equal(pixelMode({ timeZone: "Europe/London" }), "ask");
-  assert.equal(pixelMode({ timeZone: "America/New_York", country: "DE" }), "ask");
-  assert.equal(pixelMode({}), "ask");
+  assert.equal(pixelMode({ timeZone: "Europe/London" }), "off");
+  assert.equal(pixelMode({ timeZone: "America/New_York", country: "DE" }), "off");
+  assert.equal(pixelMode({}), "off");
 });
 test("a visitor's own choice wins, and a browser privacy signal means no", () => {
   assert.equal(pixelMode({ choice: "yes", country: "DE" }), "on");

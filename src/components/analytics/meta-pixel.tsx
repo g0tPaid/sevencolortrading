@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { isWhatsAppClickHref } from "@/lib/ga";
@@ -59,38 +58,13 @@ function PixelEvents() {
   return null;
 }
 
-/** Meta pixel for public marketing pages. European visitors are asked first. */
+/** Meta pixel for public marketing pages. Off in Europe unless the visitor turns it on. */
 export function MetaPixel() {
-  const mode = usePixelMode();
-  if (mode === "on") {
-    return (
-      <Suspense fallback={null}>
-        <PixelEvents />
-      </Suspense>
-    );
-  }
-  if (mode !== "ask") return null;
+  if (usePixelMode() !== "on") return null;
   return (
-    <section aria-label="Facebook ad cookies" className="sc-cookie">
-      <p className="text-sm leading-relaxed text-ink">
-        Can we use Facebook cookies to measure our ads and show you ones that fit?{" "}
-        <Link href="/shop/policies/privacy" className="underline underline-offset-2">
-          Privacy
-        </Link>
-      </p>
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        {(["no", "yes"] as const).map((choice) => (
-          <button
-            key={choice}
-            type="button"
-            onClick={() => savePixelChoice(choice)}
-            className="min-h-11 rounded-full border border-line bg-canvas px-4 text-sm font-semibold text-ink hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            {choice === "no" ? "No thanks" : "Yes, allow"}
-          </button>
-        ))}
-      </div>
-    </section>
+    <Suspense fallback={null}>
+      <PixelEvents />
+    </Suspense>
   );
 }
 

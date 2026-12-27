@@ -4,13 +4,13 @@ export const META_PIXEL_ID = "857731287004883";
 export const PIXEL_CHOICE_KEY = "sc_fb_choice";
 export const PIXEL_CHOICE_EVENT = "sc-fb-choice";
 export type PixelChoice = "yes" | "no";
-export type PixelMode = "on" | "off" | "ask";
+export type PixelMode = "on" | "off";
 
-/** EU, EEA, UK and Switzerland. */
-const ASK_FIRST = new Set(
+/** EU, EEA, UK and Switzerland need consent first, so the pixel stays off unless turned on. */
+const OFF_BY_DEFAULT = new Set(
   "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH".split(" "),
 );
-const ASK_FIRST_ZONES =
+const OFF_BY_DEFAULT_ZONES =
   /^(?:Europe\/|Atlantic\/(?:Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(?:Nicosia|Famagusta)|Africa\/Ceuta|Arctic\/)/;
 
 export function pixelMode(opts: {
@@ -21,9 +21,9 @@ export function pixelMode(opts: {
 }): PixelMode {
   if (opts.choice === "yes") return "on";
   if (opts.choice === "no" || opts.privacySignal) return "off";
-  if (opts.country && ASK_FIRST.has(opts.country)) return "ask";
-  // Ask when the browser's time zone is European or unknown.
-  if (!opts.timeZone || ASK_FIRST_ZONES.test(opts.timeZone)) return "ask";
+  if (opts.country && OFF_BY_DEFAULT.has(opts.country)) return "off";
+  // Also off when the browser's time zone is European or unknown.
+  if (!opts.timeZone || OFF_BY_DEFAULT_ZONES.test(opts.timeZone)) return "off";
   return "on";
 }
 
