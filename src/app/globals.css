@@ -532,6 +532,25 @@ body[data-nav-open="true"] .sc-wa-float {
   display: none;
 }
 
+.sc-cookie {
+  position: fixed;
+  left: max(24px, env(safe-area-inset-left));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 41;
+  width: min(360px, calc(100vw - 28px));
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--paper-elevated);
+  box-shadow: 0 10px 30px rgba(0,0,0,.14);
+}
+@media (max-width: 749px) {
+  .sc-cookie { left: 14px; right: 14px; width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); }
+  body:has(.sc-mobile-nav) .sc-cookie,
+  body:has(nav[aria-label="Shop navigation"]) .sc-cookie { bottom: calc(144px + env(safe-area-inset-bottom)); }
+}
+body[data-nav-open="true"] .sc-cookie { display: none; }
+
 .footer-glass {
   background:
     radial-gradient(ellipse 60% 40% at 50% 0%, rgba(214, 0, 0, 0.16), transparent 55%),

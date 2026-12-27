@@ -168,6 +168,11 @@ export function SiteFooter() {
               © 2025-2027 {company.legalName} 420 · Seven Color Trading DBA
               sourcing.center. All rights reserved.
             </p>
+            <p>
+              <Link href="/shop/policies/privacy" className="underline underline-offset-2 hover:text-paper">
+                Privacy and cookies
+              </Link>
+            </p>
             <p>{company.emails.corporate}</p>
           </div>
         </div>
