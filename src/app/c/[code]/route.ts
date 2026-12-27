@@ -167,12 +167,27 @@ export async function POST(request: Request, {params}: {params: Promise<{code:st
     // Customer uploads are up to 5 MB each, sent as base64.
     if(Number(request.headers.get('content-length')||0)>8_500_000)return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
     const raw=await request.text();
-    if(raw.length>6000&&raw.length<=8_500_000){
-      const {action,name,folder,data}=JSON.parse(raw);
-      if(action==='cabinet-upload')return cabinetPost(code,origin,{action,name,folder,data});
+    if (Buffer.byteLength(raw, 'utf8') > 8_500_000) return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
+    const parsed = JSON.parse(raw);
+    const {action,number,revision,decision,reason,through,name,folder,data:fileData}=parsed;
+    if (action === 'rfq-list' || action === 'rfq-submit') {
+      const rfqHeaders = {'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
+      // The authenticated SoloFlow portal validates and stores the RFQ; only forward its supported fields.
+      const body = action === 'rfq-list' ? {action} : {
+        action, description:parsed.description, links:parsed.links, quantity:parsed.quantity,
+        photos:parsed.photos, clientRequestId:parsed.clientRequestId,
+      };
+      const response = await fetch(portalOrigin+'/api/v1/partner-shipments/'+code,{
+        method:'POST',headers:{'Content-Type':'application/json',Origin:origin},
+        body:JSON.stringify(body),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(50_000),
+      });
+      if (response.ok) return Response.json(await response.json(),{headers:rfqHeaders});
+      const status = [400,404,413].includes(response.status) ? response.status : 503;
+      const data = status === 400 ? await response.json().catch(()=>({})) : {};
+      return Response.json({message:typeof data?.message==='string'?data.message:status===413?'Your quote request is too large. Try fewer product photos.':'Could not complete quote request. Please try again.'},{status,headers:rfqHeaders});
     }
-    if(raw.length>6000)return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
-    const {action,number,revision,decision,reason,through,name,folder,data:fileData}=JSON.parse(raw);
+    // Larger payloads are only supported for quote requests and cabinet uploads.
+    if(raw.length>6000&&action!=='cabinet-upload')return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
     if(action==='cabinet-read')return cabinetPost(code,origin,{action});
     if(action==='cabinet-upload')return cabinetPost(code,origin,{action,name,folder,data:fileData});
     if (action === 'customer-updates-mark-read') {

@@ -176,3 +176,52 @@ test('passes Samsung Wallet through and refuses any other address',async()=>{
     assert.equal((await post('add-samsung-wallet')).status,503);
   }finally{globalThis.fetch=original;}
 });
+
+
+test('forwards RFQ history and photo submissions to SoloFlow and preserves its JSON response', async t => {
+  const calls: {url:string;body:unknown;origin:unknown}[] = [];
+  const requests = [{id:'request-1',description:'Sourcing sample',status:'RECEIVED'}];
+  t.mock.method(globalThis,'fetch',async (input:string,options:RequestInit)=>{
+    const body=JSON.parse(String(options.body));
+    calls.push({url:input,body,origin:(options.headers as Record<string,string>).Origin});
+    return Response.json(body.action==='rfq-list'?{requests}:{id:'request-1'});
+  });
+  const post=(body:unknown,origin='https://sourcing.center')=>POST(new Request('https://sourcing.center/c/'+code,{
+    method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body),
+  }),{params:Promise.resolve({code})});
+  const list=await post({action:'rfq-list'});
+  assert.equal(list.status,200);
+  assert.deepEqual(await list.json(),{requests});
+  assert.equal(list.headers.get('cache-control'),'private, no-store');
+  const submission={action:'rfq-submit',description:'Sourcing sample',links:['https://example.com/product'],quantity:1,
+    photos:['data:image/jpeg;base64,'+'A'.repeat(50000)],clientRequestId:'12345678-1234-4123-8123-123456789abc'};
+  const submitted=await post({...submission,token:'another-token'});
+  assert.equal(submitted.status,200);
+  assert.deepEqual(await submitted.json(),{id:'request-1'});
+  assert.deepEqual(calls.map(c=>c.body),[{action:'rfq-list'},submission]);
+  for(const call of calls){
+    assert.equal(call.url,'https://soloflow.practicalthings.store/api/v1/partner-shipments/'+code);
+    assert.equal(call.origin,'https://sourcing.center');
+  }
+  assert.equal((await post({action:'rfq-list'},'https://evil.example')).status,403);
+  assert.equal((await post({action:'other',data:'A'.repeat(20000)})).status,413);
+  assert.equal((await post({...submission,photos:['A'.repeat(8_500_001)]})).status,413);
+  assert.equal(calls.length,2);
+});
+
+test('RFQ validation errors reach the customer without being routed to QC', async t => {
+  let status=400;
+  t.mock.method(globalThis,'fetch',async()=>Response.json({message:'Invalid product link.'},{status}));
+  const post=()=>POST(new Request('https://sourcing.center/c/'+code,{
+    method:'POST',headers:{origin:'https://sourcing.center','content-type':'application/json'},body:JSON.stringify({action:'rfq-submit'}),
+  }),{params:Promise.resolve({code})});
+  const invalid=await post();
+  assert.equal(invalid.status,400);
+  assert.deepEqual(await invalid.json(),{message:'Invalid product link.'});
+  status=404;
+  assert.equal((await post()).status,404);
+  status=413;
+  assert.equal((await post()).status,413);
+  status=500;
+  assert.equal((await post()).status,503);
+});
