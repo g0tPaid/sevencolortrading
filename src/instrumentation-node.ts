@@ -20,6 +20,8 @@ export async function registerNodeInstrumentation() {
       runtime.shopifyRetentionTimer.unref();
     }
   }
+  const { startIndexNow } = await import("@/lib/indexnow");
+  startIndexNow();
   if (process.env.TRACKING_SCHEDULER === "0") return;
   const { startTrackingScheduler } = await import("@/lib/tracking/worker");
   startTrackingScheduler();
