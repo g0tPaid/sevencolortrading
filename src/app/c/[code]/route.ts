@@ -86,6 +86,30 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
       return new Response(file.body, { headers: { ...fileHeaders, 'Content-Type': mime, 'Content-Disposition': (inline ? 'inline' : 'attachment') + '; filename="' + filename + '"' } });
     } catch { return new Response(null, { status: 503, headers: fileHeaders }); }
   }
+  // Shared files and photos: the private code is still checked by SoloFlow for every file.
+  const cabinetFile = query.get('cabinetFile');
+  if (cabinetFile !== null) {
+    const fileHeaders = { ...privacyHeaders, 'Content-Security-Policy': "default-src 'none'; sandbox; frame-ancestors 'none'" };
+    if (!/^[a-z0-9]{20,40}$/i.test(cabinetFile)) return new Response(null, { status: 404, headers: fileHeaders });
+    url.searchParams.set('cabinetFile', cabinetFile);
+    if (query.get('preview') === '1') url.searchParams.set('preview', '1');
+    try {
+      const file = await fetch(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(30000) });
+      if (!file.ok) return new Response(null, { status: file.status === 404 ? 404 : 503, headers: fileHeaders });
+      const mime = file.headers.get('content-type')?.split(';')[0] || 'application/octet-stream';
+      const disposition = file.headers.get('content-disposition') || 'attachment';
+      const inline = disposition.startsWith('inline;') && ['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(mime);
+      return new Response(file.body, { headers: { ...fileHeaders, 'Content-Type': mime, 'Content-Disposition': inline ? disposition : disposition.replace(/^inline/, 'attachment') } });
+    } catch { return new Response(null, { status: 503, headers: fileHeaders }); }
+  }
+  if (query.get('cabinet') === '1') {
+    url.searchParams.set('cabinet', '1');
+    try {
+      const page = await fetch(url, { cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(20000) });
+      if (!page.ok) return genericPage(page.status === 404 ? 404 : 503, page.status === 404 ? 'This private link is unavailable.' : 'Your files are temporarily unavailable. Please try again.');
+      return new Response(page.body, { headers: { ...privacyHeaders, 'Content-Security-Policy': page.headers.get('content-security-policy') || "default-src 'none'; frame-ancestors 'none'" } });
+    } catch { return genericPage(503, 'Your files are temporarily unavailable. Please try again.'); }
+  }
   const updatesPage = query.get('updatesPage');
   if (updatesPage && /^[1-9][0-9]{0,5}$/.test(updatesPage)) url.searchParams.set('updatesPage', updatesPage);
   const packagePhoto = query.get('packagePhoto');
@@ -130,14 +154,27 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
   }
 }
 
+async function cabinetPost(code:string,origin:string,body:Record<string,unknown>){
+  const response=await fetch(portalOrigin+'/api/v1/partner-shipments/'+code,{method:'POST',headers:{'Content-Type':'application/json',Origin:origin},body:JSON.stringify(body),cache:'no-store',redirect:'error',signal:AbortSignal.timeout(45000)});
+  return Response.json({ok:response.ok},{status:response.ok?200:[400,404,413].includes(response.status)?response.status:503,headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'}});
+}
+
 export async function POST(request: Request, {params}: {params: Promise<{code:string}>}) {
   const {code}=await params;
   const origin=request.headers.get('origin');
   if(!/^[A-Za-z0-9_-]{22}$/.test(code)||!origin||!['https://sourcing.center','https://www.sourcing.center'].includes(origin)||request.headers.get('content-type')?.split(';')[0]!=='application/json') return Response.json({ok:false},{status:403,headers:{'Cache-Control':'private,no-store'}});
   try {
+    // Customer uploads are up to 5 MB each, sent as base64.
+    if(Number(request.headers.get('content-length')||0)>8_500_000)return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
     const raw=await request.text();
+    if(raw.length>6000&&raw.length<=8_500_000){
+      const {action,name,folder,data}=JSON.parse(raw);
+      if(action==='cabinet-upload')return cabinetPost(code,origin,{action,name,folder,data});
+    }
     if(raw.length>6000)return Response.json({ok:false},{status:413,headers:{'Cache-Control':'private,no-store'}});
-    const {action,number,revision,decision,reason,through}=JSON.parse(raw);
+    const {action,number,revision,decision,reason,through,name,folder,data:fileData}=JSON.parse(raw);
+    if(action==='cabinet-read')return cabinetPost(code,origin,{action});
+    if(action==='cabinet-upload')return cabinetPost(code,origin,{action,name,folder,data:fileData});
     if (action === 'customer-updates-mark-read') {
       const readHeaders = {'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer'};
       if (typeof through !== 'string' || through.length > 30 || !Number.isFinite(Date.parse(through))) return Response.json({ok:false},{status:400,headers:readHeaders});
