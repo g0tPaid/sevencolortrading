@@ -70,6 +70,8 @@ export function SiteFooter() {
                 ["1688 sourcing", "/1688-sourcing"],
                 ["Alibaba sourcing agent", "/alibaba-sourcing-agent"],
                 ["UAE / GCC", "/sourcing-for/uae"],
+                ["Perfume packaging", "/perfume"],
+                ["عطور · الإمارات", "/ar/perfume"],
                 ["Contact", "/contact"],
                 ["Track shipment", "/track"],
                 ["Visit China", "/visit"],
