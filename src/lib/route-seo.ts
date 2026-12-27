@@ -1,5 +1,27 @@
 import { GROWTH_PATH, growthSeo } from "@/lib/factory-growth";
-import { routeMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+import { perfumeCopy, perfumePaths, type PerfumeLang } from "@/lib/perfume-page";
+import { absoluteUrl, routeMetadata } from "@/lib/seo";
+
+/** The Arabic and English perfume pages point at each other, so Google shows the right language. */
+export function perfumeMetadata(lang: PerfumeLang): Metadata {
+  const t = perfumeCopy[lang];
+  const base = routeMetadata({ title: t.metaTitle, description: t.metaDescription, path: perfumePaths[lang] });
+  const image = { url: "/perfume/bottle-hero.webp", width: 1280, height: 1200, alt: t.title };
+  return {
+    ...base,
+    alternates: {
+      ...base.alternates,
+      languages: {
+        ar: absoluteUrl(perfumePaths.ar),
+        en: absoluteUrl(perfumePaths.en),
+        "x-default": absoluteUrl(perfumePaths.en),
+      },
+    },
+    openGraph: { ...base.openGraph, images: [image], locale: lang === "ar" ? "ar_AE" : "en_US" },
+    twitter: { ...base.twitter, card: "summary_large_image", images: [image.url] },
+  };
+}
 
 /** Buyer-intent titles (50–60 chars) and descriptions (140–160 chars). ASCII sourcing.center only. */
 export const pages = {

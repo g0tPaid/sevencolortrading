@@ -45,6 +45,8 @@ const routes: Array<{ path: string; priority: number; changeFrequency: MetadataR
   { path: "/alibaba-sourcing-agent", priority: 0.9, changeFrequency: "weekly" },
   { path: "/1688", priority: 0.9, changeFrequency: "weekly" },
   { path: "/sourcing-for/uae", priority: 0.82, changeFrequency: "monthly" },
+  { path: "/ar/perfume", priority: 0.85, changeFrequency: "monthly" },
+  { path: "/perfume", priority: 0.8, changeFrequency: "monthly" },
   { path: "/industries/ecommerce-dtc", priority: 0.7, changeFrequency: "monthly" },
   { path: "/factories/register", priority: 0.65, changeFrequency: "monthly" },
   { path: "/factory-growth", priority: 0.7, changeFrequency: "monthly" },
