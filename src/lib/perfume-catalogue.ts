@@ -69,7 +69,7 @@ export const perfumeItems: readonly PerfumeItem[] = [
   { code: "P29", group: "perfume", image: "/perfume/bottle-travel.webp", ar: "زجاجات للحقيبة", en: "Handbag spray bottles" },
   { code: "P30", group: "perfume", image: "/perfume/bottle-dropper.webp", ar: "زجاجات زيوت وقطّارات", en: "Oil and dropper bottles" },
   { code: "P31", group: "perfume", image: "/perfume/bottle-pump.webp", ar: "زجاجة بمضخة", en: "Pump bottle" },
-  // P32 to P48, D01 to D07 and D09 to D13 are free Unsplash photos (unsplash.com/license): commercial use allowed.
+  // P32 to P48, P53 to P59, D01 to D07, D09 to D14 and B03 to B06 are free Unsplash photos (unsplash.com/license), except P58 (CC0): commercial use allowed.
   { code: "P32", group: "perfume", image: "/perfume/stock-oud-oil.webp", ar: "زجاجات صغيرة لدهن العود", en: "Small oud oil bottles" },
   { code: "P33", group: "perfume", image: "/perfume/stock-amber.webp", ar: "زجاجات قطّارة بنية", en: "Amber dropper bottles" },
   { code: "P34", group: "perfume", image: cat("P34"), ar: "زجاجة مربعة بغطاء أسود", en: "Square bottle, black cap" },
@@ -87,6 +87,17 @@ export const perfumeItems: readonly PerfumeItem[] = [
   { code: "P46", group: "perfume", image: cat("P46"), ar: "زجاجة قطّارة وزجاجة رول، بني", en: "Amber dropper and roll-on bottles" },
   { code: "P47", group: "perfume", image: cat("P47"), ar: "زجاجة قطّارة بنية طويلة", en: "Tall amber dropper bottle" },
   { code: "P48", group: "perfume", image: cat("P48"), ar: "زجاجة قطّارة سوداء مطفية", en: "Matte black dropper bottle" },
+  { code: "P49", group: "perfume", image: cat("P49"), ar: "زجاجة باللؤلؤ بغطاء ومضخة وردية", en: "Pearl-trim bottle, pink cap and bulb" },
+  { code: "P50", group: "perfume", image: cat("P50"), ar: "زجاجة رول بشكل تاج، ذهبي وردي", en: "Crown roll-on bottle, rose gold" },
+  { code: "P51", group: "perfume", image: cat("P51"), ar: "زجاجة طويلة مضلعة، داخل ذهبي أو فضي", en: "Tall cut-glass bottle, gold or silver inside cap", ml: 30 },
+  { code: "P52", group: "perfume", image: cat("P52"), ar: "زجاجات بمضخة سوداء، ثلاثة أشكال", en: "Black bulb bottles, three shapes" },
+  { code: "P53", group: "perfume", image: cat("P53"), ar: "زجاجة أسطوانية بغطاء كروي", en: "Round bottle, ball cap" },
+  { code: "P54", group: "perfume", image: cat("P54"), ar: "زجاجة شفافة بملصق أبيض", en: "Clear bottle, white label" },
+  { code: "P55", group: "perfume", image: cat("P55"), ar: "زجاجة بمضخة بيج وملصق مزخرف", en: "Beige pump bottle, patterned label" },
+  { code: "P56", group: "perfume", image: cat("P56"), ar: "زجاجة زيت بنية بغطاء أسود", en: "Amber oil bottle, black screw cap" },
+  { code: "P57", group: "perfume", image: cat("P57"), ar: "زجاجات زيت بنية، شكلان", en: "Amber oil bottles, two shapes" },
+  { code: "P58", group: "perfume", image: cat("P58"), ar: "زجاجة قطّارة بملصق ورقي", en: "Dropper bottle, kraft label" },
+  { code: "P59", group: "perfume", image: cat("P59"), ar: "زجاجات قطّارة سوداء بطوق ذهبي وردي", en: "Black dropper bottles, rose gold collar" },
   { code: "D08", group: "dukhoon", image: "/perfume/jars.webp", ar: "علب بأغطية ذهبية منقوشة", en: "Jars with patterned gold lids" },
   { code: "D01", group: "dukhoon", image: cat("D01"), ar: "برطمان زجاج بغطاء ذهبي", en: "Glass jar with gold lid" },
   { code: "D02", group: "dukhoon", image: cat("D02"), ar: "برطمان زجاج بغطاء فضي", en: "Glass jar with silver lid" },
@@ -97,10 +108,15 @@ export const perfumeItems: readonly PerfumeItem[] = [
   { code: "D11", group: "dukhoon", image: cat("D11"), ar: "برطمان زجاج بغطاء زجاجي", en: "Glass pot with glass lid" },
   { code: "D12", group: "dukhoon", image: cat("D12"), ar: "برطمان شفاف بغطاء ذهبي", en: "Clear jar, gold screw lid" },
   { code: "D13", group: "dukhoon", image: cat("D13"), ar: "برطمان أسود بغطاء ذهبي", en: "Black jar, gold lid" },
+  { code: "D14", group: "dukhoon", image: cat("D14"), ar: "علبة شفافة واسعة بغطاء أبيض", en: "Wide clear jar, white lid" },
   { code: "D07", group: "dukhoon", image: "/perfume/stock-burner.webp", ar: "مبخرة للدخون", en: "Bukhoor burner", noSize: true },
   { code: "D05", group: "dukhoon", image: cat("D05"), ar: "مبخرة معدنية بغطاء", en: "Metal incense burner with lid", noSize: true },
   { code: "B01", group: "both", image: "/proof/logo-gift-boxes.webp", ar: "علب هدايا بشعارك", en: "Gift boxes with your logo", noSize: true },
   { code: "B02", group: "both", image: "/perfume/logo-stickers.webp", ar: "ملصقات بشعارك", en: "Stickers with your logo", noSize: true },
+  { code: "B03", group: "both", image: cat("B03"), ar: "علبة كرتون سادة", en: "Plain kraft box", noSize: true },
+  { code: "B04", group: "both", image: cat("B04"), ar: "علب صغيرة بغطاء، عدة ألوان", en: "Small flip-top boxes, several colours", noSize: true },
+  { code: "B05", group: "both", image: cat("B05"), ar: "علب هدايا بشريط، رخامي أو أسود", en: "Ribbon gift boxes, marble or black", noSize: true },
+  { code: "B06", group: "both", image: cat("B06"), ar: "علبة هدايا برتقالية بشريط أحمر", en: "Orange gift box, red ribbon", noSize: true },
 ];
 
 export type PerfumeGroup = "perfume" | "dukhoon";
