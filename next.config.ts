@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
     return [
       { source: "/private-label-china", destination: "https://sourcing.center/private-label", statusCode: 301 },
       { source: "/knowledge/how-to-source-from-china-no-moq", destination: "https://sourcing.center/knowledge/how-to-source-from-china", statusCode: 301 },
+      // Retired addresses Google still remembers.
+      { source: "/no-moq-sourcing", destination: "https://sourcing.center/knowledge/how-to-source-from-china", statusCode: 301 },
+      { source: "/china-product-sourcing", destination: "https://sourcing.center/services", statusCode: 301 },
+      { source: "/factory-visits-china", destination: "https://sourcing.center/visit", statusCode: 301 },
+      { source: "/sourcing-trip-china", destination: "https://sourcing.center/visit", statusCode: 301 },
+      { source: "/knowledge/china-sourcing-trip-guide", destination: "https://sourcing.center/knowledge/factory-visit-xiamen-hosted-sourcing-trip", statusCode: 301 },
+      { source: "/knowledge/nda-before-factories", destination: "https://sourcing.center/oem-odm", statusCode: 301 },
+      { source: "/factory-partner", destination: "https://sourcing.center/factories/register", statusCode: 301 },
+      { source: "/news/2026-10-01-ctee-scfi-second-weekly-drop-us-firm-europe-", destination: "https://sourcing.center/news/2026-10-01-ctee-scfi-second-weekly-drop-us-firm-europe-soft", statusCode: 301 },
       // Host consolidation: www → apex (covers public files middleware matcher skips).
       {
         source: "/",
