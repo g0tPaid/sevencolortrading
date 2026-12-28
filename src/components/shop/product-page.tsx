@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Shop photos are merchant-managed remote images. */
 import Link from "next/link";
 import type { PublicShopProduct } from "@/lib/shop/managed-model";
+import { productQuestions } from "@/lib/shop/product-details";
 import { productJsonLd, productText, relatedProducts, searchable } from "@/lib/shop/product-seo";
 import { categoryLabel, productPath, shopMoney } from "@/lib/shop/storefront";
 import { ProductBuy } from "./product-buy";
@@ -43,6 +44,18 @@ export function ProductPage({ product: p, all }: { product: PublicShopProduct; a
           <p className="mt-4 text-sm leading-relaxed text-muted">We send QC photos and video before shipping. Defective or damaged items are replaced or refunded. Customs duties may apply in your country. See <Link href="/shop/policies/shipping" className="underline">shipping</Link>, <Link href="/shop/policies/returns" className="underline">returns</Link> and <Link href="/shop/policies/payment" className="underline">payment</Link>.</p>
         </section>
       </div>
+      <section className="mt-12 max-w-3xl">
+        <h2 className="text-2xl font-bold tracking-tight">Questions about this item</h2>
+        <dl className="mt-4 divide-y divide-line">
+          {productQuestions(title, p).map((x) => (
+            <div key={x.q} className="py-4">
+              <dt className="font-semibold">{x.q}</dt>
+              <dd className="mt-1 leading-relaxed text-muted">{x.a}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-2 text-sm text-muted">Buying for a business? Read <Link href="/knowledge/small-orders-from-china" className="underline">how to buy small quantities from China</Link> and <Link href="/knowledge/us-import-duty-from-china" className="underline">how US import duty works</Link>.</p>
+      </section>
       <section className="mt-12">
         <h2 className="text-2xl font-bold tracking-tight">More from the shop</h2>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

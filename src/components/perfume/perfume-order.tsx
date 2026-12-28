@@ -6,17 +6,22 @@ import { useWhatsAppPrefill } from "@/components/layout/whatsapp-context";
 import {
   perfumeCities,
   perfumeCopy,
-  perfumeItems,
   perfumeMessage,
   quantities,
   type PerfumeLang,
 } from "@/lib/perfume-page";
+import { itemSize, itemsIn, type PerfumeGroup } from "@/lib/perfume-catalogue";
 import { whatsappHref } from "@/lib/whatsapp";
 import styles from "./perfume.module.css";
+
+const groups: PerfumeGroup[] = ["perfume", "dukhoon"];
+const PAGE = 24;
 
 /** Tap the products, then send them as one ready-made WhatsApp message. */
 export function PerfumeOrder({ lang }: { lang: PerfumeLang }) {
   const t = perfumeCopy[lang];
+  const [group, setGroup] = useState<PerfumeGroup>("perfume");
+  const [shown, setShown] = useState(PAGE);
   const [items, setItems] = useState<string[]>([]);
   const [quantity, setQuantity] = useState<string | null>(null);
   const [logo, setLogo] = useState(false);
@@ -40,6 +45,7 @@ export function PerfumeOrder({ lang }: { lang: PerfumeLang }) {
     return () => observer.disconnect();
   }, []);
 
+  const list = itemsIn(group);
   const toggle = (id: string) =>
     setItems((now) => (now.includes(id) ? now.filter((item) => item !== id) : [...now, id]));
 
@@ -47,13 +53,28 @@ export function PerfumeOrder({ lang }: { lang: PerfumeLang }) {
     <section id="choose" className={styles.section} aria-labelledby="choose-title">
       <h2 id="choose-title">{t.pickTitle}</h2>
       <p className={styles.sub}>{t.pickLead}</p>
+      <div className={styles.groups} role="group" aria-label={t.pickTitle}>
+        {groups.map((id) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={group === id}
+            onClick={() => {
+              setGroup(id);
+              setShown(PAGE);
+            }}
+          >
+            {t.groups[id]} <bdi>{itemsIn(id).length}</bdi>
+          </button>
+        ))}
+      </div>
       <div className={styles.items}>
-        {perfumeItems.map((item) => (
-          <label key={item.id} className={styles.item}>
+        {list.slice(0, shown).map((item) => (
+          <label key={item.code} className={styles.item}>
             <input
               type="checkbox"
-              checked={items.includes(item.id)}
-              onChange={() => toggle(item.id)}
+              checked={items.includes(item.code)}
+              onChange={() => toggle(item.code)}
               className="sr-only"
             />
             <span className={styles.itemImage}>
@@ -65,9 +86,18 @@ export function PerfumeOrder({ lang }: { lang: PerfumeLang }) {
               </span>
             </span>
             <span className={styles.itemName}>{item[lang]}</span>
+            <span className={styles.itemSize}>
+              {item.noSize ? null : <span>{itemSize(item, lang) ?? t.askSize}</span>}
+              <bdi dir="ltr">{item.code}</bdi>
+            </span>
           </label>
         ))}
       </div>
+      {list.length > shown ? (
+        <button type="button" className={styles.more} onClick={() => setShown((now) => now + PAGE)}>
+          {t.more} (<bdi>{list.length - shown}</bdi>)
+        </button>
+      ) : null}
       <p className={styles.note}>{t.pickNote}</p>
 
       <div className={styles.order}>

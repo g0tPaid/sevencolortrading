@@ -16,6 +16,7 @@ import {
   newsPageNumbers,
   type NewsListPage,
 } from "@/lib/news";
+import { UsBuyerGuides } from "./us-buyer-guides";
 import { whatsappPresets } from "@/lib/whatsapp";
 import { NewsLanguageSwitcher } from "./language-switcher";
 import { NewsLocaleProvider, useNewsUi } from "./locale-context";
@@ -57,6 +58,8 @@ function NewsIndexInner({ list }: { list: NewsListPage }) {
           </Link>
           .
         </p>
+
+        {page === 1 ? <UsBuyerGuides /> : null}
 
         {posts.length === 0 ? (
           <div className="mt-10 glass-card rounded-[1.5rem] p-7">

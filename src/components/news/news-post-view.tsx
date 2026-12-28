@@ -17,6 +17,7 @@ import {
   type NewsPost,
 } from "@/lib/news";
 import { whatsappPresets } from "@/lib/whatsapp";
+import { UsBuyerGuides } from "./us-buyer-guides";
 import { NewsLanguageSwitcher } from "./language-switcher";
 import { NewsLocaleProvider, useNewsUi } from "./locale-context";
 
@@ -38,18 +39,22 @@ const newsServiceLinks = [
 export function NewsPostView({
   post,
   related,
+  newer,
+  older,
 }: {
   post: NewsPost;
   related: NewsPost[];
+  newer?: NewsPost;
+  older?: NewsPost;
 }) {
   return (
     <NewsLocaleProvider>
-      <NewsPostInner post={post} related={related} />
+      <NewsPostInner post={post} related={related} newer={newer} older={older} />
     </NewsLocaleProvider>
   );
 }
 
-function NewsPostInner({ post, related }: { post: NewsPost; related: NewsPost[] }) {
+function NewsPostInner({ post, related, newer, older }: { post: NewsPost; related: NewsPost[]; newer?: NewsPost; older?: NewsPost }) {
   const { lang, t } = useNewsUi();
   const kind = newsKind(post);
   const faqs = postFaqs(post);
@@ -152,6 +157,8 @@ function NewsPostInner({ post, related }: { post: NewsPost; related: NewsPost[] 
           </section>
         ) : null}
 
+        <UsBuyerGuides />
+
         {service ? (
           <aside className="glass-card mt-10 rounded-[1.5rem] p-5 text-sm">
             <p className="font-semibold text-ink">{lang === "zh" ? "相关服务" : "Related service"}</p>
@@ -202,6 +209,19 @@ function NewsPostInner({ post, related }: { post: NewsPost; related: NewsPost[] 
               ))}
             </div>
           </section>
+        ) : null}
+
+        {newer || older ? (
+          <nav className="mt-10 grid gap-4 text-sm md:grid-cols-2" aria-label={t(newsCopy.allNews)}>
+            {[newer, older].map((item, i) =>
+              item ? (
+                <Link key={item.slug} href={newsPostPath(item.slug)} className="text-muted hover:text-ink">
+                  <span className="block font-semibold text-ink">{t(i ? newsCopy.olderPosts : newsCopy.newerPosts)}</span>
+                  {postTitle(item, lang)}
+                </Link>
+              ) : null,
+            )}
+          </nav>
         ) : null}
 
         <p className="mt-10 text-sm text-muted">

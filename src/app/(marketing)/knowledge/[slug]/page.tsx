@@ -15,12 +15,14 @@ import {
   LandedCostFromChinaArticle,
   PrivateLabelPackagingArticle,
 } from "@/components/knowledge/expanded-guides";
+import { GuideExtras } from "@/components/knowledge/guide-extras";
 import { HowToSourceFromChinaArticle } from "@/components/knowledge/how-to-source-from-china";
 import { JsonLd } from "@/components/seo/json-ld";
 import { PageHero, CtaBand } from "@/components/shared/page-shell";
 import { Container } from "@/components/ui/primitives";
 import { knowledgeArticles } from "@/lib/content";
 import { formatContentDate, knowledgeDates } from "@/lib/content-dates";
+import { guideExtras } from "@/lib/guide-extras";
 import { knowledgeMeta } from "@/lib/route-seo";
 import { routeMetadata } from "@/lib/seo";
 import { articleNode, breadcrumbGraph } from "@/lib/structured-data";
@@ -102,7 +104,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
   };
   const expanded = expandedBody[slug];
   const isSpecial =
-    isThreePl || isCompany || isDropship || isVisit || isCompare || isHowTo || isInspectGuide || Boolean(expanded);
+    isThreePl || isCompany || isDropship || isVisit || isCompare || isHowTo || isInspectGuide || Boolean(expanded) || Boolean(guideExtras[slug]);
 
   return (
     <>
@@ -375,6 +377,7 @@ export default async function KnowledgeArticlePage({ params }: { params: Promise
         ) : null}
           </>
         ) : null}
+        <GuideExtras slug={slug} />
       </Container>
       <CtaBand />
     </>
