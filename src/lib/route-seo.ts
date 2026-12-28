@@ -248,6 +248,26 @@ export const knowledgeMeta: Record<string, { title: string; description: string 
     description:
       "Compare operator-owned China 3PL (China warehouse + UAE) with 3PL brokers and Amazon FBA. Sourcing Center runs warehouses on the same desk as sourcing.",
   },
+  "us-import-duty-from-china": {
+    title: "US Import Duty From China: How to Check Your Rate",
+    description:
+      "Find the US duty on goods from China in five steps: HTS code, extra tariffs, customs fees and a worked example. The USD 800 exemption is suspended.",
+  },
+  "first-import-from-china-to-us": {
+    title: "Importing From China to the US: First Order Checklist",
+    description:
+      "Do you need a licence, broker or bond to import from China? A plain checklist for a first US order: papers, entry type, sea filing and product rules.",
+  },
+  "shipping-from-china-to-us": {
+    title: "Shipping From China to the US: Express, Air or Sea",
+    description:
+      "Compare express, air and sea freight from China to the US. How volumetric weight works, what a full quote includes and six ways small sellers pay less.",
+  },
+  "small-orders-from-china": {
+    title: "Buy Small Quantities From China: Low MOQ Guide",
+    description:
+      "How to order small quantities from China: why factories set minimums, five ways around them, a cost example and how to test a product before you scale.",
+  },
   "how-to-write-an-rfq": {
     title: "How to Write RFQs That Chinese Factories Will Answer",
     description:

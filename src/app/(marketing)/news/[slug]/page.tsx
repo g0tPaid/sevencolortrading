@@ -59,7 +59,9 @@ export default async function NewsPostPage({
   const post = await getNewsPost(slug);
   if (!post) notFound();
   const topics = new Set(post.tags.map((tag) => tag.toLowerCase()));
-  const related = (await listNews())
+  const all = await listNews();
+  const at = all.findIndex((item) => item.slug === post.slug);
+  const related = all
     .filter((item) => item.slug !== post.slug)
     .map((item) => ({ item, overlap: item.tags.filter((tag) => topics.has(tag.toLowerCase())).length }))
     .sort((a, b) => b.overlap - a.overlap)
@@ -69,7 +71,7 @@ export default async function NewsPostPage({
   return (
     <>
       <JsonLd data={newsPostJsonLd(post)} />
-      <NewsPostView post={post} related={related} />
+      <NewsPostView post={post} related={related} newer={all[at - 1]} older={at < 0 ? undefined : all[at + 1]} />
     </>
   );
 }

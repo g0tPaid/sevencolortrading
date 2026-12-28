@@ -1,3 +1,4 @@
+import { itemSize, perfumeItems } from "@/lib/perfume-catalogue";
 import { sourcingFee, storage } from "@/lib/pricing";
 
 /** Words for the perfume packaging page, in Arabic (for women selling in the UAE) and English. */
@@ -5,18 +6,6 @@ import { sourcingFee, storage } from "@/lib/pricing";
 export type PerfumeLang = "ar" | "en";
 
 export const perfumePaths: Record<PerfumeLang, string> = { ar: "/ar/perfume", en: "/perfume" };
-
-/** `en` is also added to Arabic WhatsApp messages so our whole team can read the order. */
-export const perfumeItems = [
-  { id: "spray", image: "/perfume/bottle-spray.webp", ar: "زجاجات بخاخ فاخرة", en: "Fancy spray bottles" },
-  { id: "mini", image: "/perfume/bottle-mini.webp", ar: "زجاجات بخاخ صغيرة", en: "Mini spray bottles" },
-  { id: "travel", image: "/perfume/bottle-travel.webp", ar: "زجاجات للحقيبة", en: "Handbag bottles" },
-  { id: "dropper", image: "/perfume/bottle-dropper.webp", ar: "زجاجات زيوت وقطّارات", en: "Oil and dropper bottles" },
-  { id: "pump", image: "/perfume/bottle-pump.webp", ar: "زجاجات بمضخة", en: "Pump bottles" },
-  { id: "jars", image: "/perfume/jars.webp", ar: "علب للمخمرية والكريم", en: "Jars for hair perfume and cream" },
-  { id: "box", image: "/proof/logo-gift-boxes.webp", ar: "علب هدايا", en: "Gift boxes" },
-  { id: "labels", image: "/perfume/logo-stickers.webp", ar: "ملصقات بالشعار", en: "Logo stickers" },
-] as const;
 
 export const quantities = ["50", "100", "300", "500", "1000+"] as const;
 
@@ -42,7 +31,7 @@ export const perfumeCopy = {
       "زجاجات عطور فارغة وعلب هدايا وملصقات بشعارك لمشروعك على إنستغرام. أرسلي صورة عبر واتساب، ونجد لك المنتج ونعطيك السعر ونشحنه إلى الإمارات.",
     otherLang: "English",
     title: "زجاجات عطور وعلب بشعارك",
-    lead: "لصاحبات مشاريع العطور في أبوظبي والعين وكل الإمارات. اختاري ما تحتاجين، ونجده لك في الصين ونشحنه إليك.",
+    lead: "لصاحبات مشاريع العطور والدخون في أبوظبي والعين وكل الإمارات. اختاري ما تحتاجين، ونجده لك في الصين ونشحنه إليك.",
     price: ["ابتداءً من", "درهم", "للقطعة"],
     priceNote: "السعر حسب المنتج والكمية. الشحن غير مشمول.",
     start: "اختاري منتجاتك",
@@ -50,7 +39,10 @@ export const perfumeCopy = {
     bottleAlt: "زجاجة عطر بخاخ شفافة بنقشة ألماس ومضخة وردية",
     pickTitle: "ماذا تحتاجين؟",
     pickLead: "اضغطي على كل ما يناسب مشروعك.",
-    pickNote: "هذه صورنا الخاصة. تريدين شكلًا أو لونًا آخر؟ أرسلي صورته ونبحث عنه.",
+    groups: { perfume: "زجاجات العطور", dukhoon: "الدخون" },
+    askSize: "اسألينا عن المقاس",
+    more: "عرض المزيد",
+    pickNote: "الصور أمثلة لما نوفره. تريدين شكلًا أو لونًا آخر؟ أرسلي صورته ونبحث عنه.",
     quantity: "كم قطعة من كل منتج؟",
     unsure: "لا أعرف بعد",
     city: "أين نرسل الطلب؟",
@@ -92,7 +84,7 @@ export const perfumeCopy = {
       "Empty perfume bottles, gift boxes and stickers with your logo, for Instagram sellers in the UAE. Send a photo on WhatsApp. We find it in China and ship it.",
     otherLang: "العربية",
     title: "Perfume bottles and boxes with your logo",
-    lead: "For women with a perfume business in Abu Dhabi, Al Ain and across the UAE. Choose what you need. We find it in China and ship it to you.",
+    lead: "For women who sell perfume and bukhoor in Abu Dhabi, Al Ain and across the UAE. Choose what you need. We find it in China and ship it to you.",
     price: ["From", "dirham", "per piece"],
     priceNote: "Price depends on the product and quantity. Shipping is not included.",
     start: "Choose your items",
@@ -100,7 +92,10 @@ export const perfumeCopy = {
     bottleAlt: "Clear diamond-cut spray perfume bottle with a pink bulb",
     pickTitle: "What do you need?",
     pickLead: "Tap everything that suits your business.",
-    pickNote: "These are our own photos. Want another shape or colour? Send a photo and we will look for it.",
+    groups: { perfume: "Perfume bottles", dukhoon: "Dukhoon" },
+    askSize: "Ask us for the size",
+    more: "Show more",
+    pickNote: "These photos show examples of what we can get. Want another shape or colour? Send a photo and we will look for it.",
     quantity: "How many of each?",
     unsure: "Not sure yet",
     city: "Where should we send it?",
@@ -147,14 +142,19 @@ export function perfumeMessage(
     logo: false,
   },
 ): string {
-  const chosen = perfumeItems.filter((item) => choice.items.includes(item.id));
+  const chosen = perfumeItems.filter((item) => choice.items.includes(item.code));
   const ar = lang === "ar";
   const lines = [
     ar ? "السلام عليكم، وصلت إليكم من صفحة العطور في sourcing.center" : "Hi, I came from the perfume page on sourcing.center.",
   ];
   if (chosen.length) {
     lines.push(ar ? "أريد:" : "I need:");
-    for (const item of chosen) lines.push(ar ? `- ${item.ar} (${item.en})` : `- ${item.en}`);
+    // English is added to Arabic messages so our whole team can read the order.
+    for (const item of chosen) {
+      const size = itemSize(item, "en");
+      const en = size ? `${item.en}, ${size}` : item.en;
+      lines.push(ar ? `- ${item.code} ${item.ar} (${en})` : `- ${item.code} ${item.en}${size ? ` (${size})` : ""}`);
+    }
   } else {
     lines.push(ar ? "سأرسل لكم صورة لما أبحث عنه (perfume packaging)." : "I'll send a photo of what I'm looking for.");
   }

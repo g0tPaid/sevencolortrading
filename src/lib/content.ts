@@ -267,6 +267,38 @@ export { caseStudies } from "@/lib/case-studies";
 
 export const knowledgeArticles = [
   {
+    slug: "us-import-duty-from-china",
+    title: "How to check US import duty on goods from China",
+    category: "Logistics",
+    readTime: "6 min",
+    excerpt:
+      "US duty depends on the product code, the country of origin and extra tariffs in force that day. Find your rate in five steps, with the customs fees to add.",
+  },
+  {
+    slug: "first-import-from-china-to-us",
+    title: "What you need to import from China to the US for the first time",
+    category: "Procurement",
+    readTime: "7 min",
+    excerpt:
+      "Most goods need no import licence. What you do need: the right product code, clear papers, duty paid, and often a customs bond and broker.",
+  },
+  {
+    slug: "shipping-from-china-to-us",
+    title: "Shipping from China to the US: express, air or sea",
+    category: "Logistics",
+    readTime: "6 min",
+    excerpt:
+      "Use a courier for samples and small orders, air when time matters, and sea for bulky or large orders. Check the packed carton size before you choose.",
+  },
+  {
+    slug: "small-orders-from-china",
+    title: "How to buy small quantities from China without a big minimum",
+    category: "Procurement",
+    readTime: "6 min",
+    excerpt:
+      "Yes, you can buy small quantities, even 1 piece from some sellers. Choose stock products, keep the design simple and brand the packaging instead of the product.",
+  },
+  {
     slug: "how-to-source-from-china",
     title: "How to source from China: factory to delivery",
     category: "Procurement",
