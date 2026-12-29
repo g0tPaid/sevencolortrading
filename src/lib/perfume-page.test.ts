@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
-import { itemSize, itemsIn, perfumeItems } from "./perfume-catalogue";
+import { inRange, itemSize, itemsIn, perfumeItems } from "./perfume-catalogue";
 import { perfumeMessage } from "./perfume-page";
 
 test("every item has its own code and a photo that exists", () => {
@@ -20,6 +20,17 @@ test("size shows only what the supplier gave", () => {
   assert.equal(itemSize(find("P24"), "en"), "30 ml · 12.3 × 3 cm");
   assert.equal(itemSize(find("P16"), "ar"), "100 مل");
   assert.equal(itemSize(find("P01"), "en"), null);
+  assert.equal(itemSize(find("P60"), "en"), "5 ml · 5 × 2.2 cm");
+  assert.equal(itemSize(find("P361"), "en"), "80 ml · 15 × 3.7 cm");
+  assert.equal(itemSize(find("D92"), "ar"), "50 غ · 6.2 × 5.5 سم");
+  assert.equal(itemSize(find("P301"), "en"), "100 ml");
+});
+
+test("every sized item falls in exactly one size filter", () => {
+  for (const item of perfumeItems) {
+    const hits = (["10", "30", "60", "100"] as const).filter((id) => inRange(item, id)).length;
+    assert.equal(hits, item.ml || item.g ? 1 : 0, item.code);
+  }
 });
 
 test("the WhatsApp message names the code and size of each chosen item", () => {

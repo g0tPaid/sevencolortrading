@@ -10,7 +10,7 @@ import {
   quantities,
   type PerfumeLang,
 } from "@/lib/perfume-page";
-import { itemSize, itemsIn, type PerfumeGroup } from "@/lib/perfume-catalogue";
+import { inRange, itemSize, itemsIn, sizeRanges, type PerfumeGroup, type SizeRange } from "@/lib/perfume-catalogue";
 import { whatsappHref } from "@/lib/whatsapp";
 import styles from "./perfume.module.css";
 
@@ -21,6 +21,7 @@ const PAGE = 24;
 export function PerfumeOrder({ lang }: { lang: PerfumeLang }) {
   const t = perfumeCopy[lang];
   const [group, setGroup] = useState<PerfumeGroup>("perfume");
+  const [size, setSize] = useState<SizeRange | null>(null);
   const [shown, setShown] = useState(PAGE);
   const [items, setItems] = useState<string[]>([]);
   const [quantity, setQuantity] = useState<string | null>(null);
@@ -45,7 +46,8 @@ export function PerfumeOrder({ lang }: { lang: PerfumeLang }) {
     return () => observer.disconnect();
   }, []);
 
-  const list = itemsIn(group);
+  const list = itemsIn(group).filter((item) => inRange(item, size));
+  const unit = group === "perfume" ? t.ml : t.grams;
   const toggle = (id: string) =>
     setItems((now) => (now.includes(id) ? now.filter((item) => item !== id) : [...now, id]));
 
@@ -61,10 +63,33 @@ export function PerfumeOrder({ lang }: { lang: PerfumeLang }) {
             aria-pressed={group === id}
             onClick={() => {
               setGroup(id);
+              setSize(null);
               setShown(PAGE);
             }}
           >
             {t.groups[id]} <bdi>{itemsIn(id).length}</bdi>
+          </button>
+        ))}
+      </div>
+      <div className={styles.sizes} role="group" aria-label={t.sizeFilter}>
+        <span>{t.sizeFilter}</span>
+        {[null, ...sizeRanges].map((range) => (
+          <button
+            key={range?.id ?? "all"}
+            type="button"
+            aria-pressed={size === (range?.id ?? null)}
+            onClick={() => {
+              setSize(range?.id ?? null);
+              setShown(PAGE);
+            }}
+          >
+            {range ? (
+              <>
+                <bdi dir="ltr">{range.label}</bdi> {unit}
+              </>
+            ) : (
+              t.allSizes
+            )}
           </button>
         ))}
       </div>

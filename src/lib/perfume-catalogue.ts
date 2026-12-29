@@ -1,3 +1,5 @@
+import { factoryItems } from "./perfume-factory";
+
 /**
  * Products on the perfume page. To add one, put a square photo in public/perfume/cat and add a line here.
  * `ml` and `cm` (height, width) must come from the supplier. Leave them out when unknown: the page then
@@ -11,6 +13,8 @@ export type PerfumeItem = {
   ar: string;
   en: string;
   ml?: number;
+  /** Jars are sold by grams. */
+  g?: number;
   cm?: readonly [height: number, width: number];
   /** Not a container, so no size line. */
   noSize?: boolean;
@@ -34,7 +38,7 @@ const pearl = ([code, ar, en]: string[]): PerfumeItem => ({
   en: `Pearl-trim spray bottle, ${en}`,
 });
 
-export const perfumeItems: readonly PerfumeItem[] = [
+const ownItems: readonly PerfumeItem[] = [
   ...[
     ["P01", "وردي", "pink"],
     ["P02", "أسود", "black"],
@@ -119,16 +123,40 @@ export const perfumeItems: readonly PerfumeItem[] = [
   { code: "B06", group: "both", image: cat("B06"), ar: "علبة هدايا برتقالية بشريط أحمر", en: "Orange gift box, red ribbon", noSize: true },
 ];
 
+/** Boxes and labels come last, after every bottle and jar. */
+export const perfumeItems: readonly PerfumeItem[] = [
+  ...ownItems.filter((item) => item.group !== "both"),
+  ...factoryItems,
+  ...ownItems.filter((item) => item.group === "both"),
+];
+
 export type PerfumeGroup = "perfume" | "dukhoon";
 
 export const itemsIn = (group: PerfumeGroup) =>
   perfumeItems.filter((item) => item.group === group || item.group === "both");
+
+/** Size filter on the page, in ml or grams. `null` shows everything. */
+export const sizeRanges = [
+  { id: "10", label: "5 – 10", min: 0, max: 10 },
+  { id: "30", label: "15 – 30", min: 11, max: 30 },
+  { id: "60", label: "40 – 60", min: 31, max: 60 },
+  { id: "100", label: "80 – 200", min: 61, max: Infinity },
+] as const;
+export type SizeRange = (typeof sizeRanges)[number]["id"];
+
+export function inRange(item: PerfumeItem, id: SizeRange | null): boolean {
+  if (!id) return true;
+  const range = sizeRanges.find((entry) => entry.id === id)!;
+  const amount = item.ml ?? item.g;
+  return amount !== undefined && amount >= range.min && amount <= range.max;
+}
 
 /** "30 ml · 12.3 × 3 cm", or null when the supplier has not given a size. */
 export function itemSize(item: PerfumeItem, lang: "ar" | "en"): string | null {
   const ar = lang === "ar";
   const parts = [
     item.ml ? `${item.ml} ${ar ? "مل" : "ml"}` : "",
+    item.g ? `${item.g} ${ar ? "غ" : "g"}` : "",
     item.cm ? `${item.cm[0]} × ${item.cm[1]} ${ar ? "سم" : "cm"}` : "",
   ].filter(Boolean);
   return parts.length ? parts.join(" · ") : null;
