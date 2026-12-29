@@ -182,6 +182,29 @@
 .groups bdi {
   font-weight: 400;
 }
+.sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.sizes > span {
+  color: var(--soft);
+  font-weight: 600;
+}
+.sizes button {
+  min-height: 44px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sizes button[aria-pressed="true"] {
+  background: var(--plum);
+  color: #fff;
+}
 .page button:focus-visible {
   outline: 3px solid var(--rose);
   outline-offset: 3px;
