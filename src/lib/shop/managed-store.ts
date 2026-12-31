@@ -412,6 +412,11 @@ function database(){
   if(rv){const row=JSON.parse(String(rv.data));const url="https://cdn.shopify.com/s/files/1/0777/8051/6953/files/retro-canvas-messenger-bag-960.jpg?v=1798714994";if(!row.media.some((m:{url:string})=>m.url===url)){row.media.unshift({url,kind:"image"});row.image=url;row.revision=(row.revision||0)+1;row.updatedAt=new Date().toISOString();upd66.run(JSON.stringify(row),row.id);fixed66++;}}
   d.prepare("INSERT INTO managed_meta(key,value) VALUES('fix-v66-merchant-small-images',?)").run(String(fixed66));
  }
+ if(!d.prepare("SELECT value FROM managed_meta WHERE key='seed-v67-remove-brand-risk-9'").get()){
+  const remove67=d.prepare("DELETE FROM managed_products WHERE id=?");let removed67=0;
+  ["500-socks-set-of-3","leather-bag","los-angel-cotton-100","madee-extreme-college-jacket","oil-rig-aluminum-toy-set","oklohoma-city-100-cotton","shinjian-tissue-dispenser","stafdrone-cotton","wrigleyville"].forEach((id)=>{removed67+=Number(remove67.run(id).changes);});
+  d.prepare("INSERT INTO managed_meta(key,value) VALUES('seed-v67-remove-brand-risk-9',?)").run(String(removed67));
+ }
  });db=d;return d;}catch(e){d.close();throw e;}
 }
 function decode(v:unknown){return JSON.parse(String(v)) as ManagedShopProduct;}
