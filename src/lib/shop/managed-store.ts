@@ -407,9 +407,9 @@ function database(){
  if(!d.prepare("SELECT value FROM managed_meta WHERE key='fix-v66-merchant-small-images'").get()){
   const upd66=d.prepare("UPDATE managed_products SET data=? WHERE id=?");let fixed66=0;
   const cv=d.prepare("SELECT data FROM managed_products WHERE id='canvas-multi-pocket-bag'").get();
-  if(cv){const row=JSON.parse(String(cv.data));const i=row.media.findIndex((m:any)=>String(m.url).includes("canvas-multi-pocket-bag-2.jpg"));if(i>0){const [main]=row.media.splice(i,1);row.media.unshift(main!);row.image=main!.url;row.revision=(row.revision||0)+1;row.updatedAt=new Date().toISOString();upd66.run(JSON.stringify(row),row.id);fixed66++;}}
+  if(cv){const row=JSON.parse(String(cv.data));const i=row.media.findIndex((m:{url:string})=>String(m.url).includes("canvas-multi-pocket-bag-2.jpg"));if(i>0){const [main]=row.media.splice(i,1);row.media.unshift(main!);row.image=main!.url;row.revision=(row.revision||0)+1;row.updatedAt=new Date().toISOString();upd66.run(JSON.stringify(row),row.id);fixed66++;}}
   const rv=d.prepare("SELECT data FROM managed_products WHERE id='retro-work-messenger-bag-cotton-durable'").get();
-  if(rv){const row=JSON.parse(String(rv.data));const url="https://cdn.shopify.com/s/files/1/0777/8051/6953/files/retro-canvas-messenger-bag-960.jpg?v=1798714994";if(!row.media.some((m:any)=>m.url===url)){row.media.unshift({url,kind:"image"});row.image=url;row.revision=(row.revision||0)+1;row.updatedAt=new Date().toISOString();upd66.run(JSON.stringify(row),row.id);fixed66++;}}
+  if(rv){const row=JSON.parse(String(rv.data));const url="https://cdn.shopify.com/s/files/1/0777/8051/6953/files/retro-canvas-messenger-bag-960.jpg?v=1798714994";if(!row.media.some((m:{url:string})=>m.url===url)){row.media.unshift({url,kind:"image"});row.image=url;row.revision=(row.revision||0)+1;row.updatedAt=new Date().toISOString();upd66.run(JSON.stringify(row),row.id);fixed66++;}}
   d.prepare("INSERT INTO managed_meta(key,value) VALUES('fix-v66-merchant-small-images',?)").run(String(fixed66));
  }
  });db=d;return d;}catch(e){d.close();throw e;}
