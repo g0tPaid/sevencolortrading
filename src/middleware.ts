@@ -103,7 +103,7 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
   // Private customer portals must not run marketing cookies or tracking logic.
-  if (pathname.startsWith("/c/")) return NextResponse.next();
+  if (pathname.startsWith("/c/") || pathname === "/telegram") return NextResponse.next();
   const method = request.method;
 
   const needsDashboardAuth = isDashboardPath(pathname);
