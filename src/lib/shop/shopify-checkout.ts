@@ -3,6 +3,8 @@ export const SHOPIFY_HOST="store.sourcing.center";
 export type ShopLine={id:string;size:string;color:string;qty:number};
 export type OnlineVariant={id:string;sku:string;available:boolean;options:{name:string;value:string}[]};
 export type OnlineProduct={id:string;handle:string;variants:OnlineVariant[]};
+/** Shopify variants may add the option to the product code, such as "knit-scarf-green". */
+export const skuBelongsTo=(sku:string,id:string)=>sku===id||sku.startsWith(id+"-");
 const norm=(s:string)=>s.trim().toLowerCase();
 const idPattern=/^[a-z0-9][a-z0-9-]{0,79}$/;
 export function parseCheckoutLines(value:unknown):ShopLine[]{
@@ -22,7 +24,7 @@ export function resolveLine(product:PublicShopProduct,line:ShopLine,online:Onlin
  const stock=local?.stock??product.stock;
  if(stock!==null&&stock<line.qty)throw Error(product.name+": requested quantity is not available.");
  const matches=online.variants.filter(v=>{
-   if(!v.available||v.sku!==product.id||!/^\d+$/.test(v.id))return false;
+   if(!v.available||!skuBelongsTo(v.sku,product.id)||!/^\d+$/.test(v.id))return false;
    const accepted=v.options.every(o=>["size","color","colour","title"].includes(norm(o.name))&&(norm(o.name)!=="title"||norm(o.value)==="default title"));
    if(!accepted)return false;
    const option=(names:string[])=>v.options.find(o=>names.includes(norm(o.name)))?.value??"";
